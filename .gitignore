@@ -1,14 +1,15 @@
 # --- Custom Secret Configs ---
 # Exclude the actual files containing secrets
-App_Config/appSettings.config
-App_Config/wcfEndpoints.config
-App_Config/*.secret.config
-secrets.config
+appSettings.config
+wcfEndpoints.config
+
 *.secret.config
+secrets.config
 
 # Do NOT ignore the templates so others can see the required keys
-!App_Config/*.template
-!App_Config/*.sample
+# Allow templates in app config
+!*.template
+!*.sample
 
 # --- Databases & Local Data ---
 App_Data/
@@ -18,7 +19,6 @@ App_Data/
 # --- Visual Studio & DotNet ---
 bin/
 obj/
-*.user
 *.suo
 *.userosscache
 *.sln.docstates
@@ -43,3 +43,6 @@ node_modules/
 *.pubxml
 *.pubxml.user
 .vs/
+
+# Logs
+logs

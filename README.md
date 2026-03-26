@@ -35,8 +35,7 @@ A robust, production-ready C# WCF (Windows Communication Foundation) web service
 
 ## **🏗 Project Overview**
 
-This project provides a standard WCF implementation for a modern tax engine. It handles complex calculations such as VAT, 
-Income Tax, and Sales Tax across multiple jurisdictions. It is designed to be consumed by legacy ERP systems (via SOAP).
+This project provides a standard WCF implementation for a modern Docuware API serving as proxy and handles complex transactions. It is designed to be consumed by legacy ERP systems (via SOAP).
 
 
 ## **🏛 Architecture**
@@ -45,10 +44,10 @@ The system follows a Layered Service Architecture to ensure a strict separation 
 | Layer | Responsibility | Example Files / Components |
 |---|---|---|
 | 🏠 Hosting | Runtime environment & Config | `Web.config` |
-| 🛡️ Security |	Handles Authentication and Authorization . Manages SSL/TLS and message encryption. | `CustomCredentials.cs`, `CustomSecurityTokenManager.cs`, `CustomTokenSerializer.cs` |
+| 🛡️ Security |	Handles Authentication and Authorization . Manages message encryption. | `CustomCredentials.cs`, `CustomSecurityTokenManager.cs`, `CustomTokenSerializer.cs` |
 | 📡 Service Interface | Acts as the Controller Layer. Defines the entry points, API contracts, and handles request/response mapping. | `DocuwareWebService.asmx.cs` |
 | 🧠 Business Logic | Acts as the Service Layer. Contains the *brains* of the app, validation rules, and core calculations. | `TaxService.cs` |
-| 💾 Data Access | Acts as the Repository Layer. Handles all database interactions, queries, and ORM mapping. | `TaxRepository.cs` |
+| 💾 Data Access | Acts as the Repository Layer. Handles all database interactions and queries. | `TaxRepository.cs` |
 | ⚙️ Infrastructure | Handles cross-cutting concerns like logging, security, and WCF configuration. | `Web.config`, `LoggingConfig.cs`, `TransactionServiceProxy.cs` |
 
 ------------------------------ 
@@ -113,7 +112,6 @@ o	✅ **TCP** Activation (Required if using net.tcp bindings).
 ## Oracle Data Provider (ODP.NET)
 The project utilizes the Oracle Managed Driver (v4.**122**.23.1). This driver is fully managed and does not require a heavy Oracle Client installation.
 - 📦 Installation: Install the Oracle.ManagedDataAccess package via the NuGet Package Manager.
-- ⚙️ Machine Config: If deploying to a server, ensure the DbProviderFactories entry is added to your web.config or machine.config to allow the application to recognize the Oracle client factory.
 ## Visual Studio 2026 Setup
 Ensure the following workloads and components are installed via the Visual Studio Installer:
 - Workload: **ASP**.**NET** and web development.
@@ -124,6 +122,39 @@ Ensure the following workloads and components are installed via the Visual Studi
 - Version: The application requires access to an Oracle instance (v12c or higher).
 
 ## **🚀 Getting Started**
+
+Follow these steps to configure your local environment and connect to the database and services.
+1. Configuration Setup
+The project uses template files for sensitive configurations. You must create local versions and fill in your credentials.
+App Settings
+
+   1. Rename appSettings.config.template to appSettings.config.
+   2. Update the following keys with your local/dev credentials:
+   * Database: DB_HOSTNAME, DB_PORT, DB_SID, DB_USERNAME, DB_PASSWORD
+      * Web Account: USERNAME, PASSWORD, TRANS_NAME, JUR
+      * Submit Mode: Set SUBMIT_MODE to Save (default), Commit, Validate, or ForceCommit.
+   
+WCF Endpoints
+
+   1. Rename wcfEndpoints.config.template to wcfEndpoints.config.
+   2. Update the address attribute in the <endpoint> tag with your specific service URL:
+   
+   <endpoint address="YOUR_CONNECTED_SERVICE_ADDRESS" ... />
+   
+   
+2. Security (Production Only)
+If deploying to a live IIS server, it is recommended to encrypt these sections using aspnet_regiis.
+
+# Example to encrypt appSettings
+aspnet_regiis -pef "appSettings" "C:\path\to\your\app"
+
+------------------------------
+Quick Tip for your .gitignore
+To ensure you don't accidentally commit your passwords, make sure your .gitignore file includes these two lines:
+
+appSettings.config
+wcfEndpoints.config
+
 ## **⚙️ Configuration**
 ## **🧪 Testing the Service**
 
@@ -153,24 +184,26 @@ If a test is failing within the Business or Data layers:
 
 ```bash
 using NUnit.Framework;
+using OPAOWebService.Utils;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Xml.Linq;
 
-[TestFixture]public class UserServiceTests
+namespace OPAOWebService.Test.Unit.Utils
 {
-    [Test]
-    public void GetUser_ValidId_ReturnsUserDto()
+    [TestFixture]
+    public class CommentUtilTests
     {
-    // Arrange
-    var logic = new Business.UserManager();
-    int testId = **101**;
-
-    // Act
-    var result = logic.GetUser(testId);
-
-    // Assert
-    Assert.That(result, Is.Not.Null);
-    Assert.AreEqual(*Expected_User*, result.UserName);
-    }
-}
+        #region Happy Paths 
+        [Test]
+        [Category("HappyPath")]
+        public void GetComntNumbers_SingleValidElement_ReturnsCorrectId()
+        {
+            var elements = new List<XElement> { new XElement("COMNT", new XElement("COMNTNO", "101")) };
+            var result = CommentUtil.GetComntNumbers(elements);
+            Assert.That(result, Is.EqualTo(new List<int> { 101 }));
+        }
 ```
 
 
