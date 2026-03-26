@@ -1,0 +1,410 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="OPAOWebService.Global" Collapsed="true">
+    <Position X="10" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAA=</HashCode>
+      <FileName>Global.asax.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OPAOWebService.DocuwareWebService" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="17" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAIAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Services\DocuwareWebService.asmx.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="OPAOWebService.Business.Interfaces.BaseValidator" Collapsed="true">
+    <Position X="4" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Business\Validators\Interfaces\BaseValidator.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="OPAOWebService.Business.TaxService" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="13.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAKAAAQAIAAAAAAAAAAAAAQAAAAAAAAAAAA=</HashCode>
+      <FileName>Business\TaxService.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="OPAOWebService.Business.Validators.AppraisedValidator" Collapsed="true">
+    <Position X="0.75" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAAAAAAAAAAAAAAAgEAAAAAAAAAAAAAAAEEAAAAAA=</HashCode>
+      <FileName>Business\Validators\AppraisedValidator.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="OPAOWebService.Business.Validators.MetaValidator" Collapsed="true">
+    <Position X="3" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAAAAAAAAAAAAAAAggAAAAABAAIAAAAAAABAAAAAA=</HashCode>
+      <FileName>Business\Validators\MetaValidator.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="OPAOWebService.Business.Validators.TaxYearValidator" Collapsed="true">
+    <Position X="4.5" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAAAAAAAAAAAAAAAgAAAAAAAAAAEAAAAAAAAAAAAA=</HashCode>
+      <FileName>Business\Validators\TaxYearValidator.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="OPAOWebService.Business.Validators.XmlValidator" Collapsed="true">
+    <Position X="7.5" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAAAAAAAAAAAAAAAgAAAAAAACAAAAAAAAAAAIAAAA=</HashCode>
+      <FileName>Business\Validators\XmlValidator.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="OPAOWebService.IasworldTransactionService.TransactionSubmitResponse" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="18.75" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAACEAAAgYAAACAAIAAAgAAAIAAEAABAAAIAAAA=</HashCode>
+      <FileName>Connected Services\IasworldTransactionService\Reference.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="OPAOWebService.IasworldTransactionService.TransactionGetRequest" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="11.75" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAACEAAAAIAAAAAUAACAgAACAAYEIgBAAAIAAAE=</HashCode>
+      <FileName>Connected Services\IasworldTransactionService\Reference.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="OPAOWebService.IasworldTransactionService.TransactionClient" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="15.25" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACIAAQAAIAAAAACAAADAAAAAAAAAABEAQAAAAAAAA=</HashCode>
+      <FileName>Connected Services\IasworldTransactionService\Reference.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="OPAOWebService.Data.Contants.DatabaseQueries" Collapsed="true">
+    <Position X="15.25" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAIAAAAAAAA=</HashCode>
+      <FileName>Data\Constants\DatabaseQueries.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OPAOWebService.Models.DatabaseConnection" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="13.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAEAAAAAAAgAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Data\Providers\DatabaseConnection.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="OPAOWebService.Data.Repositories.TaxRepository" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="11.75" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAIAAAAAAAA=</HashCode>
+      <FileName>Data\Repositories\TaxRepository.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="OPAOWebService.Factories.TransactionClientFactory" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="17" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAA=</HashCode>
+      <FileName>Factories\TransactionClientFactory.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="OPAOWebService.Factories.TransactionGetRequestFactory" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="13.5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAA=</HashCode>
+      <FileName>Factories\TransactionGetRequestFactory.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="OPAOWebService.Infrastructure.Helpers.ValidationHelper" Collapsed="true">
+    <Position X="11.75" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAACAAAAAAAAA=</HashCode>
+      <FileName>Infrastructure\Helpers\ValidationHelper.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OPAOWebService.Infrastructure.Logger.LoggingConfig" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="13.5" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Infrastructure\Logger\LogginConfig.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="OPAOWebService.Infrastructure.TransactionServiceProxy.TransactionServiceProxy" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="17" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAIAARACAAAEQAAAAABAAAAAAAAAAAEAUAQABAAAA=</HashCode>
+      <FileName>Infrastructure\Proxy\TransactionServiceProxy.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="OPAOWebService.Infrastructure.Security.CustomCredentials" Collapsed="true">
+    <Position X="18.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAAAIAAAAAAAAAAAAAIAAAAAAIAAAAAAAA=</HashCode>
+      <FileName>Infrastructure\Security\CustomCredentials.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OPAOWebService.Infrastructure.Security.CustomSecurityTokenManager" Collapsed="true">
+    <Position X="10" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAIAAQAAAAA=</HashCode>
+      <FileName>Infrastructure\Security\CustomSecurityTokenManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OPAOWebService.Infrastructure.Security.CustomTokenSerializer" Collapsed="true">
+    <Position X="11.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIIBAAAAAAA=</HashCode>
+      <FileName>Infrastructure\Security\CustomTokenSerializer.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OPAOWebService.Models.DataContracts.AssessmentStatusResponse" Collapsed="true">
+    <Position X="13.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAIAAAAAA=</HashCode>
+      <FileName>Models\DataContracts\AssessmentStatusResponse.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OPAOWebService.Models.DataContracts.Info" Collapsed="true">
+    <Position X="11.75" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAACACAAAAAAAAAAAAAAAAAAhAABEABAAAAAAAAAAA=</HashCode>
+      <FileName>Models\DataContracts\Info.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OPAOWebService.Models.DataContracts.Property" Collapsed="true">
+    <Position X="17" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAIgAIAAAACAEAACAAAAAIAAABAAAAABAAAoEA=</HashCode>
+      <FileName>Models\DataContracts\Property.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OPAOWebService.Models.DataContracts.TransactionFormat" Collapsed="true">
+    <Position X="10" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAACAAABAAAAAAAgAAABAAAAA=</HashCode>
+      <FileName>Models\DataContracts\TransactionFormat.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OPAOWebService.Models.Entities.Aprval" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="10" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAEAAAAAAAAAAAIAEAAAAABAAIAAAAgAEEBAAAAA=</HashCode>
+      <FileName>Models\Entities\Aprval.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="OPAOWebService.Models.Entities.Asmt" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="11.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBAAAAA=</HashCode>
+      <FileName>Models\Entities\Asmt.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="OPAOWebService.Models.Entities.Comnt" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="17" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAEAABAAAAAAAAAAAAAABAIAAAAAAAAABAAAAA=</HashCode>
+      <FileName>Models\Entities\Comnt.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="OPAOWebService.Models.Exceptions.EntityNotFoundException" Collapsed="true">
+    <Position X="18.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAEAAAAAAgAAAAAAABAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Exceptions\EntityNotFoundException.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OPAOWebService.Models.Exceptions.ParcelLockedException" Collapsed="true">
+    <Position X="15.25" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAACAAABAAAA=</HashCode>
+      <FileName>Models\Exceptions\ParcelLockedException.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OPAOWebService.Models.Exceptions.TaxCalculationException" Collapsed="true">
+    <Position X="10" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABAAAAAAAAAAAAAQAAAAgAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Exceptions\TaxCalculationException.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OPAOWebService.Models.Exceptions.TransactionFailedException" Collapsed="true">
+    <Position X="18.75" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAIAA=</HashCode>
+      <FileName>Models\Exceptions\TransactionFailedException.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OPAOWebService.Models.Exceptions.TransactionNotFoundException" Collapsed="true">
+    <Position X="15.25" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAgABAAAEAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Exceptions\TransactionNotFoundException.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OPAOWebService.Models.Exceptions.ValidationException" Collapsed="true">
+    <Position X="10" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAgAACAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Exceptions\ValidationException.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OPAOWebService.Utils.CommentUtil" Collapsed="true">
+    <Position X="15.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Utils\CommentUtil.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OPAOWebService.Utils.SubmitModeUtil" Collapsed="true">
+    <Position X="18.75" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>gAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Utils\SubmitModeUtil.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="System.Object" Collapsed="true">
+    <Position X="21" Y="1.25" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="System.ServiceModel.Description.ClientCredentials" Collapsed="true">
+    <Position X="23.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier />
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="System.ServiceModel.ClientCredentialsSecurityTokenManager" Collapsed="true">
+    <Position X="7" Y="0.75" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="System.ServiceModel.Security.WSSecurityTokenSerializer" Collapsed="true">
+    <Position X="1.75" Y="0.75" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="System.Web.HttpApplication" Collapsed="true">
+    <Position X="26" Y="1.25" Width="1.5" />
+    <TypeIdentifier />
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="System.Exception" Collapsed="true">
+    <Position X="7" Y="4.25" Width="1.5" />
+    <TypeIdentifier />
+    <Lollipop Position="0.2" />
+  </Class>
+  <Interface Name="OPAOWebService.Models.Entities.Interfaces.IXElement" Collapsed="true">
+    <Position X="17" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAA=</HashCode>
+      <FileName>Models\Entities\Interfaces\IXElement.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="OPAOWebService.Business.Interfaces.ITaxService" Collapsed="true">
+    <Position X="17" Y="6.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Business\Interfaces\ITaxService.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="OPAOWebService.Business.Interfaces.IValidator" Collapsed="true">
+    <Position X="15.25" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Business\Validators\Interfaces\IValidator.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="OPAOWebService.Business.Interfaces.IValidationError" Collapsed="true">
+    <Position X="13.5" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Business\Validators\Interfaces\IValidatorError.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="OPAOWebService.IasworldTransactionService.ITransaction" Collapsed="true">
+    <Position X="0.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACIAAQAAIAAAAACAAADAAAAAAAAAABEAQAAAAAAAA=</HashCode>
+      <FileName>Connected Services\IasworldTransactionService\Reference.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="OPAOWebService.IasworldTransactionService.ITransactionChannel" Collapsed="true">
+    <Position X="0.5" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Connected Services\IasworldTransactionService\Reference.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="OPAOWebService.Data.Providers.Interfaces.IDatabaseConnection" Collapsed="true">
+    <Position X="10" Y="6.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAEAAAAAAAgAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Data\Providers\Interfaces\IDatabaseConnection.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="OPAOWebService.Data.Repositories.Interfaces.ITaxRepository" Collapsed="true">
+    <Position X="15.25" Y="6.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAIAAAAAAAA=</HashCode>
+      <FileName>Data\Repositories\Interfaces\ITaxRepository.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="OPAOWebService.Factories.Interfaces.ITransactionClientFactory" Collapsed="true">
+    <Position X="18.75" Y="6.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAA=</HashCode>
+      <FileName>Factories\Interfaces\ITransactionClientFactory.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="OPAOWebService.Factories.Interfaces.ITransactionGetRequestFactory" Collapsed="true">
+    <Position X="10" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAA=</HashCode>
+      <FileName>Factories\Interfaces\ITransactionGetRequestFactory.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="OPAOWebService.Infrastructure.Logger.ILoggingConfig">
+    <Position X="13.5" Y="6.75" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Infrastructure\Logger\Interfaces\ILoggingConfig.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="OPAOWebService.Infrastructure.TransactionServiceProxy.ITransactionServiceProxy" Collapsed="true">
+    <Position X="11.75" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAIAAQAAAAAAAAAAAABAAAAAAAAAAAEAQAAAAAAAA=</HashCode>
+      <FileName>Infrastructure\Proxy\Interfaces\ITransactionServiceProxy.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="OPAOWebService.Services.IDocuwareWebService" Collapsed="true">
+    <Position X="11.75" Y="6.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Services\Interfaces\IDocuwareWebService.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Enum Name="OPAOWebService.IasworldTransactionService.TransactionSubmitMode" Collapsed="true">
+    <Position X="10" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAMAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAA=</HashCode>
+      <FileName>Connected Services\IasworldTransactionService\Reference.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>
