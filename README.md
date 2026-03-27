@@ -27,7 +27,6 @@ A robust, production-ready C# WCF (Windows Communication Foundation) web service
     <li><a href="#prerequisites">Prerequisites</a> </li>
     <li><a href="#getting-started">Getting Started</a> </li>
     <li><a href="#testing-the-service">Testing the Service</a> </li>
-    <li><a href="#client-integration">Client Integration</a> </li>
 </ul>
 
 ---
@@ -118,8 +117,6 @@ Ensure the following workloads and components are installed via the Visual Studi
 - Connection: Ensure your local tnsnames.ora or Easy Connect string is correctly configured within the web.config connection string.
 - Version: The application requires access to an Oracle instance (v12c or higher).
 
-## 🚀 Getting Started
-
 ## **🚀 Getting Started**
 
 Follow these steps to configure your local environment and connect to the database and services.
@@ -158,12 +155,9 @@ Check your .gitignore! Ensure the files below are ignored so you don't accidenta
 - appSettings.config 
 - wcfEndpoints.config
 
-<<<<<<< HEAD
 appSettings.config
 wcfEndpoints.configl
 
-=======
->>>>>>> 4d0d219c963b0807387e646921bcd6cf311d752f
 ## **🧪 Testing the Service**
 
 The project utilizes NUnit 3 as the primary testing framework. Tests are fully integrated into the Visual Studio **2026** ecosystem. ## Prerequisites for Testing Ensure the following packages are installed via NuGet in your Test Project:
@@ -214,7 +208,3 @@ namespace OPAOWebService.Test.Unit.Utils
         }
 ```
 
-
-## **💻 Client Integration**
-
----
