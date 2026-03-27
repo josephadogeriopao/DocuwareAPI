@@ -50,7 +50,7 @@ The system follows a Layered Service Architecture to ensure a strict separation 
 
 ------------------------------ 
 
-<img src="./assets/images/project.png" alt="View Sketch 🎨" width="20%" height="400"/>
+<img src="./assets/images/architecture.png" alt="View Sketch 🎨" width="20%" height="400"/>
 
 📁 Project Folder Structure :
 

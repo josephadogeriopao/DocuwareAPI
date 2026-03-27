@@ -7,13 +7,13 @@
       <FileName>Global.asax.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="OPAOWebService.DocuwareWebService" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="17" Y="1.5" Width="1.5" />
+  <Class Name="OPAOWebService.DocuwareWebService" BaseTypeListCollapsed="true">
+    <Position X="0.5" Y="1.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAIAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Services\DocuwareWebService.asmx.cs</FileName>
     </TypeIdentifier>
-    <Lollipop Position="0.2" Collapsed="true" />
+    <Lollipop Position="1.3" />
   </Class>
   <Class Name="OPAOWebService.Business.Interfaces.BaseValidator" Collapsed="true">
     <Position X="4" Y="0.5" Width="1.5" />
@@ -32,7 +32,7 @@
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
   <Class Name="OPAOWebService.Business.Validators.AppraisedValidator" Collapsed="true">
-    <Position X="0.75" Y="1.75" Width="1.5" />
+    <Position X="3.25" Y="5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AQAAAAAAAAAAAAAAAAgEAAAAAAAAAAAAAAAEEAAAAAA=</HashCode>
       <FileName>Business\Validators\AppraisedValidator.cs</FileName>
@@ -40,7 +40,7 @@
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="OPAOWebService.Business.Validators.MetaValidator" Collapsed="true">
-    <Position X="3" Y="1.75" Width="1.5" />
+    <Position X="3" Y="3" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AQAAAAAAAAAAAAAAAAggAAAAABAAIAAAAAAABAAAAAA=</HashCode>
       <FileName>Business\Validators\MetaValidator.cs</FileName>
@@ -48,7 +48,7 @@
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="OPAOWebService.Business.Validators.TaxYearValidator" Collapsed="true">
-    <Position X="4.5" Y="2.75" Width="1.5" />
+    <Position X="5.75" Y="3" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AQAAAAAAAAAAAAAAAAgAAAAAAAAAAEAAAAAAAAAAAAA=</HashCode>
       <FileName>Business\Validators\TaxYearValidator.cs</FileName>
@@ -90,7 +90,7 @@
   <Class Name="OPAOWebService.Data.Contants.DatabaseQueries" Collapsed="true">
     <Position X="15.25" Y="1.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAIAAAAAAAA=</HashCode>
+      <HashCode>AAAAAAAAAAAAAAEAEAAAQAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Data\Constants\DatabaseQueries.cs</FileName>
     </TypeIdentifier>
   </Class>
@@ -137,7 +137,7 @@
     <Position X="13.5" Y="2.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
-      <FileName>Infrastructure\Logger\LogginConfig.cs</FileName>
+      <FileName>Infrastructure\Logger\LoggingConfig.cs</FileName>
     </TypeIdentifier>
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
@@ -292,7 +292,7 @@
     <TypeIdentifier />
   </Class>
   <Class Name="System.ServiceModel.Security.WSSecurityTokenSerializer" Collapsed="true">
-    <Position X="1.75" Y="0.75" Width="1.5" />
+    <Position X="5" Y="5.25" Width="1.5" />
     <TypeIdentifier />
   </Class>
   <Class Name="System.Web.HttpApplication" Collapsed="true">
@@ -392,8 +392,8 @@
       <FileName>Infrastructure\Proxy\Interfaces\ITransactionServiceProxy.cs</FileName>
     </TypeIdentifier>
   </Interface>
-  <Interface Name="OPAOWebService.Services.IDocuwareWebService" Collapsed="true">
-    <Position X="11.75" Y="6.75" Width="1.5" />
+  <Interface Name="OPAOWebService.Services.IDocuwareWebService">
+    <Position X="2" Y="0.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Services\Interfaces\IDocuwareWebService.cs</FileName>
