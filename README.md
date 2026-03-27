@@ -26,7 +26,6 @@ A robust, production-ready C# WCF (Windows Communication Foundation) web service
     <li><a href="#technology-stack">Technology Stack</a> </li>
     <li><a href="#prerequisites">Prerequisites</a> </li>
     <li><a href="#getting-started">Getting Started</a> </li>
-    <li><a href="#configuration">Configuration</a> </li>
     <li><a href="#testing-the-service">Testing the Service</a> </li>
     <li><a href="#client-integration">Client Integration</a> </li>
 </ul>
@@ -95,13 +94,11 @@ OPAOWebService/
 | 🗄️ Database |	`Oracle Database (via ODP.NET Managed Driver) 122.23.1:` |
 | 🛡️ Security |	`WS-Security 1.0 WCF Message Security` |
 | 📝 Logging |	`SeriLog` |
-| 📊 Documentation | `Mermaid` |
+| 📊 Documentation | `Mermaid`, `Class Designer` |
 | 🧪 Testing | `NUnit Framework` |
 
 ## **🛠 Prerequisites**
 
-
-🚀 Prerequisites
 Before running or deploying the service, ensure your local development environment meets the following requirements:
 ## Windows Features (IIS & WCF)
 You must enable the **WCF** Activation components in Windows to host the service locally.
@@ -120,6 +117,8 @@ Ensure the following workloads and components are installed via the Visual Studi
 ## Database Connectivity
 - Connection: Ensure your local tnsnames.ora or Easy Connect string is correctly configured within the web.config connection string.
 - Version: The application requires access to an Oracle instance (v12c or higher).
+
+## **🚀 Getting Started**
 
 ## **🚀 Getting Started**
 
@@ -153,9 +152,8 @@ Quick Tip for your .gitignore
 To ensure you don't accidentally commit your passwords, make sure your .gitignore file includes these two lines:
 
 appSettings.config
-wcfEndpoints.config
+wcfEndpoints.configl
 
-## **⚙️ Configuration**
 ## **🧪 Testing the Service**
 
 The project utilizes NUnit 3 as the primary testing framework. Tests are fully integrated into the Visual Studio **2026** ecosystem. ## Prerequisites for Testing Ensure the following packages are installed via NuGet in your Test Project:
