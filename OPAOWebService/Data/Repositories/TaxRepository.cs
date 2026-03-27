@@ -37,7 +37,6 @@ namespace OPAOWebService.Data.Repositories
                 try
                 {
                     conn.Open();
-                    Debug.WriteLine("Connected to Oracle: " + conn.ServerVersion);
                     String sqlQuery = DatabaseQueries.GetCurrentTaxYearQuery();
                     Debug.WriteLine("sql query get tax year: " + sqlQuery);
 
