@@ -118,42 +118,52 @@ Ensure the following workloads and components are installed via the Visual Studi
 - Connection: Ensure your local tnsnames.ora or Easy Connect string is correctly configured within the web.config connection string.
 - Version: The application requires access to an Oracle instance (v12c or higher).
 
-## **🚀 Getting Started**
+## 🚀 Getting Started
 
 ## **🚀 Getting Started**
 
 Follow these steps to configure your local environment and connect to the database and services.
-1. Configuration Setup
-The project uses template files for sensitive configurations. You must create local versions and fill in your credentials.
-App Settings
 
-   1. Rename appSettings.config.template to appSettings.config.
-   2. Update the following keys with your local/dev credentials:
-   * Database: DB_HOSTNAME, DB_PORT, DB_SID, DB_USERNAME, DB_PASSWORD
-      * Web Account: USERNAME, PASSWORD, TRANS_NAME, JUR
-      * Submit Mode: Set SUBMIT_MODE to Save (default), Commit, Validate, or ForceCommit.
-   
-WCF Endpoints
+### 1. Service Reference (Connected Services)
+This project consumes Iasworld Service. If the reference is missing or needs updating:
+1. In Visual Studio, right-click `Connected Services` > `Add Service Reference`.
+2. Enter the Address: `YOUR CONNECTED SERVICE ADDRESS`  (e.g., `http://server/service.svc`)
+3. Set the Namespace/Variable name to: `IasworldTransactionService`
 
-   1. Rename wcfEndpoints.config.template to wcfEndpoints.config.
-   2. Update the address attribute in the <endpoint> tag with your specific service URL:
-   
-   <endpoint address="YOUR_CONNECTED_SERVICE_ADDRESS" ... />
-   
-   
-2. Security (Production Only)
-If deploying to a live IIS server, it is recommended to encrypt these sections using aspnet_regiis.
+### 2. File Setup
+The project uses template files for sensitive configurations. You must create local versions:
+1. Rename `appSettings.config.template` to `appSettings.config`.
+2. Rename `wcfEndpoints.config.template` to `wcfEndpoints.config`.
 
-# Example to encrypt appSettings
+### 3. Configuration Details
+Update the new files with your credentials. Refer to the table below for key descriptions:
+
+
+| File | Key / Attribute | Description |
+| :--- | :--- | :--- |
+| `appSettings.config` | `DB_...` | Host, Port, SID, and Credentials for the Oracle/SQL Instance. |
+| `appSettings.config` | `SUBMIT_MODE` | Options: `Save` (default), `Commit`, `Validate`, or `ForceCommit`. |
+| `appSettings.config` | `JUR` | Your specific Jurisdiction code. |
+| `wcfEndpoints.config`| `address` | The full SOAP URL (e.g., `http://server/service.svc`). |
+
+### 3. Security & Production
+If deploying to a live IIS server, encrypt these sections to protect plain-text passwords:
+```bash
+# Encrypt the appSettings section in your physical folder
 aspnet_regiis -pef "appSettings" "C:\path\to\your\app"
+```
 
-------------------------------
-Quick Tip for your .gitignore
-To ensure you don't accidentally commit your passwords, make sure your .gitignore file includes these two lines:
+[!IMPORTANT]
+Check your .gitignore! Ensure the files below are ignored so you don't accidentally commit passwords to the repo.
+- appSettings.config 
+- wcfEndpoints.config
 
+<<<<<<< HEAD
 appSettings.config
 wcfEndpoints.configl
 
+=======
+>>>>>>> 4d0d219c963b0807387e646921bcd6cf311d752f
 ## **🧪 Testing the Service**
 
 The project utilizes NUnit 3 as the primary testing framework. Tests are fully integrated into the Visual Studio **2026** ecosystem. ## Prerequisites for Testing Ensure the following packages are installed via NuGet in your Test Project:
