@@ -21,20 +21,23 @@ A robust, production-ready C# WCF (Windows Communication Foundation) web service
 ## 📋 Table of Contents
 
 <ul>
-    <li><a href="#project-overview">Project Overview</a> </li>
-    <li><a href="#architecture">Architecture</a> </li>
-    <li><a href="#technology-stack">Technology Stack</a> </li>
-    <li><a href="#prerequisites">Prerequisites</a> </li>
-    <li><a href="#getting-started">Getting Started</a> </li>
-    <li><a href="#testing-the-service">Testing the Service</a> </li>
+    <li><a href="#project-overview">🏗 Project Overview</a> </li>
+    <li><a href="#architecture">🏛 Architecture</a> </li>
+    <li><a href="#workflow-diagrams">⚙️ Workflow & Interaction Diagrams</a></li>
+    <li><a href="#api-reference">🚀 Service Endpoints & API Reference</a></li>
+    <li><a href="#technology-stack">💎 Technology Stack</a> </li>
+    <li><a href="#prerequisites">🛠 Prerequisites</a> </li>
+    <li><a href="#getting-started">🚀 Getting Started</a> </li>
+    <li><a href="#testing-the-service">🧪 Testing the Service</a> </li>
 </ul>
 
 ---
-
+<a id="project-overview"></a>
 ## **🏗 Project Overview**
 
 This project provides a standard WCF implementation for a modern Docuware API serving as proxy and handles complex transactions. It is designed to be consumed by legacy ERP systems (via SOAP).
 
+<a id="architecture"></a>
 
 ## **🏛 Architecture**
 The system follows a Layered Service Architecture to ensure a strict separation of concerns between communication protocols, business logic, and data persistence.
@@ -48,9 +51,124 @@ The system follows a Layered Service Architecture to ensure a strict separation 
 | 💾 Data Access | Acts as the Repository Layer. Handles all database interactions and queries. | `TaxRepository.cs` |
 | ⚙️ Infrastructure | Handles cross-cutting concerns like logging, security, and WCF configuration. | `Web.config`, `LoggingConfig.cs`, `TransactionServiceProxy.cs` |
 
------------------------------- 
+#### 6-Tier Layered Service Architecture Diagram 
 
 <img src="./assets/images/architecture.png" alt="View Sketch 🎨" width="20%" height="400"/>
+
+### 🧩 Class Structure
+This diagram shows the relationships between the Service interfaces, Implement
+
+<details>
+<summary><b>🔍 Click to view Class Diagram</b></summary>
+
+```mermaid
+---
+title:  DocuwareAPI Class Diagram
+---
+classDiagram
+    direction TB
+
+    %% --- LAYER 1: WEB (ORANGE) ---
+    class WebService { <<System.Web.Services>> }
+    class DocuwareWebService {
+        << (🌐, #e65100) ASMX Service >>
+        -ITaxService taxService
+        +DocuwareWebService(ITaxService taxService)
+        +GetAssessmentUpdateStatus(...) AssessmentStatusResponse
+    }
+
+    %% --- LAYER 2: BUSINESS (BLUE) ---
+    class ITaxService { << (⚙️, #01579b) interface >> }
+    class TaxService {
+        << (⚙️, #01579b) Service >>
+        -ITaxRepository taxRepository
+        -ITransactionClientFactory transactionClientFactory
+        -ITransactionGetRequestFactory transactionGetRequestFactory
+        +UpdatePropertyValuation(AssessmentStatusRequest request) int
+    }
+    class BaseTaxProcessor { <<abstract>> #decimal taxRate }
+    class IValidator { <<interface>> +Validate() bool }
+
+    %% --- LAYER 3: DATA & PROXY (GREEN) ---
+    class ITaxRepository { <<interface>> }
+    class TaxRepository { << (📦, #2e7d32) Repo >> }
+    class ITransactionServiceProxy { <<interface>> }
+    class TransactionServiceProxy {
+        << (🛰️, #01579b) Proxy >>
+        -ITransactionClientFactory _clientFactory
+        +GetTransactionXml(TransactionGetRequest req) string
+    }
+    class IDatabaseConnection { <<interface>> }
+    class DatabaseConnection { << (🗄️, #2e7d32) Util >> }
+
+    %% --- LAYER 4: FACTORIES (TEAL) ---
+    class ITransactionClientFactory { <<interface>> }
+    class TransactionClientFactory { }
+    class ITransactionGetRequestFactory { <<interface>> }
+    class TransactionGetRequestFactory { }
+
+    %% --- LAYER 5: MODELS & ENTITIES (GRAY) ---
+    class IXElement { <<interface>> }
+    class Aprval { <<Local Entity>> }
+    class Asmt { <<Local Entity>> }
+    class Comnt { <<Local Entity>> }
+    class Info { <<Local XML Node>> }
+    class Property { <<Local XML Node>> }
+    class AssessmentStatusRequest { <<DataContract>> }
+    class AssessmentStatusResponse { <<DataContract>> }
+
+    %% --- RELATIONSHIPS ---
+    IDocuwareWebService <|.. DocuwareWebService
+    ITaxService <|.. TaxService
+    ITaxRepository <|.. TaxRepository
+    IDatabaseConnection <|.. DatabaseConnection
+    ITransactionServiceProxy <|.. TransactionServiceProxy
+    ITransactionClientFactory <|.. TransactionClientFactory
+    ITransactionGetRequestFactory <|.. TransactionGetRequestFactory
+    IXElement <|.. Asmt
+    IXElement <|.. Aprval
+    IXElement <|.. Comnt
+    WebService <|-- DocuwareWebService
+    BaseTaxProcessor <|-- TaxService
+
+    %% Injections (Aggregation)
+    DocuwareWebService o-- ITaxService : «injects»
+    TaxService o-- ITaxRepository : «injects»
+    TaxService o-- ITransactionClientFactory : «injects»
+    TaxService o-- ITransactionGetRequestFactory : «injects»
+
+    %% Method-Level (Instantiation)
+    DocuwareWebService ..> AssessmentStatusRequest : «instantiates»
+    DocuwareWebService ..> AssessmentStatusResponse : returns
+    TaxService ..> TransactionServiceProxy : «instantiates»
+    TaxService ..> Info : «local»
+    TaxService ..> Property : «local»
+    TaxService ..> IValidator : «uses»
+    TaxService ..> Aprval : «instantiates»
+    TaxService ..> Asmt : «instantiates»
+    TaxService ..> Comnt : «instantiates»
+	TaxService ..> AssessmentStatusRequest : «processes»
+    TaxRepository ..> DatabaseConnection : «uses»
+
+    %% --- STYLING ---
+    style WebService fill:#ffe0b2,stroke:#e65100
+    style DocuwareWebService fill:#ffe0b2,stroke:#e65100
+    style ITaxService fill:#e1f5fe,stroke:#01579b
+    style TaxService fill:#e1f5fe,stroke:#01579b
+    style ITaxRepository fill:#e8f5e9,stroke:#2e7d32
+    style TaxRepository fill:#e8f5e9,stroke:#2e7d32
+    style TransactionServiceProxy fill:#e1f5fe,stroke:#01579b
+    style ITransactionClientFactory fill:#e0f2f1,stroke:#004d40
+    style AssessmentStatusRequest fill:#f5f5f5,stroke:#9e9e9e
+    style Aprval fill:#f5f5f5,stroke:#9e9e9e
+    style Asmt fill:#f5f5f5,stroke:#9e9e9e
+    style Comnt fill:#f5f5f5,stroke:#9e9e9e
+
+```
+
+</details>
+------------------------------ 
+
 
 📁 Project Folder Structure :
 
@@ -81,7 +199,165 @@ OPAOWebService/
 └── 📂 Utils/                   # 🔧 Common helper methods
 
  ```
+<a id="workflow-diagrams"></a>
+## ⚙️ Workflow & Interaction Diagrams
 
+<details>
+<summary><b>🔍 Click to view Process Flow & API Sequence Diagrams</b></summary>
+
+### 🔄 Process Flow : ` GetAssessmentUpdateStatus`
+The flowchart below outlines the internal logic and validation steps for property valuation updates.
+
+```mermaid
+---
+title:  GetAssessmentUpdateStatus Logic
+---
+flowchart TD
+    Start([Start]) --> GetYear[Get Current Tax Year]
+    GetYear --> ValidateInput[Run Input Validators]
+    ValidateInput --> CheckParid{Is Parid Valid?}
+    
+    CheckParid -- No --> ThrowNotFound[Throw EntityNotFoundException]
+    CheckParid -- Yes --> GetProxy[Initialize TransactionProxy]
+    
+    GetProxy --> GetXml[Request XML from Iasworld]
+    GetXml --> XmlCheck{Is XML Valid?}
+    
+    XmlCheck -- No --> ThrowXmlErr[Throw XmlException]
+    XmlCheck -- Yes --> ParseNodes[Parse INFO & PROPERTY Nodes]
+    
+    ParseNodes --> LockCheck{Is Record Locked?}
+    LockCheck -- Yes --> ThrowLock[Throw ParcelLockedException]
+    LockCheck -- No --> BuildObjs[Build Aprval, Asmt, Comnt DTOs]
+    
+    BuildObjs --> ConvertXml[Convert DTOs to Transaction XML]
+    ConvertXml --> ValidateIas[Validate via Proxy]
+    
+    ValidateIas --> ErrorCheck{IAS Errors?}
+    ErrorCheck -- Yes --> ThrowFail[Throw TransactionFailedException]
+    ErrorCheck -- No --> Finalize[Check Submit Mode & Post]
+    
+    Finalize --> End([End])
+
+```
+
+### 📡 API Sequence
+This diagram shows the message exchange between service layers during a successful transaction.
+
+
+```mermaid
+---
+title:  GetAssessmentUpdateStatus Sequence
+---
+sequenceDiagram
+    participant Client
+    participant TS as TaxService
+    participant TR as TaxRepository
+    participant TSP as TransactionServiceProxy
+    
+    Client->>TS: UpdatePropertyValuation(params)
+    TS->>TR: GetCurrentTaxYear()
+    TR-->>TS: taxYear
+    
+    Note over TS: Instantiate Validators
+    TS->>TR: IsValidParid(Parid, taxYear)
+    TR-->>TS: isValid
+    
+    alt isNotValid
+        TS-->>Client: throw EntityNotFoundException
+    end
+    
+    TS->>TSP: GetTransactionXml(request)
+    TSP-->>TS: returnXml
+    
+    alt returnXml is Empty/Invalid
+        TS-->>Client: throw Exception
+    end
+    
+    Note over TS: Parse XML & Business Rules
+    
+    TS->>TSP: ValidateTransactionXml(transactionString)
+    TSP-->>TS: transactionSubmitResponse
+    
+    alt Has Errors
+        TS-->>Client: throw TransactionFailedException
+    end
+    
+    TS-->>Client: return result
+
+```
+
+</details>
+
+<a id="api-reference"></a>
+
+## **🚀 Service Endpoints & API Reference**
+<details>
+<summary><b>🔍 Click to view Service Endpoints & API Reference</b></summary>
+
+
+## 1  GetAssessmentUpdateStatus 
+Updates the valuation details for a specific property parcel. This operation includes a multi-step validation against the Iasworld proxy as detailed in the Workflow & Interaction Diagrams.
+
+*   **Method Type:** `SOAP` / `POST`
+*   **Parameters:**
+    *   `ParcelId` (string): The unique parcel identifier.
+    *   `ReasonCode` (string): The reason for the update.
+    *   `RevisedLand` (int): The revised land amount.
+    *   `ReavisedBuilding` (int): The revised building amount.
+    *   `RevistedTotal` (int): The revised total amount.
+    *   `Comment` (string): The description/notes about the transaction.
+    *   `ManualCode` (string): The flag of the update.
+*   **Returns:** `AssessmentStatusResponse` (Object)
+
+Example Usage (C# Client):
+
+```c#
+var client = new DocuwareWebServiceClient();
+
+string ParidId = "ParcelId";
+string ReasonCode = "ReasonCode";
+int RevisedLand = 100000;
+int RevisedBuilding;
+int RevisedTotal;
+string Comment= "this is a updated of the parcel";
+string ManualCode = "EXCAMPLE";
+
+var response = client.UpdatePropertyValuation(ParCELid, ReasonCode, RevisedLand, RevisedBuilding, RevisedTotal, Comment, ManualCode);
+    
+if (response.StatusCode == 1)
+{
+    Console.WriteLine($"Update successful.");
+}
+else{
+    Console.WriteLine($"Update failed.");
+
+}
+```
+
+Response Object Structure (TransactionSubmitResponse):
+
+| Property | Type | Description |
+|---|---|---|
+| IsSuccess | bool | True if the transaction was accepted by the proxy. |
+| ReferenceNumber | string | The unique ID generated for this update. |
+| ValidationErrors | List<string> | A list of any soft-warnings or errors returned by the IAS system. |
+| LastUpdated | DateTime | Timestamp of the finalized transaction. |
+
+Sample XML Response:
+
+```xml
+<TransactionSubmitResponse>
+   <IsSuccess>true</IsSuccess>
+   <ReferenceNumber>TXN-88210-OPAO</ReferenceNumber>
+   <ValidationErrors />
+   <LastUpdated>2026-03-24T14:30:00Z</LastUpdated>
+</TransactionSubmitResponse>
+```
+
+</details>
+
+<a id="technology-stack"></a>
 ## **💎 Technology Stack**
 | Category | Component |
 |---|---|
@@ -96,6 +372,7 @@ OPAOWebService/
 | 📊 Documentation | `Mermaid`, `Class Designer` |
 | 🧪 Testing | `NUnit Framework` |
 
+<a id="prerequisites"></a>
 ## **🛠 Prerequisites**
 
 Before running or deploying the service, ensure your local development environment meets the following requirements:
@@ -117,6 +394,7 @@ Ensure the following workloads and components are installed via the Visual Studi
 - Connection: Ensure your local tnsnames.ora or Easy Connect string is correctly configured within the web.config connection string.
 - Version: The application requires access to an Oracle instance (v12c or higher).
 
+- <a id="getting-started"></a>
 ## **🚀 Getting Started**
 
 Follow these steps to configure your local environment and connect to the database and services.
@@ -158,6 +436,7 @@ Check your .gitignore! Ensure the files below are ignored so you don't accidenta
 appSettings.config
 wcfEndpoints.configl
 
+<a id="testing-the-service"></a>
 ## **🧪 Testing the Service**
 
 The project utilizes NUnit 3 as the primary testing framework. Tests are fully integrated into the Visual Studio **2026** ecosystem. ## Prerequisites for Testing Ensure the following packages are installed via NuGet in your Test Project:
