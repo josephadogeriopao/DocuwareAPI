@@ -201,7 +201,6 @@ classDiagram
 ```
 
 </details>
------------------------------- 
 
 <a id="folder-structure"></a>
 
@@ -440,7 +439,7 @@ Ensure the following workloads and components are installed via the Visual Studi
 - Connection: Ensure your local tnsnames.ora or Easy Connect string is correctly configured within the web.config connection string.
 - Version: The application requires access to an Oracle instance (v12c or higher).
 
-- <a id="getting-started"></a>
+<a id="getting-started"></a>
 ## **🚀 Getting Started**
 
 Follow these steps to configure your local environment and connect to the database and services.
@@ -458,7 +457,6 @@ The project uses template files for sensitive configurations. You must create lo
 <a id="configuration"></a>
 ### 3. Configuration Details
 Update the new files with your credentials. Refer to the table below for key descriptions:
-
 
 | File | Key / Attribute | Description |
 | :--- | :--- | :--- |
