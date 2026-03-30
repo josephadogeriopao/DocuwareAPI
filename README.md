@@ -22,7 +22,9 @@ A robust, production-ready C# WCF (Windows Communication Foundation) web service
 
 <ul>
     <li><a href="#project-overview">🏗 Project Overview</a> </li>
-    <li><a href="#architecture">🏛 Architecture</a> </li>
+    <li><a href="#architecture">🏛 Architecture</a>
+        <li><a href="#6-layered-service">6-Tier Layered Service Architecture Diagram </a></li>
+    </li>
     <li><a href="#workflow-diagrams">⚙️ Workflow & Interaction Diagrams</a></li>
     <li><a href="#api-reference">🚀 Service Endpoints & API Reference</a></li>
     <li><a href="#technology-stack">💎 Technology Stack</a> </li>
@@ -38,7 +40,6 @@ A robust, production-ready C# WCF (Windows Communication Foundation) web service
 This project provides a standard WCF implementation for a modern Docuware API serving as proxy and handles complex transactions. It is designed to be consumed by legacy ERP systems (via SOAP).
 
 <a id="architecture"></a>
-
 ## **🏛 Architecture**
 The system follows a Layered Service Architecture to ensure a strict separation of concerns between communication protocols, business logic, and data persistence.
 
@@ -51,6 +52,7 @@ The system follows a Layered Service Architecture to ensure a strict separation 
 | 💾 Data Access | Acts as the Repository Layer. Handles all database interactions and queries. | `TaxRepository.cs` |
 | ⚙️ Infrastructure | Handles cross-cutting concerns like logging, security, and WCF configuration. | `Web.config`, `LoggingConfig.cs`, `TransactionServiceProxy.cs` |
 
+<a id="6-layered-service"></a>
 #### 6-Tier Layered Service Architecture Diagram 
 
 <img src="./assets/images/architecture.png" alt="View Sketch 🎨" width="20%" height="400"/>
