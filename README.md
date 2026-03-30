@@ -23,14 +23,29 @@ A robust, production-ready C# WCF (Windows Communication Foundation) web service
 <ul>
     <li><a href="#project-overview">🏗 Project Overview</a> </li>
     <li><a href="#architecture">🏛 Architecture</a>
-        <li><a href="#6-layered-service">6-Tier Layered Service Architecture Diagram </a></li>
+		<ul>
+        	<li><a href="#six-layered-service">6-Tier Layered Service Architecture Diagram </a></li>
+        	<li><a href="#class-diagram">🧩 Class Diagram </a></li>
+	        <li><a href="#folder-structure">📁 Project Folder Structure </a></li>
+		</ul>
     </li>
     <li><a href="#workflow-diagrams">⚙️ Workflow & Interaction Diagrams</a></li>
-    <li><a href="#api-reference">🚀 Service Endpoints & API Reference</a></li>
+    <li><a href="#api-reference">🚀 Service Endpoints & API Reference</a>
+		<ul>
+			<li><a href="#GetAssessmentUpdateStatus">1. GetAssessmentUpdateStatus</a></li>
+		</ul> 
+	</li>
     <li><a href="#technology-stack">💎 Technology Stack</a> </li>
     <li><a href="#prerequisites">🛠 Prerequisites</a> </li>
     <li><a href="#getting-started">🚀 Getting Started</a> </li>
-    <li><a href="#testing-the-service">🧪 Testing the Service</a> </li>
+    <li><a href="#testing-the-service">🧪 Testing the Service</a>
+		<ul>
+			<li><a href="#testing-explorer">Running Tests via Test Explorer
+</a></li>
+        	<li><a href="#debugging-test">Debugging a Specific Test</a></li>
+        	<li><a href="#testing-example">Example Test Structure</a></li>
+		</ul>
+	</li>
 </ul>
 
 ---
@@ -52,11 +67,12 @@ The system follows a Layered Service Architecture to ensure a strict separation 
 | 💾 Data Access | Acts as the Repository Layer. Handles all database interactions and queries. | `TaxRepository.cs` |
 | ⚙️ Infrastructure | Handles cross-cutting concerns like logging, security, and WCF configuration. | `Web.config`, `LoggingConfig.cs`, `TransactionServiceProxy.cs` |
 
-<a id="6-layered-service"></a>
-#### 6-Tier Layered Service Architecture Diagram 
+<a id="six-layered-service"></a>
+### 6-Tier Layered Service Architecture Diagram 
 
 <img src="./assets/images/architecture.png" alt="View Sketch 🎨" width="20%" height="400"/>
 
+<a id="class-diagram"></a>
 ### 🧩 Class Structure
 This diagram shows the relationships between the Service interfaces, Implement
 
@@ -171,8 +187,13 @@ classDiagram
 </details>
 ------------------------------ 
 
+<a id="folder-structure"></a>
 
 📁 Project Folder Structure :
+
+<details>
+<summary><b>🔍 Click to view Project Folder Structure</b></summary>
+
 
 ```
 OPAOWebService/
@@ -201,6 +222,8 @@ OPAOWebService/
 └── 📂 Utils/                   # 🔧 Common helper methods
 
  ```
+</details>
+
 <a id="workflow-diagrams"></a>
 ## ⚙️ Workflow & Interaction Diagrams
 
@@ -297,8 +320,9 @@ sequenceDiagram
 <details>
 <summary><b>🔍 Click to view Service Endpoints & API Reference</b></summary>
 
+<a id="GetAssessmentUpdateStatus"></a>
 
-## 1  GetAssessmentUpdateStatus 
+### 1  GetAssessmentUpdateStatus 
 Updates the valuation details for a specific property parcel. This operation includes a multi-step validation against the Iasworld proxy as detailed in the Workflow & Interaction Diagrams.
 
 *   **Method Type:** `SOAP` / `POST`
@@ -447,6 +471,7 @@ The project utilizes NUnit 3 as the primary testing framework. Tests are fully i
 - NUnit3TestAdapter: Allows Visual Studio Test Explorer to *see* and run the tests.
 - Microsoft.**NET**.Test.Sdk: Required for the test engine to interface with the project.
 
+<a id="testing-explorer"></a>
 ### Running Tests via Test Explorer
 
     1. Open Test Explorer: Go to the top menu: Test > Test Explorer (or press Ctrl + E, T).
@@ -455,7 +480,8 @@ The project utilizes NUnit 3 as the primary testing framework. Tests are fully i
     4. Analyze Results:
     * ✅ Green Check: The test passed successfully.
     * ❌ Red X: The test failed. Check the Test Detail Summary at the bottom for the error message and Stack Trace.
-    
+
+<a id="debugging-test"></a>
 ### Debugging a Specific Test
 If a test is failing within the Business or Data layers:
 
@@ -463,6 +489,7 @@ If a test is failing within the Business or Data layers:
     2. Select Debug.
     3. Visual Studio will hit your breakpoints, allowing you to inspect the finalConnString or logic flow in real-time.
 
+<a id="testing-example"></a>
 ### Example Test Structure
 
 ```bash
