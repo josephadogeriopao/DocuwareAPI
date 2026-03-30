@@ -132,7 +132,7 @@ namespace OPAOWebService.Business
             {
                 // Log to DB: This is a business event, not a system crash.
                 dbLog.Warning("Access Denied: Parcel {ParcelId} is locked by Transaction {TransID}.",
-                              information.ParcelId, information.TransactionID);
+                              information.ParcelId, information.TransactionId);
 
                 throw new ParcelLockedException(information, "TaxService.cs");
             }

@@ -24,7 +24,7 @@ namespace OPAOWebService.Models.DataContracts
         public string Date { get; set; }
 
         /// <summary>Gets or sets the Transaction ID. A value of "0" typically indicates an unlocked record.</summary>
-        public string TransactionID { get; set; }
+        public string TransactionId { get; set; }
 
         /// <summary>Gets or sets the name of the property owner.</summary>
         public string Owner { get; set; }
@@ -59,7 +59,7 @@ namespace OPAOWebService.Models.DataContracts
         {
             ParcelId = parcelId;
             Date = date;
-            TransactionID = transactionId;
+            TransactionId = transactionId;
             Owner = owner;
             Message = message;
             TaxYear = taxYear;
@@ -75,7 +75,7 @@ namespace OPAOWebService.Models.DataContracts
             if (ChildNode == null) throw new ArgumentNullException(nameof(ChildNode), "The child node does not exist in the Info XML structure.");
             this.ParcelId = ChildNode.Element("PARID")?.Value;
             this.Date = ChildNode.Element("DATE")?.Value;
-            this.TransactionID = ChildNode.Element("TRANS_ID")?.Value;
+            this.TransactionId = ChildNode.Element("TRANS_ID")?.Value;
             this.Owner = ChildNode.Element("OWNER")?.Value;
             this.Message = ChildNode.Element("MSG")?.Value;
             this.TaxYear = ChildNode.Element("TAXYR")?.Value;
@@ -87,7 +87,7 @@ namespace OPAOWebService.Models.DataContracts
         /// <returns>True if the <see cref="TransactionID"/> is not "0"; otherwise, false.</returns>
         public bool IsLocked()
         {
-            return TransactionID != "0";
+            return TransactionId != "0";
         }
     }
 }

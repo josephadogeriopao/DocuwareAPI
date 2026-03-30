@@ -7,7 +7,7 @@ using System.Xml.Linq;
 namespace OPAOWebService.Test.Unit.Models.DataContracts
 {
     [TestFixture]
-    internal class InfoTests
+    internal class InformationTests
     {
         private XElement CreateValidXml(string parid = "P1", string trans = "10", string owner = "DOE", string msg = "Success", string taxyr = "2025") =>
             new XElement("Record",
@@ -27,8 +27,8 @@ namespace OPAOWebService.Test.Unit.Models.DataContracts
         [TestCase("0")]
         public void IsLocked_WhenTransIdIsZero_ReturnsFalse(string transId)
         {
-            var info = new Info { TransID = transId };
-            Assert.That(info.IsLocked(), Is.False);
+            var information = new Information { TransactionId = transId };
+            Assert.That(information.IsLocked(), Is.False);
         }
 
         [Test]
@@ -38,8 +38,8 @@ namespace OPAOWebService.Test.Unit.Models.DataContracts
         [TestCase("5000")]
         public void IsLocked_WhenTransIdIsNonZero_ReturnsTrue(string transId)
         {
-            var info = new Info { TransID = transId };
-            Assert.That(info.IsLocked(), Is.True);
+            var information = new Information { TransactionId = transId };
+            Assert.That(information.IsLocked(), Is.True);
         }
 
         [Test]
@@ -50,12 +50,12 @@ namespace OPAOWebService.Test.Unit.Models.DataContracts
         public void XmlConstructor_ValidXml_MapsAllProperties(string parid, string trans, string owner)
         {
             var xml = CreateValidXml(parid, trans, owner);
-            var info = new Info(xml);
+            var information = new Information(xml);
             Assert.Multiple(() =>
             {
-                Assert.That(info.Parid, Is.EqualTo(parid));
-                Assert.That(info.TransID, Is.EqualTo(trans));
-                Assert.That(info.Owner, Is.EqualTo(owner));
+                Assert.That(information.ParcelId, Is.EqualTo(parid));
+                Assert.That(information.TransactionId, Is.EqualTo(trans));
+                Assert.That(information.Owner, Is.EqualTo(owner));
             });
         }
 
@@ -66,10 +66,10 @@ namespace OPAOWebService.Test.Unit.Models.DataContracts
         [TestCase("P3", "T3", "2026")]
         public void ParameterizedConstructor_MapsAllArgsCorrectly(string p, string t, string yr)
         {
-            var info = new Info(p, "2025-01-01", t, "Own", "Msg", yr);
-            Assert.That(info.Parid, Is.EqualTo(p));
-            Assert.That(info.TransID, Is.EqualTo(t));
-            Assert.That(info.Taxyr, Is.EqualTo(yr));
+            var information = new Information(p, "2025-01-01", t, "Own", "Message", yr);
+            Assert.That(information.ParcelId, Is.EqualTo(p));
+            Assert.That(information.TransactionId, Is.EqualTo(t));
+            Assert.That(information.TaxYear, Is.EqualTo(yr));
         }
 
         [Test]
@@ -83,8 +83,8 @@ namespace OPAOWebService.Test.Unit.Models.DataContracts
         {
             var xml = CreateValidXml();
             xml.Element("DATE").Value = dateValue;
-            var info = new Info(xml);
-            Assert.That(info.Date, Is.EqualTo(dateValue));
+            var information = new Information(xml);
+            Assert.That(information.Date, Is.EqualTo(dateValue));
         }
 
         [Test]
@@ -96,8 +96,8 @@ namespace OPAOWebService.Test.Unit.Models.DataContracts
         [TestCase("10.00")]              // Fixed point
         public void IsLocked_WithLargeOrFormattedNumbers_ReturnsTrue(string transId)
         {
-            var info = new Info { TransID = transId };
-            Assert.That(info.IsLocked(), Is.True);
+            var information = new Information { TransactionId = transId };
+            Assert.That(information.IsLocked(), Is.True);
         }
 
 
@@ -112,8 +112,8 @@ namespace OPAOWebService.Test.Unit.Models.DataContracts
         [TestCase(" ")] // Space is not "0", so should be true
         public void IsLocked_WhenTransIdIsAlphaNumericOrNegative_ReturnsTrue(string transId)
         {
-            var info = new Info { TransID = transId };
-            Assert.That(info.IsLocked(), Is.True);
+            var information = new Information { TransactionId = transId };
+            Assert.That(information.IsLocked(), Is.True);
         }
 
         [Test]
@@ -125,8 +125,8 @@ namespace OPAOWebService.Test.Unit.Models.DataContracts
         {
             var xml = CreateValidXml();
             xml.Element("OWNER").Value = inputName;
-            var info = new Info(xml);
-            Assert.That(info.Owner, Is.EqualTo(inputName));
+            var information = new Information(xml);
+            Assert.That(information.Owner, Is.EqualTo(inputName));
         }
 
         [Test]
@@ -136,8 +136,8 @@ namespace OPAOWebService.Test.Unit.Models.DataContracts
         [TestCase("zero")]
         public void IsLocked_WhenTransIdIsNotExactlySingleZero_ReturnsTrue(string transId)
         {
-            var info = new Info { TransID = transId };
-            Assert.That(info.IsLocked(), Is.True);
+            var information = new Information { TransactionId = transId };
+            Assert.That(information.IsLocked(), Is.True);
         }
 
         [Test]
@@ -150,8 +150,8 @@ namespace OPAOWebService.Test.Unit.Models.DataContracts
             string longStr = new string('A', size);
             var xml = CreateValidXml();
             xml.Element("MSG").Value = longStr;
-            var info = new Info(xml);
-            Assert.That(info.Msg.Length, Is.EqualTo(size));
+            var information = new Information(xml);
+            Assert.That(information.Message.Length, Is.EqualTo(size));
         }
 
 
@@ -166,8 +166,8 @@ namespace OPAOWebService.Test.Unit.Models.DataContracts
         {
             var xml = CreateValidXml();
             xml.Element("OWNER").Value = ownerName;
-            var info = new Info(xml);
-            Assert.That(info.Owner, Is.EqualTo(ownerName));
+            var information = new Information(xml);
+            Assert.That(information.Owner, Is.EqualTo(ownerName));
         }
 
         [Test]
@@ -181,8 +181,8 @@ namespace OPAOWebService.Test.Unit.Models.DataContracts
         {
             var xml = CreateValidXml();
             xml.Element("MSG").Value = message;
-            var info = new Info(xml);
-            Assert.That(info.Msg, Is.EqualTo(message));
+            var information = new Information(xml);
+            Assert.That(information.Message, Is.EqualTo(message));
         }
 
 
@@ -201,23 +201,23 @@ namespace OPAOWebService.Test.Unit.Models.DataContracts
             xml.Element(elementToRemove)?.Remove();
 
             // We expect the constructor to succeed even if elements are missing
-            var info = new Info(xml);
+            var information = new Information(xml);
 
-            Assert.IsNotNull(info, "Info object should still be created.");
+            Assert.IsNotNull(information, "Information object should still be created.");
         }
 
         [Test]
         [Category("ResilienceCase")]
         [TestCase("trans_id")] // Lowercase
-        [TestCase("TransID")]  // Pascal
+        [TestCase("TransactionId")]  // Pascal
         [TestCase("TRANSID")]  // Missing underscore
         public void XmlConstructor_WrongCasingOrFormat_SetsDefaultValues(string wrongTag)
         {
             var xml = new XElement("Record", new XElement(wrongTag, "10"));
-            var info = new Info(xml);
+            var information = new Information(xml);
 
             // If tags are wrong/missing, properties should just be null or 0
-            Assert.IsNull(info.TransID, "TransId should be null if tag name is wrong.");
+            Assert.IsNull(information.TransactionId, "TransId should be null if tag name is wrong.");
         }
 
         [Test]
@@ -226,7 +226,7 @@ namespace OPAOWebService.Test.Unit.Models.DataContracts
         {
             // Act & Assert
             // We wrap the constructor call in a lambda () => ...
-            Assert.Throws<ArgumentNullException>(() => new Info(null));
+            Assert.Throws<ArgumentNullException>(() => new Information(null));
         }
 
         [Test]
@@ -237,11 +237,11 @@ namespace OPAOWebService.Test.Unit.Models.DataContracts
         public void XmlConstructor_EmptyXElement_PropertiesAreEmpty(string requiredElement)
         {
             var xml = new XElement("Record");
-            var info = new Info(xml);
+            var information = new Information(xml);
 
             // Accessing properties shouldn't throw NullRef anymore
-            Assert.DoesNotThrow(() => { var val = info.Msg; });
-            Assert.IsNull(info.Msg);
+            Assert.DoesNotThrow(() => { var val = information.Message; });
+            Assert.IsNull(information.Message);
         }
 
         [Test]
@@ -254,7 +254,7 @@ namespace OPAOWebService.Test.Unit.Models.DataContracts
             var xml = new XElement(rootName);
 
             // The service should stay alive even if the XML structure is unexpected
-            Assert.DoesNotThrow(() => new Info(xml));
+            Assert.DoesNotThrow(() => new Information(xml));
         }
 
 
