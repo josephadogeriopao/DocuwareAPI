@@ -50,21 +50,6 @@ namespace OPAOWebService.Test.Unit.Data.Constants
             Assert.That(query, Contains.Substring("A.cur = 'Y'"));
         }
 
-        [Test]
-        [Category("HappyPath")]
-        public void GetNextIaswIdQuery_ReturnsSequenceSelection()
-        {
-            var query = DatabaseQueries.GetNextIaswIdQuery();
-            Assert.That(query.ToUpper(), Contains.Substring("IASW_SEQ.NEXTVAL"));
-        }
-
-        [Test]
-        [Category("HappyPath")]
-        public void GetNextIaswIdQuery_IsSimpleSelect()
-        {
-            var query = DatabaseQueries.GetNextIaswIdQuery();
-            Assert.That(query.Trim().ToUpper().StartsWith("SELECT"));
-        }
         #endregion
 
         #region Edge Cases (8 Tests)
@@ -103,14 +88,6 @@ namespace OPAOWebService.Test.Unit.Data.Constants
 
         [Test]
         [Category("EdgeCase")]
-        public void GetNextIaswIdQuery_DoesNotContainParameters()
-        {
-            var query = DatabaseQueries.GetNextIaswIdQuery();
-            Assert.That(query, Does.Not.Contain(":"));
-        }
-
-        [Test]
-        [Category("EdgeCase")]
         public void GetCurrentTaxYearQuery_TableAliasIsUsed()
         {
             var query = DatabaseQueries.GetCurrentTaxYearQuery();
@@ -133,7 +110,6 @@ namespace OPAOWebService.Test.Unit.Data.Constants
             // Oracle commands via drivers usually should not end in a semicolon
             Assert.IsFalse(DatabaseQueries.GetCurrentTaxYearQuery().Trim().EndsWith(";"));
             Assert.IsFalse(DatabaseQueries.IsValidParcelIdQuery().Trim().EndsWith(";"));
-            Assert.IsFalse(DatabaseQueries.GetNextIaswIdQuery().Trim().EndsWith(";"));
         }
         #endregion
 
@@ -155,22 +131,6 @@ namespace OPAOWebService.Test.Unit.Data.Constants
             Assert.That(query.ToUpper(), Contains.Substring("THISYEAR"));
         }
 
-        [Test]
-        [Category("ExceptionCase")]
-        public void GetNextIaswIdQuery_TargetTableIsDual()
-        {
-            var query = DatabaseQueries.GetNextIaswIdQuery();
-            Assert.That(query.ToUpper(), Contains.Substring("FROM DUAL"));
-        }
-
-        [Test]
-        [Category("ExceptionCase")]
-        public void AllQueries_ArePublicAndAccessible()
-        {
-            Assert.DoesNotThrow(() => DatabaseQueries.GetCurrentTaxYearQuery());
-            Assert.DoesNotThrow(() => DatabaseQueries.IsValidParcelIdQuery());
-            Assert.DoesNotThrow(() => DatabaseQueries.GetNextIaswIdQuery());
-        }
 
         [Test]
         [Category("ExceptionCase")]
@@ -188,13 +148,6 @@ namespace OPAOWebService.Test.Unit.Data.Constants
             Assert.That(query, Does.Not.Contain(":"));
         }
 
-        [Test]
-        [Category("ExceptionCase")]
-        public void Queries_ReturnStaticValuesConsistently()
-        {
-            // Ensures no dynamic logic inside the getter that could change results unexpectedly
-            Assert.AreEqual(DatabaseQueries.GetNextIaswIdQuery(), DatabaseQueries.GetNextIaswIdQuery());
-        }
         #endregion
     }
 

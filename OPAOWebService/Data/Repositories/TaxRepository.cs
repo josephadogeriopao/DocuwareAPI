@@ -65,7 +65,7 @@ namespace OPAOWebService.Data.Repositories
         /// <param name="parcelId">The parcel identification string.</param>
         /// <param name="taxYear">The numeric tax year.</param>
         /// <returns>True if the database returns 'true', otherwise false.</returns>
-        public bool IsValidParid(string parcelId, int taxYear)
+        public bool IsValidParcelId(string parcelId, int taxYear)
         {
             // 'using' ensures the connection is CLOSED and DISPOSED automatically
             using (OracleConnection conn = new DatabaseConnection().CreateConnection())

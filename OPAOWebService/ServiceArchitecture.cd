@@ -7,7 +7,7 @@
       <FileName>Global.asax.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="OPAOWebService.DocuwareWebService" BaseTypeListCollapsed="true">
+  <Class Name="OPAOWebService.DocuwareWebService" Collapsed="true" BaseTypeListCollapsed="true">
     <Position X="0.5" Y="1.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAIAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
@@ -34,7 +34,7 @@
   <Class Name="OPAOWebService.Business.Validators.AppraisedValidator" Collapsed="true">
     <Position X="3.25" Y="5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AQAAAAAAAAAAAAAAAAgEAAAAAAAAAAAAAAAEEAAAAAA=</HashCode>
+      <HashCode>AQAQAAAAAAAAAAAAAAgAAAAAAAAAAAAAAIAAACAAAAA=</HashCode>
       <FileName>Business\Validators\AppraisedValidator.cs</FileName>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
@@ -42,7 +42,7 @@
   <Class Name="OPAOWebService.Business.Validators.MetaValidator" Collapsed="true">
     <Position X="3" Y="3" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AQAAAAAAAAAAAAAAAAggAAAAABAAIAAAAAAABAAAAAA=</HashCode>
+      <HashCode>AQAgAAAAAAAAAAAAAAkAAAQACAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Business\Validators\MetaValidator.cs</FileName>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
@@ -50,7 +50,7 @@
   <Class Name="OPAOWebService.Business.Validators.TaxYearValidator" Collapsed="true">
     <Position X="5.75" Y="3" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AQAAAAAAAAAAAAAAAAgAAAAAAAAAAEAAAAAAAAAAAAA=</HashCode>
+      <HashCode>AQAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAgAAAAAAAAA=</HashCode>
       <FileName>Business\Validators\TaxYearValidator.cs</FileName>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
@@ -90,7 +90,7 @@
   <Class Name="OPAOWebService.Data.Contants.DatabaseQueries" Collapsed="true">
     <Position X="15.25" Y="1.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAEAEAAAQAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <HashCode>AAAAAAAAAAAAAAEAEAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Data\Constants\DatabaseQueries.cs</FileName>
     </TypeIdentifier>
   </Class>
@@ -170,18 +170,20 @@
       <FileName>Infrastructure\Security\CustomTokenSerializer.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="OPAOWebService.Models.DataContracts.AssessmentStatusResponse" Collapsed="true">
+  <Class Name="OPAOWebService.Models.DataContracts.AssessmentStatusRequest" Collapsed="true">
     <Position X="13.5" Y="0.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAIAAAAAA=</HashCode>
-      <FileName>Models\DataContracts\AssessmentStatusResponse.cs</FileName>
+      <HashCode>AAAwAAAAAAAAAAAAAAEAAAQACAAAAAAAAIAAACAAAAA=</HashCode>
+      <FileName>Models\DataContracts\AssessmentStatusRequest.cs</FileName>
+      <NewMemberFileName>Models\DataContracts\AssessmentStatusResponse.cs</NewMemberFileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="OPAOWebService.Models.DataContracts.Info" Collapsed="true">
+  <Class Name="OPAOWebService.Models.DataContracts.Information" Collapsed="true">
     <Position X="11.75" Y="2.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAACACAAAAAAAAAAAAAAAAAAhAABEABAAAAAAAAAAA=</HashCode>
-      <FileName>Models\DataContracts\Info.cs</FileName>
+      <HashCode>AAAACACAAAAAAAAAAAEAAAAgAAAAAAABAgAAIAAAAAA=</HashCode>
+      <FileName>Models\DataContracts\Information.cs</FileName>
+      <NewMemberFileName>Models\DataContracts\Info.cs</NewMemberFileName>
     </TypeIdentifier>
   </Class>
   <Class Name="OPAOWebService.Models.DataContracts.Property" Collapsed="true">
@@ -341,7 +343,7 @@
     </TypeIdentifier>
   </Interface>
   <Interface Name="OPAOWebService.IasworldTransactionService.ITransactionChannel" Collapsed="true">
-    <Position X="0.5" Y="4.75" Width="1.5" />
+    <Position X="0.5" Y="4.75" Width="2.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Connected Services\IasworldTransactionService\Reference.cs</FileName>
@@ -375,7 +377,7 @@
       <FileName>Factories\Interfaces\ITransactionGetRequestFactory.cs</FileName>
     </TypeIdentifier>
   </Interface>
-  <Interface Name="OPAOWebService.Infrastructure.Logger.ILoggingConfig">
+  <Interface Name="OPAOWebService.Infrastructure.Logger.ILoggingConfig" Collapsed="true">
     <Position X="13.5" Y="6.75" Width="1.5" />
     <Compartments>
       <Compartment Name="Methods" Collapsed="true" />
@@ -393,7 +395,10 @@
     </TypeIdentifier>
   </Interface>
   <Interface Name="OPAOWebService.Services.IDocuwareWebService">
-    <Position X="2" Y="0.5" Width="1.5" />
+    <Position X="11.75" Y="6.75" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Services\Interfaces\IDocuwareWebService.cs</FileName>

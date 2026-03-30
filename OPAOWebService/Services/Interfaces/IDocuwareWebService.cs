@@ -18,22 +18,23 @@ namespace OPAOWebService.Services
         /// <summary>
         /// Processes the tax status for a given parcel and returns the operational result.
         /// </summary>
-        /// <param name="Parid">The unique identifier of the parcel.</param>
-        /// <param name="ReasCD">The reason code for the change (e.g., reassessment code).</param>
-        /// <param name="RevLand">The revised land value assessment.</param>
-        /// <param name="RevBldg">The revised building/improvement value assessment.</param>
-        /// <param name="RevTot">The total revised valuation (Land + Building).</param>
-        /// <param name="Note1">Additional remarks or notes regarding the tax status change.</param>
-        /// <param name="Flag3">A specific status flag or category identifier.</param>
-        /// <returns>An <see cref="OpenRollStatusResponse"/> object containing the result code and message.</returns>
+        /// <param name="ParcelId">The unique identifier of the parcel.</param>
+        /// <param name="ReasonCode">The reason code for the change (e.g., reassessment code).</param>
+        /// <param name="RevisedLand">The revised land value assessment.</param>
+        /// <param name="RevisedBldg">The revised building/improvement value assessment.</param>
+        /// <param name="RevisedTot">The total revised valuation (Land + Building).</param>
+        /// <param name="Notes">Additional remarks or notes regarding the tax status change.</param>
+        /// <param name="ManualCode">A specific status flag or category identifier.</param>
+        /// <returns>An <see cref="AssessmentStatusResponse"/> object containing the result code and message.</returns>
         [OperationContract]
         AssessmentStatusResponse GetAssessmentUpdateStatus(
-            string Parid,
-            string ReasCD,
-            int RevLand,
-            int RevBldg,
-            int RevTot,
-            string Note1,
-            string Flag3);
+            string ParcelId,
+            string ReasonCode,
+            int RevisedLand,
+            int RevisedBldg,
+            int RevisedTot,
+            string Notes,
+            string ManualCode
+         );
     }
 }

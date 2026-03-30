@@ -15,23 +15,23 @@ namespace OPAOWebService.Business.Validators
     /// </remarks>
     public class AppraisedValidator : BaseValidator, IValidationError
     {
-        private readonly int RevLand;
-        private readonly int RevBldg;
-        private readonly int RevTot;
+        private readonly int RevisedLand;
+        private readonly int RevisedBldg;
+        private readonly int RevisedTot;
         /// <inheritdoc />
         public string ErrorMessage { get; set; }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AppraisedValidator"/> class with specific appraisal values.
         /// </summary>
-        /// <param name="RevLand">The revised land value.</param>
-        /// <param name="RevBldg">The revised building value.</param>
-        /// <param name="RevTot">The total revised value.</param>
-        public AppraisedValidator(int RevLand, int RevBldg, int RevTot)
+        /// <param name="RevisedLand">The revised land value.</param>
+        /// <param name="RevisedBldg">The revised building value.</param>
+        /// <param name="RevisedTot">The total revised value.</param>
+        public AppraisedValidator(int RevisedLand, int RevisedBldg, int RevisedTot)
         {
-            this.RevLand = RevLand;
-            this.RevBldg = RevBldg;
-            this.RevTot = RevTot;
+            this.RevisedLand = RevisedLand;
+            this.RevisedBldg = RevisedBldg;
+            this.RevisedTot = RevisedTot;
         }
 
         /// <summary>
@@ -43,9 +43,9 @@ namespace OPAOWebService.Business.Validators
             // 1. Map labels to the actual int values
             var data = new Dictionary<string, int>
             {
-                { "REVLAND", this.RevLand },
-                { "REVBLDG", this.RevBldg },
-                { "REVTOT",  this.RevTot }
+                { "RevisedLand", this.RevisedLand },
+                { "RevisedBldg", this.RevisedBldg },
+                { "RevisedTot",  this.RevisedTot }
             };
 
             // 2. Loop through and check: Is it positive?
@@ -62,10 +62,10 @@ namespace OPAOWebService.Business.Validators
             }
 
             // 3. Math Check (Business Rule)
-            if (this.RevLand + this.RevBldg != this.RevTot)
+            if (this.RevisedLand + this.RevisedBldg != this.RevisedTot)
             {
                 this.ErrorMessage = $"Error: Computation Mismatch.{Environment.NewLine}" +
-                                    $"Description: Land ({this.RevLand}) + Building ({this.RevBldg}) must equal Total ({this.RevTot}).";
+                                    $"Description: Land ({this.RevisedLand}) + Building ({this.RevisedBldg}) must equal Total ({this.RevisedTot}).";
                 return false;
             }
 

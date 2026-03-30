@@ -16,26 +16,26 @@ namespace OPAOWebService.Business.Validators
     public class MetaValidator : BaseValidator, IValidationError
     {
 
-        private readonly string Parid;
-        private readonly string ReasCD;
-        private readonly string Note1;
-        private readonly string Flag3;
+        private readonly string ParcelId;
+        private readonly string ReasonCode;
+        private readonly string Notes;
+        private readonly string ManualCode;
         /// <inheritdoc />
         public string ErrorMessage { get; set; }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MetaValidator"/> class with parcel metadata.
         /// </summary>
-        /// <param name="Parid">The unique identifier for the parcel.</param>
-        /// <param name="ReasCD">The reason code for the transaction.</param>
-        /// <param name="Note1">Primary comment or note text.</param>
-        /// <param name="Flag3">Status or categorization flag of manual codes.</param>
-        public MetaValidator(string Parid, string ReasCD, string Note1, string Flag3)
+        /// <param name="ParcelId">The unique identifier for the parcel.</param>
+        /// <param name="ReasonCode">The reason code for the transaction.</param>
+        /// <param name="Notes">Primary comment or note text.</param>
+        /// <param name="ManualCode">Status or categorization flag of manual codes.</param>
+        public MetaValidator(string ParcelId, string ReasonCode, string Notes, string ManualCode)
         {
-            this.Parid = Parid;
-            this.ReasCD = ReasCD;
-            this.Note1 = Note1;
-            this.Flag3 = Flag3;
+            this.ParcelId = ParcelId;
+            this.ReasonCode = ReasonCode;
+            this.Notes = Notes;
+            this.ManualCode = ManualCode;
 
         }
 
@@ -46,32 +46,32 @@ namespace OPAOWebService.Business.Validators
         public override bool IsValid()
         {
 
-            if (Parid == null || Parid.Length == 0)
+            if (ParcelId == null || ParcelId.Length == 0)
             {
                 ErrorMessage = $"Error: Invalid Input {Environment.NewLine}" +
-                               $"Description: Parcel ID '{Parid}' is null or less than zero characters {Environment.NewLine}" +
-                               $"ParcelID: {Parid} {Environment.NewLine}";
+                               $"Description: Parcel ID '{ParcelId}' is null or less than zero characters {Environment.NewLine}" +
+                               $"ParcelID: {ParcelId} {Environment.NewLine}";
                 return false;
             }
-            if (ReasCD == null || ReasCD.Length == 0)
+            if (ReasonCode == null || ReasonCode.Length == 0)
             {
                 ErrorMessage = $"Error: Invalid Input {Environment.NewLine}" +
-                               $"Description: ReasCD '{ReasCD}' is null or less than zero characters {Environment.NewLine}" +
-                               $"ReasCD: {ReasCD} {Environment.NewLine}";
+                               $"Description: ReasonCode '{ReasonCode}' is null or less than zero characters {Environment.NewLine}" +
+                               $"ReasonCode: {ReasonCode} {Environment.NewLine}";
                 return false;
             }
-            if (Note1 == null || Note1.Length == 0)
+            if (Notes == null || Notes.Length == 0)
             {
                 ErrorMessage = $"Error: Invalid Input {Environment.NewLine}" +
-                               $"Description: Note1 '{Note1}' is null or less than zero characters {Environment.NewLine}" +
-                               $"Note1: {Note1} {Environment.NewLine}";
+                               $"Description: Notes '{Notes}' is null or less than zero characters {Environment.NewLine}" +
+                               $"Notes: {Notes} {Environment.NewLine}";
                 return false;
             }
-            if (Flag3 == null || Flag3.Length == 0)
+            if (ManualCode == null || ManualCode.Length == 0)
             {
                 ErrorMessage = $"Error: Invalid Input {Environment.NewLine}" +
-                               $"Description: Flag3 '{Flag3}' is null or less than zero characters {Environment.NewLine}" +
-                               $"Flag3: {Flag3} {Environment.NewLine}";
+                               $"Description: ManualCode '{ManualCode}' is null or less than zero characters {Environment.NewLine}" +
+                               $"ManualCode: {ManualCode} {Environment.NewLine}";
                 return false;
             }
 

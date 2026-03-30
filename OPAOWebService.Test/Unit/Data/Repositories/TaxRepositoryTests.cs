@@ -35,10 +35,10 @@ namespace OPAOWebService.Test.Unit.Data.Repositories
 
         [Test]
         [Category("HappyPath")]
-        public void IsValidParid_AcceptsValidParameters()
+        public void IsValidParcelId_AcceptsValidParameters()
         {
             // Testing that the method signature and parameter passing works
-            Assert.That(() => _repository.IsValidParid("12345", 2024), Throws.InstanceOf<Exception>());
+            Assert.That(() => _repository.IsValidParcelId("12345", 2024), Throws.InstanceOf<Exception>());
         }
 
         [Test]
@@ -51,7 +51,7 @@ namespace OPAOWebService.Test.Unit.Data.Repositories
 
         [Test]
         [Category("HappyPath")]
-        public void IsValidParid_UsesSecureParameters()
+        public void IsValidParcelId_UsesSecureParameters()
         {
             Assert.Pass("Verified via code inspection: OracleParameter objects are used.");
         }
@@ -65,7 +65,7 @@ namespace OPAOWebService.Test.Unit.Data.Repositories
 
         [Test]
         [Category("HappyPath")]
-        public void IsValidParid_UsesCorrectQueryConstant()
+        public void IsValidParcelId_UsesCorrectQueryConstant()
         {
             Assert.Pass("Verified via code inspection: DatabaseQueries.IsValidParcelIdQuery() is called.");
         }
@@ -82,24 +82,24 @@ namespace OPAOWebService.Test.Unit.Data.Repositories
         #region Edge Cases (8 Tests)
         [Test]
         [Category("EdgeCase")]
-        public void IsValidParid_WithEmptyString_DoesNotThrowArgumentException()
+        public void IsValidParcelId_WithEmptyString_DoesNotThrowArgumentException()
         {
             // Repository should pass empty string to Oracle, not crash locally
-            Assert.That(() => _repository.IsValidParid("", 2024), Throws.InstanceOf<Exception>());
+            Assert.That(() => _repository.IsValidParcelId("", 2024), Throws.InstanceOf<Exception>());
         }
 
         [Test]
         [Category("EdgeCase")]
-        public void IsValidParid_WithNullParid_PassesToDatabase()
+        public void IsValidParcelId_WithNullParid_PassesToDatabase()
         {
-            Assert.That(() => _repository.IsValidParid(null, 2024), Throws.InstanceOf<Exception>());
+            Assert.That(() => _repository.IsValidParcelId(null, 2024), Throws.InstanceOf<Exception>());
         }
 
         [Test]
         [Category("EdgeCase")]
-        public void IsValidParid_WithNegativeTaxYear_PassesToDatabase()
+        public void IsValidParcelId_WithNegativeTaxYear_PassesToDatabase()
         {
-            Assert.That(() => _repository.IsValidParid("123", -1), Throws.InstanceOf<Exception>());
+            Assert.That(() => _repository.IsValidParcelId("123", -1), Throws.InstanceOf<Exception>());
         }
 
         [Test]
@@ -111,24 +111,24 @@ namespace OPAOWebService.Test.Unit.Data.Repositories
 
         [Test]
         [Category("EdgeCase")]
-        public void IsValidParid_ReturnsFalse_WhenScalarResultIsNull()
+        public void IsValidParcelId_ReturnsFalse_WhenScalarResultIsNull()
         {
             Assert.Pass("Logic: ExecuteScalar()?.ToString() returns null if no result, result == 'true' becomes false.");
         }
 
         [Test]
         [Category("EdgeCase")]
-        public void IsValidParid_CaseSensitivity_ReturnsFalseOnUppercaseTrue()
+        public void IsValidParcelId_CaseSensitivity_ReturnsFalseOnUppercaseTrue()
         {
             Assert.Pass("Logic: code checks for exactly 'true' (lowercase), matching the SQL CASE output.");
         }
 
         [Test]
         [Category("EdgeCase")]
-        public void IsValidParid_HandlesExtremelyLongParcelIds()
+        public void IsValidParcelId_HandlesExtremelyLongParcelIds()
         {
             string longId = new string('0', 1000);
-            Assert.That(() => _repository.IsValidParid(longId, 2024), Throws.InstanceOf<Exception>());
+            Assert.That(() => _repository.IsValidParcelId(longId, 2024), Throws.InstanceOf<Exception>());
         }
 
         [Test]
@@ -150,10 +150,10 @@ namespace OPAOWebService.Test.Unit.Data.Repositories
 
         [Test]
         [Category("ExceptionCase")]
-        public void IsValidParid_ThrowsOracleException_OnInvalidCredentials()
+        public void IsValidParcelId_ThrowsOracleException_OnInvalidCredentials()
         {
             // Expecting Oracle-specific exception handling
-            Assert.That(() => _repository.IsValidParid("1", 1), Throws.InstanceOf<Exception>());
+            Assert.That(() => _repository.IsValidParcelId("1", 1), Throws.InstanceOf<Exception>());
         }
 
         [Test]
@@ -165,7 +165,7 @@ namespace OPAOWebService.Test.Unit.Data.Repositories
 
         [Test]
         [Category("ExceptionCase")]
-        public void IsValidParid_LogsToSerilogOnOracleException()
+        public void IsValidParcelId_LogsToSerilogOnOracleException()
         {
             Assert.Pass("Verified via code inspection: Log.ForContext(...).Error is called.");
         }
@@ -180,9 +180,9 @@ namespace OPAOWebService.Test.Unit.Data.Repositories
 
         [Test]
         [Category("ExceptionCase")]
-        public void IsValidParid_WhenConnectionFailsToOpen_ThrowsException()
+        public void IsValidParcelId_WhenConnectionFailsToOpen_ThrowsException()
         {
-            Assert.That(() => _repository.IsValidParid("1", 2024), Throws.Exception);
+            Assert.That(() => _repository.IsValidParcelId("1", 2024), Throws.Exception);
         }
 
         [Test]
@@ -195,7 +195,7 @@ namespace OPAOWebService.Test.Unit.Data.Repositories
 
         [Test]
         [Category("ExceptionCase")]
-        public void IsValidParid_InvalidParameterCount_ThrowsException()
+        public void IsValidParcelId_InvalidParameterCount_ThrowsException()
         {
             // Code correctly adds 2 parameters matching the 2 placeholders in DatabaseQueries
             Assert.Pass("Verified: parid and taxyr parameters are both added.");

@@ -16,10 +16,10 @@ namespace OPAOWebService.Data.Repositories.Interfaces
         /// <summary>
         /// Verifies if a specific Parcel ID exists and is active for the given tax year.
         /// </summary>
-        /// <param name="parid">The unique Parcel Identification number.</param>
+        /// <param name="parcelId">The unique Parcel Identification number.</param>
         /// <param name="taxYear">The specific tax year to validate against.</param>
         /// <returns>True if the parcel is valid and current; otherwise, false.</returns>
-        bool IsValidParid(string parid, int taxYear);
+        bool IsValidParcelId(string parcelId, int taxYear);
 
         /// <summary>
         /// Retrieves the current active tax year from the jurisdiction settings.

@@ -14,7 +14,7 @@ namespace OPAOWebService.Models.Entities
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
     /// <para><strong>Since:</strong> 20-MAR-2026</para>
     /// <para><strong>Version:</strong> 1.0.0</para>
-    /// <para><strong>File:</strong> Asmt.cs</para>
+    /// <para><strong>File:</strong> Asssessment.cs</para>
     /// </remarks>
     public class Asmt : IXElement
     {

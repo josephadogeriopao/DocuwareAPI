@@ -1,0 +1,63 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.Serialization;
+using System.Web;
+
+namespace OPAOWebService.Models.DataContracts
+{
+    /// <summary>
+    /// Data contract for the assessment update status service request.
+    /// </summary>
+    /// <remarks>
+    /// <para><strong>Author:</strong> Joseph Adogeri</para>
+    /// <para><strong>Since:</strong> 30-MAR-2026</para>
+    /// <para><strong>Version:</strong> 1.0</para>
+    /// <para><strong>File:</strong> AssessmentStatusRequest.cs</para>
+    /// </remarks>
+    [DataContract] // Tells the SOAP formatter to include this class in the schema
+    public class AssessmentStatusRequest
+    {
+        /// <summary>
+        /// Gets or sets the unique identifier for the property parcel.
+        /// </summary>
+        [DataMember] // Explicitly exposes this property to the Workflow Designer
+        public string ParcelId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the code indicating the reason for the assessment update.
+        /// </summary>
+        [DataMember]
+        public string ReasonCode { get; set; }
+
+        /// <summary>
+        /// Gets or sets the updated assessment value for the land.
+        /// </summary>
+        [DataMember]
+        public int RevisedLand { get; set; }
+
+        /// <summary>
+        /// Gets or sets the updated assessment value for the building/improvements.
+        /// </summary>
+        [DataMember]
+        public int RevisedBldg { get; set; }
+
+        /// <summary>
+        /// Gets or sets the total updated assessment value (Land + Building).
+        /// </summary>
+        [DataMember]
+        public int RevisedTot { get; set; }
+
+        /// <summary>
+        /// Gets or sets additional comments or justifications for the update.
+        /// </summary>
+        [DataMember]
+        public string Notes { get; set; }
+
+        /// <summary>
+        /// Gets or sets the specific manual override or process code.
+        /// </summary>
+        [DataMember]
+        public string ManualCode { get; set; }
+    }
+}

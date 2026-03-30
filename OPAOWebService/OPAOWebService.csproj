@@ -284,12 +284,17 @@
     <Compile Include="Infrastructure\Proxy\Interfaces\ITransactionServiceProxy.cs" />
     <Compile Include="Infrastructure\Proxy\TransactionServiceProxy.cs" />
     <Compile Include="Data\Providers\DatabaseConnection.cs" />
+    <Compile Include="Models\DataContracts\AssessmentStatusRequest.cs" />
     <Compile Include="Models\DataContracts\AssessmentStatusResponse.cs" />
+    <Compile Include="Models\DataContracts\Information.cs" />
     <Compile Include="Models\DataContracts\Info.cs" />
     <Compile Include="Models\DataContracts\Property.cs" />
     <Compile Include="Models\DataContracts\TransactionFormat.cs" />
+    <Compile Include="Models\Entities\Appraisal.cs" />
     <Compile Include="Models\Entities\Aprval.cs" />
     <Compile Include="Models\Entities\Asmt.cs" />
+    <Compile Include="Models\Entities\Assessment.cs" />
+    <Compile Include="Models\Entities\Note.cs" />
     <Compile Include="Models\Entities\Comnt.cs" />
     <Compile Include="Models\Entities\Interfaces\IXElement.cs" />
     <Compile Include="Models\Exceptions\EntityNotFoundException.cs" />

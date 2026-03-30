@@ -18,38 +18,38 @@ namespace OPAOWebService.Models.Exceptions
     public class ParcelLockedException : Exception
     {
         // Store the object itself (make sure the Info class is also [Serializable])
-        public Info LockedInfo { get; set; }
+        public Information LockedInformation { get; set; }
         public string FileName { get; set; }
 
         public ParcelLockedException() : base() { }
 
         public ParcelLockedException(string message) : base(message) { }
 
-        // THE UPDATED CONSTRUCTOR: Just pass the Info object and the filename
-        public ParcelLockedException(Info info, string fileName)
-            : base(info?.Msg ?? "Record is locked.")
+        // THE UPDATED CONSTRUCTOR: Just pass the Information object and the filename
+        public ParcelLockedException(Information information, string fileName)
+            : base(information?.Message ?? "Record is locked.")
         {
-            this.LockedInfo = info;
+            this.LockedInformation = information;
             this.FileName = fileName;
         }
 
         public ParcelLockedException(string message, Exception inner) : base(message, inner) { }
 
         // Serialization for ASMX / Cross-process
-        protected ParcelLockedException(SerializationInfo info, StreamingContext context)
-            : base(info, context)
+        protected ParcelLockedException(SerializationInfo information, StreamingContext context)
+            : base(information, context)
         {
-            if (info != null)
+            if (information != null)
             {
-                this.LockedInfo = (Info)info.GetValue("LockedInfo", typeof(Info));
-                this.FileName = info.GetString("FileName");
+                this.LockedInformation = (Information)information.GetValue("LockedInformation", typeof(Information));
+                this.FileName = information.GetString("FileName");
             }
         }
 
         public override void GetObjectData(SerializationInfo info, StreamingContext context)
         {
             base.GetObjectData(info, context);
-            info.AddValue("LockedInfo", this.LockedInfo);
+            info.AddValue("LockedInformation", this.LockedInformation);
             info.AddValue("FileName", this.FileName);
         }
     }

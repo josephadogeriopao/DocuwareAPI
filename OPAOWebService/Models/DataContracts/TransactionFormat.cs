@@ -21,7 +21,7 @@ namespace OPAOWebService.Models.DataContracts
     public class TransactionFormat
     {
         /// <summary>Gets or sets the Parcel ID for the transaction.</summary>
-        public string Parid { get; set; }
+        public string ParcelId { get; set; }
 
         /// <summary>Gets or sets the Tax Year for the transaction.</summary>
         public int TaxYear { get; set; }
@@ -29,34 +29,34 @@ namespace OPAOWebService.Models.DataContracts
         /// <summary>
         /// Initializes a new instance of the <see cref="TransactionFormat"/> class.
         /// </summary>
-        /// <param name="parid">The target Parcel ID.</param>
+        /// <param name="parcelId">The target Parcel ID.</param>
         /// <param name="taxYear">The applicable tax year.</param>
-        public TransactionFormat(string parid, int taxYear)
+        public TransactionFormat(string parcelId, int taxYear)
         {
-            Parid = parid;
+            ParcelId = parcelId;
             TaxYear = taxYear;
         }
 
         /// <summary>
         /// Converts the transaction data into a formatted XML string.
         /// </summary>
-        /// <param name="aprval">The approval entity data.</param>
-        /// <param name="asmt">The assessment entity data.</param>
-        /// <param name="comnt">The comment entity data.</param>
+        /// <param name="appraisal">The appraisal entity data.</param>
+        /// <param name="assessment">The assessment entity data.</param>
+        /// <param name="note">The Note entity data.</param>
         /// <returns>A string representation of the XML transaction.</returns>
-        public string ToXmlString(Aprval aprval, Asmt asmt, Comnt comnt)
+        public string ToXmlString(Appraisal appriasal, Assessment assessment, Note note)
         {
-            return ToXElement(aprval, asmt, comnt).ToString();
+            return ToXElement(appriasal, assessment, note).ToString();
         }
 
         /// <summary>
         /// Generates an <see cref="XElement"/> containing the full PRC transaction structure.
         /// </summary>
-        /// <param name="aprval">The approval node data.</param>
-        /// <param name="asmt">The assessment node data.</param>
-        /// <param name="comnt">The comment node data.</param>
+        /// <param name="appraisal">The appraisal node data.</param>
+        /// <param name="assessment">The assessment node data.</param>
+        /// <param name="note">The note node data.</param>
         /// <returns>An XElement representing the "PRC" root node and its children.</returns>
-        public XElement ToXElement(Aprval aprval, Asmt asmt, Comnt comnt)
+        public XElement ToXElement(Appraisal appraisal, Assessment assessment, Note note)
         {
             return
             new XElement("PRC",
@@ -66,7 +66,7 @@ namespace OPAOWebService.Models.DataContracts
                     new XElement("TRANS_ID", 0),
                     new XElement("TRANS_NAME", "CAMA_RES"),
                     new XElement("PARAMETERS",
-                        new XElement("PARID", Parid),
+                        new XElement("PARID", ParcelId),
                         new XElement("JUR", 9),
                         new XElement("TAXYR", TaxYear)
                     )
@@ -74,9 +74,9 @@ namespace OPAOWebService.Models.DataContracts
 
                 // PROPERTY NODE SECTION
                 new XElement("PROPERTY",
-                    aprval.ToXElement(),
-                    asmt.ToXElement(),
-                    comnt.ToXElement()
+                    appraisal.ToXElement(),
+                    assessment.ToXElement(),
+                    note.ToXElement()
                 )
             );
         }

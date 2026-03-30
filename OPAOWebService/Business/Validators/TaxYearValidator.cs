@@ -16,7 +16,7 @@ namespace OPAOWebService.Business.Validators
     public class TaxYearValidator : BaseValidator, IValidationError
     {
 
-        private readonly int Taxyr;
+        private readonly int TaxYear;
 
         /// <inheritdoc />
         public string ErrorMessage { get; set; }
@@ -24,11 +24,11 @@ namespace OPAOWebService.Business.Validators
         /// <summary>
         /// Initializes a new instance of the <see cref="TaxYearValidator"/> class.
         /// </summary>
-        /// <param name="Taxyr">The tax year to be validated.</param>
+        /// <param name="TaxYear">The tax year to be validated.</param>
 
-        public TaxYearValidator(int Taxyr) : base()
+        public TaxYearValidator(int TaxYear) : base()
         {
-            this.Taxyr = Taxyr;
+            this.TaxYear = TaxYear;
         }
 
         /// <summary>
@@ -38,11 +38,11 @@ namespace OPAOWebService.Business.Validators
         public override bool IsValid() {
 
             //if Checking for negative values
-            if ( Taxyr < 1995)
+            if ( TaxYear < 1995)
             {
                 ErrorMessage = $"Error: Invalid Tax Year {Environment.NewLine}" +
                                $"Description: Tax Year must be greater than 1995 {Environment.NewLine}" +
-                               $"Tax Year : {Taxyr} {Environment.NewLine}";
+                               $"Tax Year : {TaxYear} {Environment.NewLine}";
                 return false;
             }
 

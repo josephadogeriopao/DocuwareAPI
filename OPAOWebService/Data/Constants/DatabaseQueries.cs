@@ -50,13 +50,5 @@ namespace OPAOWebService.Data.Contants
                  FROM DUAL";
         }
 
-        public static string GetNextIaswIdQuery() // Remove parameters from here
-        {
-            return
-                @"SELECT IASW_SEQ.NEXTVAL
-                FROM DUAL";
-
-
-        }
     }
 }

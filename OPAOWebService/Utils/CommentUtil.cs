@@ -19,19 +19,19 @@ namespace OPAOWebService.Utils
         /// <summary>
         /// Extracts all "COMNTNO" sequence numbers from a collection of XML comment elements.
         /// </summary>
-        /// <param name="comntList">An enumerable collection of <see cref="XElement"/> representing comments.</param>
+        /// <param name="commentList">An enumerable collection of <see cref="XElement"/> representing comments.</param>
         /// <returns>A list of integers representing the comment sequence numbers found.</returns>
         /// <exception cref="FormatException">Thrown if a COMNTNO value is not a valid integer.</exception>
         /// <exception cref="NullReferenceException">Thrown if the COMNTNO element or its value is missing.</exception>
-        public static List<int> GetComntNumbers(IEnumerable<XElement> comntList)
+        public static List<int> GetCommentNumbers(IEnumerable<XElement> commentList)
         {
             List<int> list = new List<int>();
-            foreach (var comntElement in comntList)
+            foreach (var comment in commentList)
             {
-                if (comntElement.Name == "COMNT")
+                if (comment.Name == "COMNT")
                 {
                     // Extracts the text value of the COMNTNO child element and parses it to an int
-                    string value = comntElement.Element("COMNTNO")?.Value;
+                    string value = comment.Element("COMNTNO")?.Value;
                     if (!string.IsNullOrEmpty(value))
                     {
                         list.Add(int.Parse(value));

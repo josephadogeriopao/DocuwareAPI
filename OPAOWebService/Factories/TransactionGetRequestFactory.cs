@@ -21,12 +21,12 @@ namespace OPAOWebService.Factories
         /// <summary>
         /// Creates and populates a new TransactionGetRequest for a specific parcel and tax year.
         /// </summary>
-        /// <param name="parid">The Parcel Identification Number to query.</param>
+        /// <param name="parcelId">The Parcel Identification Number to query.</param>
         /// <param name="taxYear">The tax year associated with the request.</param>
         /// <returns>A fully initialized <see cref="TransactionGetRequest"/> object.</returns>
-        public TransactionGetRequest Create(string parid, int taxYear)
+        public TransactionGetRequest Create(string parcelId, int taxYear)
         {
-            Debug.WriteLine("values to create new object " +  parid + " , " + taxYear);
+            Debug.WriteLine("values to create new object " +  parcelId + " , " + taxYear);
 
             TransactionGetRequest req = new TransactionGetRequest
             {
@@ -35,7 +35,7 @@ namespace OPAOWebService.Factories
                 TransactionName = WebConfigurationManager.AppSettings["TRANS_NAME"].ToString(),
                 IncludeDeactivatedRecords = true,
                 IncludeHistoryRecords = false,
-                SubjectId = parid
+                SubjectId = parcelId
             };
 
             return req;
