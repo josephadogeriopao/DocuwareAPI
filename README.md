@@ -36,8 +36,22 @@ A robust, production-ready C# WCF (Windows Communication Foundation) web service
 		</ul> 
 	</li>
     <li><a href="#technology-stack">💎 Technology Stack</a> </li>
-    <li><a href="#prerequisites">🛠 Prerequisites</a> </li>
-    <li><a href="#getting-started">🚀 Getting Started</a> </li>
+    <li><a href="#prerequisites">🛠 Prerequisites</a> 
+		<ul>
+        	<li><a href="#windows-features">Windows Features (IIS & WCF)</a></li>
+        	<li><a href="#oracle-data-provider">Oracle Data Provider (ODP.NET)</a></li>
+	        <li><a href="#visual-studio">Visual Studio 2026 Setup</a></li>
+		    <li><a href="#database-connectivity">Database Connectivity</a></li>
+		</ul>
+	</li>
+    <li><a href="#getting-started">🚀 Getting Started</a> 
+		<ol type="1">
+        	<li><a href="#service-reference">Service Reference (Connected Services)</a></li>
+        	<li><a href="#file-setup">File Setup</a></li>
+	        <li><a href="#configuration">Configuration</a></li>
+			<li><a href="#security-and-production">Security & Production</a></li>
+		</ol>
+	</li>
     <li><a href="#testing-the-service">🧪 Testing the Service</a>
 		<ul>
 			<li><a href="#testing-explorer">Running Tests via Test Explorer
@@ -69,8 +83,10 @@ The system follows a Layered Service Architecture to ensure a strict separation 
 
 <a id="six-layered-service"></a>
 ### 6-Tier Layered Service Architecture Diagram 
-
+<details>
+<summary><b>🔍 Click to view 6-Tier Layered Service Architecture Diagram </b></summary>
 <img src="./assets/images/architecture.png" alt="View Sketch 🎨" width="20%" height="400"/>
+</details>
 
 <a id="class-diagram"></a>
 ### 🧩 Class Structure
@@ -402,21 +418,25 @@ Sample XML Response:
 ## **🛠 Prerequisites**
 
 Before running or deploying the service, ensure your local development environment meets the following requirements:
-## Windows Features (IIS & WCF)
+<a id="windows-features"></a>
+### Windows Features (IIS & WCF)
 You must enable the **WCF** Activation components in Windows to host the service locally.
 - Enable **IIS**: Navigate to Turn Windows features on or off > Internet Information Services.
 - **WCF** Services: Under .**NET** Framework 4.8 Advanced Services, ensure the following are checked:
 o	✅ **HTTP** Activation (Required for .svc endpoints).
 o	✅ **TCP** Activation (Required if using net.tcp bindings).
-## Oracle Data Provider (ODP.NET)
+<a id="oracle-data-provider"></a>
+### Oracle Data Provider (ODP.NET)
 The project utilizes the Oracle Managed Driver (v4.**122**.23.1). This driver is fully managed and does not require a heavy Oracle Client installation.
 - 📦 Installation: Install the Oracle.ManagedDataAccess package via the NuGet Package Manager.
-## Visual Studio 2026 Setup
+<a id="visual-studio"></a>
+### Visual Studio 2026 Setup
 Ensure the following workloads and components are installed via the Visual Studio Installer:
 - Workload: **ASP**.**NET** and web development.
 - Component: Windows Communication Foundation (Found under the *Individual components* tab).
 - Tooling: Oracle Developer Tools for Visual Studio (Optional, for **EDMX** or Database project support).
-## Database Connectivity
+<a id="database-connectivity"></a>
+### Database Connectivity
 - Connection: Ensure your local tnsnames.ora or Easy Connect string is correctly configured within the web.config connection string.
 - Version: The application requires access to an Oracle instance (v12c or higher).
 
@@ -424,18 +444,18 @@ Ensure the following workloads and components are installed via the Visual Studi
 ## **🚀 Getting Started**
 
 Follow these steps to configure your local environment and connect to the database and services.
-
+<a id="service-reference"></a>
 ### 1. Service Reference (Connected Services)
 This project consumes Iasworld Service. If the reference is missing or needs updating:
 1. In Visual Studio, right-click `Connected Services` > `Add Service Reference`.
 2. Enter the Address: `YOUR CONNECTED SERVICE ADDRESS`  (e.g., `http://server/service.svc`)
 3. Set the Namespace/Variable name to: `IasworldTransactionService`
-
+<a id="file-setup"></a>
 ### 2. File Setup
 The project uses template files for sensitive configurations. You must create local versions:
 1. Rename `appSettings.config.template` to `appSettings.config`.
 2. Rename `wcfEndpoints.config.template` to `wcfEndpoints.config`.
-
+<a id="configuration"></a>
 ### 3. Configuration Details
 Update the new files with your credentials. Refer to the table below for key descriptions:
 
@@ -446,8 +466,8 @@ Update the new files with your credentials. Refer to the table below for key des
 | `appSettings.config` | `SUBMIT_MODE` | Options: `Save` (default), `Commit`, `Validate`, or `ForceCommit`. |
 | `appSettings.config` | `JUR` | Your specific Jurisdiction code. |
 | `wcfEndpoints.config`| `address` | The full SOAP URL (e.g., `http://server/service.svc`). |
-
-### 3. Security & Production
+<a id="security-and-production"></a>
+### 4. Security & Production
 If deploying to a live IIS server, encrypt these sections to protect plain-text passwords:
 ```bash
 # Encrypt the appSettings section in your physical folder
