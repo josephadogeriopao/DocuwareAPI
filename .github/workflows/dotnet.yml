@@ -24,7 +24,7 @@ jobs:
       # This restores the primary service and the test project
       run: |
         dotnet restore OPAOWebService/OPAOWebService.csproj
-        dotnet restore OPAOWebService.test/OPAOWebService.Test.csproj
+        dotnet restore OPAOWebService.Test/OPAOWebService.Test.csproj
 
     - name: Build OPAO Service
       # Builds the BLL, DAL (Oracle), and WCF Infrastructure
