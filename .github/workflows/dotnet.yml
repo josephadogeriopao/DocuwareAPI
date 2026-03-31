@@ -3,7 +3,8 @@ name: OPAO CI/CD Workflow
 on:
   push:
     branches: [ "main" ]
-  pull_request: [ "main" ]
+  pull_request:
+    branches: [ "main" ] # Fixed syntax: Added 'branches:' key
 
 jobs:
   build-and-test:
@@ -13,26 +14,15 @@ jobs:
     - name: Checkout Code
       uses: actions/checkout@v4
 
-    - name: Setup NuGet
-      uses: NuGet/setup-nuget@v2
-
-    - name: Setup MSBuild
-      uses: microsoft/setup-msbuild@v2
-
     - name: Setup .NET 9
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: 9.0.x
 
     - name: Restore NuGet Packages
-      # Fixed step with PackagesDirectory
+      # Keeps your specific restore logic
       run: nuget restore OPAOWebService/OPAOWebService.csproj -PackagesDirectory OPAOWebService/../packages
 
-    - name: Restore Test Project
-      run: dotnet restore OPAOWebService.Test/OPAOWebService.Test.csproj
-
-    - name: Build OPAO Service
-      run: msbuild OPAOWebService/OPAOWebService.csproj /p:Configuration=Release /p:DeployOnBuild=true
-
-    - name: Run OPAO Tests
-      run: dotnet test OPAOWebService.Test/OPAOWebService.Test.csproj --configuration Release --no-build --verbosity normal
+    - name: Restore and Run Tests
+      # Removed --no-build so it compiles automatically
+      run: dotnet test OPAOWebService.Test/OPAOWebService.Test.csproj --configuration Release --verbosity normal
