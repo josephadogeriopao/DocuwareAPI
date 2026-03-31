@@ -8,6 +8,7 @@ on:
 
 jobs:
   build-and-test:
+    # Legacy .asmx/WCF projects require a Windows runner for MSBuild support
     runs-on: windows-latest 
 
     steps:
@@ -26,14 +27,15 @@ jobs:
         dotnet-version: 9.0.x
 
     - name: Restore NuGet Packages
-      # Fixed step with PackagesDirectory
+      # Explicitly setting the packages directory to match your legacy .csproj expectation
       run: nuget restore OPAOWebService/OPAOWebService.csproj -PackagesDirectory OPAOWebService/../packages
 
     - name: Restore Test Project
       run: dotnet restore OPAOWebService.Test/OPAOWebService.Test.csproj
 
     - name: Build OPAO Service
-      run: msbuild OPAOWebService/OPAOWebService.csproj /p:Configuration=Release /p:DeployOnBuild=true
+      # Added /t:Clean;Build to ensure a fresh pass and resolve potential stale reference errors
+      run: msbuild OPAOWebService/OPAOWebService.csproj /p:Configuration=Release /p:DeployOnBuild=true /t:Clean;Build
 
     - name: Run OPAO Tests
       run: dotnet test OPAOWebService.Test/OPAOWebService.Test.csproj --configuration Release --no-build --verbosity normal
