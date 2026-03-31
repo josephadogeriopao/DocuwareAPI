@@ -8,12 +8,15 @@ on:
 
 jobs:
   build-and-test:
-    # Use windows-latest to access MSBuild and WebApplication.targets
     runs-on: windows-latest 
 
     steps:
     - name: Checkout Code
       uses: actions/checkout@v4
+
+    - name: Setup NuGet
+      # Added to handle legacy packages.config restoration
+      uses: NuGet/setup-nuget@v2
 
     - name: Setup MSBuild
       uses: microsoft/setup-msbuild@v2
@@ -23,13 +26,16 @@ jobs:
       with:
         dotnet-version: 9.0.x
 
-    - name: Restore Dependencies
-      run: |
-        dotnet restore OPAOWebService/OPAOWebService.csproj
-        dotnet restore OPAOWebService.Test/OPAOWebService.Test.csproj
+    - name: Restore NuGet Packages
+      # Crucial: This populates the ..\packages\ folder for the .asmx project
+      run: nuget restore OPAOWebService/OPAOWebService.csproj
+
+    - name: Restore Test Project
+      # Modern projects can still use dotnet restore
+      run: dotnet restore OPAOWebService.Test/OPAOWebService.Test.csproj
 
     - name: Build OPAO Service
-      # Using MSBuild instead of 'dotnet build' for legacy .asmx compatibility
+      # Now the DotNetCompilerPlatform.targets file will exist on disk
       run: msbuild OPAOWebService/OPAOWebService.csproj /p:Configuration=Release /p:DeployOnBuild=true
 
     - name: Run OPAO Tests
