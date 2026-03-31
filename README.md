@@ -372,7 +372,6 @@ if (response.StatusCode == 1)
 }
 else{
     Console.WriteLine($"Update failed.");
-
 }
 ```
 
