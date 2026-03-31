@@ -204,7 +204,7 @@ classDiagram
 
 <a id="folder-structure"></a>
 
-📁 Project Folder Structure :
+### 📁 Project Folder Structure :
 
 <details>
 <summary><b>🔍 Click to view Project Folder Structure</b></summary>
