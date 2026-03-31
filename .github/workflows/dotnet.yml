@@ -34,8 +34,9 @@ jobs:
       run: dotnet restore OPAOWebService.Test/OPAOWebService.Test.csproj
 
     - name: Build OPAO Service
-      # Added /t:Clean;Build to ensure a fresh pass and resolve potential stale reference errors
-      run: msbuild OPAOWebService/OPAOWebService.csproj /p:Configuration=Release /p:DeployOnBuild=true /t:Clean;Build
+      # Wrap the targets in quotes to prevent PowerShell from splitting the command
+      run: msbuild OPAOWebService/OPAOWebService.csproj /p:Configuration=Release /p:DeployOnBuild=true /t:"Clean;Build"
+
 
     - name: Run OPAO Tests
       run: dotnet test OPAOWebService.Test/OPAOWebService.Test.csproj --configuration Release --no-build --verbosity normal
