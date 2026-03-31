@@ -95,6 +95,8 @@ This diagram shows the relationships between the Service interfaces, Implement
 <details>
 <summary><b>🔍 Click to view Class Diagram</b></summary>
 
+<div style="overflow-x: auto; white-space: nowrap; border: 1px solid #ddd; padding: 10px;">
+
 ```mermaid
 ---
 title:  DocuwareAPI Class Diagram
@@ -105,27 +107,35 @@ classDiagram
     %% --- LAYER 1: WEB (ORANGE) ---
     class WebService { <<System.Web.Services>> }
     class DocuwareWebService {
-        << (🌐, #e65100) ASMX Service >>
+        << (🌐) ASMX Service >>
         -ITaxService taxService
         +DocuwareWebService(ITaxService taxService)
         +GetAssessmentUpdateStatus(...) AssessmentStatusResponse
     }
+    class IDocuwareWebService {
+        <<interface>>
+        +GetAssessmentUpdateStatus(...) AssessmentStatusResponse
+    }
 
     %% --- LAYER 2: BUSINESS (BLUE) ---
-    class ITaxService { << (⚙️, #01579b) interface >> }
+    class ITaxService { << (⚙️) interface >> }
     class TaxService {
-        << (⚙️, #01579b) Service >>
+        << (⚙️) Service >>
         -ITaxRepository taxRepository
         -ITransactionClientFactory transactionClientFactory
         -ITransactionGetRequestFactory transactionGetRequestFactory
         +UpdatePropertyValuation(AssessmentStatusRequest request) int
     }
-    class BaseTaxProcessor { <<abstract>> #decimal taxRate }
+    class BaseValidator { <<interface>> +Validate() bool }
     class IValidator { <<interface>> +Validate() bool }
+    class MetaValidator { +Validate() bool }
+    class TaxYearValidator {+Validate() bool } 
+    class XmlValidator { +Validate() bool }
+    class AppraisedValidator { +Validate() bool }
 
     %% --- LAYER 3: DATA & PROXY (GREEN) ---
     class ITaxRepository { <<interface>> }
-    class TaxRepository { << (📦, #2e7d32) Repo >> }
+    class TaxRepository { << (📦) Repo >> }
     class ITransactionServiceProxy { <<interface>> }
     class TransactionServiceProxy {
         << (🛰️, #01579b) Proxy >>
@@ -133,7 +143,7 @@ classDiagram
         +GetTransactionXml(TransactionGetRequest req) string
     }
     class IDatabaseConnection { <<interface>> }
-    class DatabaseConnection { << (🗄️, #2e7d32) Util >> }
+    class DatabaseConnection { << (🗄️) Util >> }
 
     %% --- LAYER 4: FACTORIES (TEAL) ---
     class ITransactionClientFactory { <<interface>> }
@@ -143,10 +153,10 @@ classDiagram
 
     %% --- LAYER 5: MODELS & ENTITIES (GRAY) ---
     class IXElement { <<interface>> }
-    class Aprval { <<Local Entity>> }
-    class Asmt { <<Local Entity>> }
-    class Comnt { <<Local Entity>> }
-    class Info { <<Local XML Node>> }
+    class Appraisal { <<Local Entity>> }
+    class Assessment { <<Local Entity>> }
+    class Note { <<Local Entity>> }
+    class Information { <<Local XML Node>> }
     class Property { <<Local XML Node>> }
     class AssessmentStatusRequest { <<DataContract>> }
     class AssessmentStatusResponse { <<DataContract>> }
@@ -159,11 +169,15 @@ classDiagram
     ITransactionServiceProxy <|.. TransactionServiceProxy
     ITransactionClientFactory <|.. TransactionClientFactory
     ITransactionGetRequestFactory <|.. TransactionGetRequestFactory
-    IXElement <|.. Asmt
-    IXElement <|.. Aprval
-    IXElement <|.. Comnt
+    BaseValidator <|.. IValidator
+    IValidator <|.. MetaValidator
+    IValidator <|.. TaxYearValidator
+    IValidator <|.. AppraisedValidator
+    IValidator <|.. XmlValidator
+    IXElement <|.. Assessment
+    IXElement <|.. Appraisal
+    IXElement <|.. Note
     WebService <|-- DocuwareWebService
-    BaseTaxProcessor <|-- TaxService
 
     %% Injections (Aggregation)
     DocuwareWebService o-- ITaxService : «injects»
@@ -175,30 +189,42 @@ classDiagram
     DocuwareWebService ..> AssessmentStatusRequest : «instantiates»
     DocuwareWebService ..> AssessmentStatusResponse : returns
     TaxService ..> TransactionServiceProxy : «instantiates»
-    TaxService ..> Info : «local»
+    TaxService ..> Information : «local»
     TaxService ..> Property : «local»
-    TaxService ..> IValidator : «uses»
-    TaxService ..> Aprval : «instantiates»
-    TaxService ..> Asmt : «instantiates»
-    TaxService ..> Comnt : «instantiates»
+    TaxService ..> TaxYearValidator : «uses»
+    TaxService ..> MetaValidator : «uses»
+    TaxService ..> Validator : «uses»
+    TaxService ..> XmlValidator : «uses»
+    TaxService ..> AppraisedValidator : «uses»
+    TaxService ..> Appraisal : «instantiates»
+    TaxService ..> Assessment : «instantiates»
+    TaxService ..> Note : «instantiates»
 	TaxService ..> AssessmentStatusRequest : «processes»
     TaxRepository ..> DatabaseConnection : «uses»
 
     %% --- STYLING ---
+    %% Define Styles
     style WebService fill:#ffe0b2,stroke:#e65100
     style DocuwareWebService fill:#ffe0b2,stroke:#e65100
     style ITaxService fill:#e1f5fe,stroke:#01579b
+    style BaseValidator fill:#e1f5fe,stroke:#01579b
+    style TaxYearValidator fill:#e1f5fe,stroke:#01579b
+    style IValidator fill:#e1f5fe,stroke:#01579b
+    style MetaValidator fill:#e1f5fe,stroke:#01579b
+    style AppraisedValidator fill:#e1f5fe,stroke:#01579b
+    style XmlValidator fill:#e1f5fe,stroke:#01579b
     style TaxService fill:#e1f5fe,stroke:#01579b
     style ITaxRepository fill:#e8f5e9,stroke:#2e7d32
     style TaxRepository fill:#e8f5e9,stroke:#2e7d32
     style TransactionServiceProxy fill:#e1f5fe,stroke:#01579b
     style ITransactionClientFactory fill:#e0f2f1,stroke:#004d40
     style AssessmentStatusRequest fill:#f5f5f5,stroke:#9e9e9e
-    style Aprval fill:#f5f5f5,stroke:#9e9e9e
-    style Asmt fill:#f5f5f5,stroke:#9e9e9e
-    style Comnt fill:#f5f5f5,stroke:#9e9e9e
+    style Appraisal fill:#f5f5f5,stroke:#9e9e9e
+    style Assessment fill:#f5f5f5,stroke:#9e9e9e
+    style Note fill:#f5f5f5,stroke:#9e9e9e
 
 ```
+</div>
 
 </details>
 
@@ -211,6 +237,9 @@ classDiagram
 
 
 ```
+---
+title:  Project Folder Structure
+---
 OPAOWebService/
 ├── 📂 App_Config/              # ⚙️ Application Secrets & XML resources
 ├── 📂 App_Data/                # 💾 Local storage & XML resources
@@ -255,10 +284,10 @@ title:  GetAssessmentUpdateStatus Logic
 flowchart TD
     Start([Start]) --> GetYear[Get Current Tax Year]
     GetYear --> ValidateInput[Run Input Validators]
-    ValidateInput --> CheckParid{Is Parid Valid?}
+    ValidateInput --> CheckParcelId{Is ParcelId Valid?}
     
-    CheckParid -- No --> ThrowNotFound[Throw EntityNotFoundException]
-    CheckParid -- Yes --> GetProxy[Initialize TransactionProxy]
+    CheckParcelId -- No --> ThrowNotFound[Throw EntityNotFoundException]
+    CheckParcelId -- Yes --> GetProxy[Initialize TransactionProxy]
     
     GetProxy --> GetXml[Request XML from Iasworld]
     GetXml --> XmlCheck{Is XML Valid?}
@@ -268,7 +297,7 @@ flowchart TD
     
     ParseNodes --> LockCheck{Is Record Locked?}
     LockCheck -- Yes --> ThrowLock[Throw ParcelLockedException]
-    LockCheck -- No --> BuildObjs[Build Aprval, Asmt, Comnt DTOs]
+    LockCheck -- No --> BuildObjs[Build Appraisal, Assessment, Note DTOs]
     
     BuildObjs --> ConvertXml[Convert DTOs to Transaction XML]
     ConvertXml --> ValidateIas[Validate via Proxy]
@@ -300,7 +329,7 @@ sequenceDiagram
     TR-->>TS: taxYear
     
     Note over TS: Instantiate Validators
-    TS->>TR: IsValidParid(Parid, taxYear)
+    TS->>TR: IsValidParcelId(ParcelId, taxYear)
     TR-->>TS: isValid
     
     alt isNotValid
@@ -356,7 +385,7 @@ Example Usage (C# Client):
 ```c#
 var client = new DocuwareWebService();
 
-string ParidId = "ParcelId";
+string ParcelIdId = "ParcelId";
 string ReasonCode = "ReasonCode";
 int RevisedLand = 100000;
 int RevisedBldg = 200000 ;
@@ -399,7 +428,7 @@ Sample XML Response:
 |---|---|
 | 💻 Programming Languages | `C#`, `SQL` |
 | 🛠️ IDE |	`Visual Studio 2026` |
-| 🏠 Hosting |	`Internet Information Services (IIS)` |
+| 🏠 Hosting |	`Internet Informationrmation Services (IIS)` |
 | ⚙️ Framework | `WCF (Windows Communication Foundation) - .NET Framework 4.8` |
 | 📡 Protocol |	`SOAP 1.2 (via wsHttpBinding)` |
 | 🗄️ Database |	`Oracle Database (via ODP.NET Managed Driver) 122.23.1:` |
@@ -415,7 +444,7 @@ Before running or deploying the service, ensure your local development environme
 <a id="windows-features"></a>
 ### Windows Features (IIS & WCF)
 You must enable the **WCF** Activation components in Windows to host the service locally.
-- Enable **IIS**: Navigate to Turn Windows features on or off > Internet Information Services.
+- Enable **IIS**: Navigate to Turn Windows features on or off > Internet Informationrmation Services.
 - **WCF** Services: Under .**NET** Framework 4.8 Advanced Services, ensure the following are checked:
 o	✅ **HTTP** Activation (Required for .svc endpoints).
 o	✅ **TCP** Activation (Required if using net.tcp bindings).
@@ -521,10 +550,10 @@ namespace OPAOWebService.Test.Unit.Utils
         #region Happy Paths 
         [Test]
         [Category("HappyPath")]
-        public void GetComntNumbers_SingleValidElement_ReturnsCorrectId()
+        public void GetNoteNumbers_SingleValidElement_ReturnsCorrectId()
         {
             var elements = new List<XElement> { new XElement("COMNT", new XElement("COMNTNO", "101")) };
-            var result = CommentUtil.GetComntNumbers(elements);
+            var result = CommentUtil.GetNoteNumbers(elements);
             Assert.That(result, Is.EqualTo(new List<int> { 101 }));
         }
 ```
