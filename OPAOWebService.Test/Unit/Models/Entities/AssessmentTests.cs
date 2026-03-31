@@ -4,7 +4,7 @@ using System;
 using System.Linq;
 using System.Xml.Linq;
 
-namespace OPAOWebService.Test.Unit.Models
+namespace OPAOWebService.Test.Unit.Models.Entities
 {
     [TestFixture]
     public class AssessmentTests
