@@ -98,13 +98,11 @@ This diagram shows the relationships between the Service interfaces, Implement
 <div style="overflow-x: auto; white-space: nowrap; border: 1px solid #ddd; padding: 10px;">
 
 ```mermaid
----
-title:  DocuwareAPI Class Diagram
----
+
 classDiagram
     direction TB
 
-    %% --- LAYER 1: WEB (ORANGE) ---
+    %% --- LAYER 1: WEB (DARK ORANGE) ---
     class WebService { <<System.Web.Services>> }
     class DocuwareWebService {
         << (🌐) ASMX Service >>
@@ -117,7 +115,7 @@ classDiagram
         +GetAssessmentUpdateStatus(...) AssessmentStatusResponse
     }
 
-    %% --- LAYER 2: BUSINESS (BLUE) ---
+    %% --- LAYER 2: BUSINESS (DARK BLUE) ---
     class ITaxService { << (⚙️) interface >> }
     class TaxService {
         << (⚙️) Service >>
@@ -133,7 +131,7 @@ classDiagram
     class XmlValidator { +Validate() bool }
     class AppraisedValidator { +Validate() bool }
 
-    %% --- LAYER 3: DATA & PROXY (GREEN) ---
+    %% --- LAYER 3: DATA & PROXY (DARK GREEN) ---
     class ITaxRepository { <<interface>> }
     class TaxRepository { << (📦) Repo >> }
     class ITransactionServiceProxy { <<interface>> }
@@ -145,13 +143,13 @@ classDiagram
     class IDatabaseConnection { <<interface>> }
     class DatabaseConnection { << (🗄️) Util >> }
 
-    %% --- LAYER 4: FACTORIES (TEAL) ---
+    %% --- LAYER 4: FACTORIES (DARK TEAL) ---
     class ITransactionClientFactory { <<interface>> }
     class TransactionClientFactory { }
     class ITransactionGetRequestFactory { <<interface>> }
     class TransactionGetRequestFactory { }
 
-    %% --- LAYER 5: MODELS & ENTITIES (GRAY) ---
+    %% --- LAYER 5: MODELS & ENTITIES (WHITE - NO TABLE LINKS) ---
     class IXElement { <<interface>> }
     class Appraisal { <<Local Entity>> }
     class Assessment { <<Local Entity>> }
@@ -179,13 +177,10 @@ classDiagram
     IXElement <|.. Note
     WebService <|-- DocuwareWebService
 
-    %% Injections (Aggregation)
     DocuwareWebService o-- ITaxService : «injects»
     TaxService o-- ITaxRepository : «injects»
     TaxService o-- ITransactionClientFactory : «injects»
     TaxService o-- ITransactionGetRequestFactory : «injects»
-
-    %% Method-Level (Instantiation)
     DocuwareWebService ..> AssessmentStatusRequest : «instantiates»
     DocuwareWebService ..> AssessmentStatusResponse : returns
     TaxService ..> TransactionServiceProxy : «instantiates»
@@ -193,35 +188,54 @@ classDiagram
     TaxService ..> Property : «local»
     TaxService ..> TaxYearValidator : «uses»
     TaxService ..> MetaValidator : «uses»
-    TaxService ..> Validator : «uses»
     TaxService ..> XmlValidator : «uses»
     TaxService ..> AppraisedValidator : «uses»
     TaxService ..> Appraisal : «instantiates»
     TaxService ..> Assessment : «instantiates»
     TaxService ..> Note : «instantiates»
-	TaxService ..> AssessmentStatusRequest : «processes»
+    TaxService ..> AssessmentStatusRequest : «processes»
     TaxRepository ..> DatabaseConnection : «uses»
 
-    %% --- STYLING ---
-    %% Define Styles
-    style WebService fill:#ffe0b2,stroke:#e65100
-    style DocuwareWebService fill:#ffe0b2,stroke:#e65100
-    style ITaxService fill:#e1f5fe,stroke:#01579b
-    style BaseValidator fill:#e1f5fe,stroke:#01579b
-    style TaxYearValidator fill:#e1f5fe,stroke:#01579b
-    style IValidator fill:#e1f5fe,stroke:#01579b
-    style MetaValidator fill:#e1f5fe,stroke:#01579b
-    style AppraisedValidator fill:#e1f5fe,stroke:#01579b
-    style XmlValidator fill:#e1f5fe,stroke:#01579b
-    style TaxService fill:#e1f5fe,stroke:#01579b
-    style ITaxRepository fill:#e8f5e9,stroke:#2e7d32
-    style TaxRepository fill:#e8f5e9,stroke:#2e7d32
-    style TransactionServiceProxy fill:#e1f5fe,stroke:#01579b
-    style ITransactionClientFactory fill:#e0f2f1,stroke:#004d40
-    style AssessmentStatusRequest fill:#f5f5f5,stroke:#9e9e9e
-    style Appraisal fill:#f5f5f5,stroke:#9e9e9e
-    style Assessment fill:#f5f5f5,stroke:#9e9e9e
-    style Note fill:#f5f5f5,stroke:#9e9e9e
+    %% --- UPDATED DARKER STYLES ---
+    %% Web (Deep Orange)
+    style WebService fill:#ffb74d,stroke:#e65100,color:#000
+    style DocuwareWebService fill:#ffb74d,stroke:#e65100,color:#000
+    style IDocuwareWebService fill:#ffb74d,stroke:#e65100,color:#000
+
+    %% Business/Proxy (Deep Blue)
+    style ITaxService fill:#81d4fa,stroke:#01579b,color:#000
+    style TaxService fill:#81d4fa,stroke:#01579b,color:#000
+    style BaseValidator fill:#81d4fa,stroke:#01579b,color:#000
+    style IValidator fill:#81d4fa,stroke:#01579b,color:#000
+    style MetaValidator fill:#81d4fa,stroke:#01579b,color:#000
+    style TaxYearValidator fill:#81d4fa,stroke:#01579b,color:#000
+    style XmlValidator fill:#81d4fa,stroke:#01579b,color:#000
+    style AppraisedValidator fill:#81d4fa,stroke:#01579b,color:#000
+    style ITransactionServiceProxy fill:#81d4fa,stroke:#01579b,color:#000
+    style TransactionServiceProxy fill:#81d4fa,stroke:#01579b,color:#000
+
+    %% Data/Repo (Deep Green)
+    style ITaxRepository fill:#a5d6a7,stroke:#2e7d32,color:#000
+    style TaxRepository fill:#a5d6a7,stroke:#2e7d32,color:#000
+    style IDatabaseConnection fill:#a5d6a7,stroke:#2e7d32,color:#000
+    style DatabaseConnection fill:#a5d6a7,stroke:#2e7d32,color:#000
+
+    %% Factories (Deep Teal)
+    style ITransactionClientFactory fill:#80cbc4,stroke:#004d40,color:#000
+    style TransactionClientFactory fill:#80cbc4,stroke:#004d40,color:#000
+    style ITransactionGetRequestFactory fill:#80cbc4,stroke:#004d40,color:#000
+    style TransactionGetRequestFactory fill:#80cbc4,stroke:#004d40,color:#000
+
+    %% Models/Entities (Pure White)
+    style IXElement fill:#ffffff,stroke:#757575,color:#000
+    style Appraisal fill:#ffffff,stroke:#757575,color:#000
+    style Assessment fill:#ffffff,stroke:#757575,color:#000
+    style Note fill:#ffffff,stroke:#757575,color:#000
+    style Information fill:#ffffff,stroke:#757575,color:#000
+    style Property fill:#ffffff,stroke:#757575,color:#000
+    style AssessmentStatusRequest fill:#ffffff,stroke:#757575,color:#000
+    style AssessmentStatusResponse fill:#ffffff,stroke:#757575,color:#000
+
 
 ```
 </div>
