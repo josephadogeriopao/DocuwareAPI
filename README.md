@@ -345,26 +345,26 @@ Updates the valuation details for a specific property parcel. This operation inc
     *   `ParcelId` (string): The unique parcel identifier.
     *   `ReasonCode` (string): The reason for the update.
     *   `RevisedLand` (int): The revised land amount.
-    *   `ReavisedBuilding` (int): The revised building amount.
-    *   `RevistedTotal` (int): The revised total amount.
-    *   `Comment` (string): The description/notes about the transaction.
+    *   `ReavisedBldg` (int): The revised building amount.
+    *   `RevistedTot` (int): The revised total amount.
+    *   `Note` (string): The description/notes about the transaction.
     *   `ManualCode` (string): The flag of the update.
 *   **Returns:** `AssessmentStatusResponse` (Object)
 
 Example Usage (C# Client):
 
 ```c#
-var client = new DocuwareWebServiceClient();
+var client = new DocuwareWebService();
 
 string ParidId = "ParcelId";
 string ReasonCode = "ReasonCode";
 int RevisedLand = 100000;
-int RevisedBuilding;
-int RevisedTotal;
-string Comment= "this is a updated of the parcel";
+int RevisedBldg = 200000 ;
+int RevisedTot =300000;
+string Note= "this is a updated of the parcel";
 string ManualCode = "EXCAMPLE";
 
-var response = client.UpdatePropertyValuation(ParCELid, ReasonCode, RevisedLand, RevisedBuilding, RevisedTotal, Comment, ManualCode);
+AssessmentStatusResponse response = client.GetAssessmentUpdateStatus(ParcelId, ReasonCode, RevisedLand, RevisedBldg, RevisedTot, Note, ManualCode);
     
 if (response.StatusCode == 1)
 {
@@ -376,24 +376,20 @@ else{
 }
 ```
 
-Response Object Structure (TransactionSubmitResponse):
+Response Object Structure (AssessmentStatusResponse):
 
 | Property | Type | Description |
 |---|---|---|
-| IsSuccess | bool | True if the transaction was accepted by the proxy. |
-| ReferenceNumber | string | The unique ID generated for this update. |
-| ValidationErrors | List<string> | A list of any soft-warnings or errors returned by the IAS system. |
-| LastUpdated | DateTime | Timestamp of the finalized transaction. |
+| StatusCode | int | `1` if the transaction was accepted by the proxy, `0` Failed . |
+| Message | string | The description of the transaction. |
 
 Sample XML Response:
 
 ```xml
-<TransactionSubmitResponse>
-   <IsSuccess>true</IsSuccess>
-   <ReferenceNumber>TXN-88210-OPAO</ReferenceNumber>
-   <ValidationErrors />
-   <LastUpdated>2026-03-24T14:30:00Z</LastUpdated>
-</TransactionSubmitResponse>
+<AssessmentStatusResponse>
+   <StatusCode>1</StatusCode>
+   <Message>Success</Message>
+</AssessmentStatusResponse>
 ```
 
 </details>
