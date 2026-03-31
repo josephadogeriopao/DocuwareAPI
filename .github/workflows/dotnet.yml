@@ -1,4 +1,3 @@
-# GitHub Actions for OPAOWebService (.asmx/WCF)
 name: OPAO CI/CD Workflow
 
 on:
@@ -9,11 +8,15 @@ on:
 
 jobs:
   build-and-test:
-    runs-on: ubuntu-latest
+    # Use windows-latest to access MSBuild and WebApplication.targets
+    runs-on: windows-latest 
 
     steps:
     - name: Checkout Code
       uses: actions/checkout@v4
+
+    - name: Setup MSBuild
+      uses: microsoft/setup-msbuild@v2
 
     - name: Setup .NET 9
       uses: actions/setup-dotnet@v4
@@ -21,16 +24,13 @@ jobs:
         dotnet-version: 9.0.x
 
     - name: Restore Dependencies
-      # This restores the primary service and the test project
       run: |
         dotnet restore OPAOWebService/OPAOWebService.csproj
         dotnet restore OPAOWebService.Test/OPAOWebService.Test.csproj
 
     - name: Build OPAO Service
-      # Builds the BLL, DAL (Oracle), and WCF Infrastructure
-      run: dotnet build OPAOWebService/OPAOWebService.csproj --configuration Release --no-restore
+      # Using MSBuild instead of 'dotnet build' for legacy .asmx compatibility
+      run: msbuild OPAOWebService/OPAOWebService.csproj /p:Configuration=Release /p:DeployOnBuild=true
 
     - name: Run OPAO Tests
-      # Targets your validation logic and repository patterns
-      # Pointing to the specific .test directory you mentioned
       run: dotnet test OPAOWebService.Test/OPAOWebService.Test.csproj --configuration Release --no-build --verbosity normal
