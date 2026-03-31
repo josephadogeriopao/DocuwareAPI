@@ -24,7 +24,7 @@ jobs:
       # This restores the primary service and the test project
       run: |
         dotnet restore OPAOWebService/OPAOWebService.csproj
-        dotnet restore opaowebservice.test/opaowebservice.test.csproj
+        dotnet restore OPAOWebService.test/OPAOWebService.Test.csproj
 
     - name: Build OPAO Service
       # Builds the BLL, DAL (Oracle), and WCF Infrastructure
@@ -33,4 +33,4 @@ jobs:
     - name: Run OPAO Tests
       # Targets your validation logic and repository patterns
       # Pointing to the specific .test directory you mentioned
-      run: dotnet test opaowebservice.test/opaowebservice.test.csproj --configuration Release --no-build --verbosity normal
+      run: dotnet test OPAOWebService.Test/OPAOWebService.Test.csproj --configuration Release --no-build --verbosity normal
