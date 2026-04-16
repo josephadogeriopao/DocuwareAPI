@@ -176,7 +176,6 @@ namespace OPAOWebService.Business
                     $"Iasworld server returned errors during final submission. " +
                     $"{Environment.NewLine} Parcel: {ParcelId}, Tax Year: {TaxYear}, Submit Mode: {SubmitModeUtil.GetSubmitText(transactionSubmitMode)}", transactionSubmitResponse.Errors);
             }
-            dbLog.Information($"Success: Updated Parcel {ParcelId} valuation.");
             return 1;
         }
 

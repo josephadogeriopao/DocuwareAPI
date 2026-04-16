@@ -62,7 +62,7 @@ namespace OPAOWebService
                 string cleanedNotes = ValidationHelper.ParseRequiredString(Notes, "Notes");
 
                 // Log successful request (Goes to general-exceptions and audit)
-                Log.Information("Processing OpenRollStatus for ParcelId: {ParcelId}", ParcelId);
+                Log.Information("Started property update for ParcelId: {ParcelId}", ParcelId);
                 var request = new AssessmentStatusRequest
                 {
                     ParcelId = cleanedParcelId, ReasonCode = cleanedReasonCode, RevisedLand = RevisedLand,
@@ -70,6 +70,7 @@ namespace OPAOWebService
                 };
 
                 int status = taxService.UpdatePropertyValuation(request);
+                Log.Information("Successful property update for ParcelId: {ParcelId}", ParcelId);
                 return new AssessmentStatusResponse { StatusCode = 1, Message = "Success" };
 
 
@@ -100,6 +101,7 @@ namespace OPAOWebService
                 return new AssessmentStatusResponse { StatusCode = 0, Message = ex.Message };
             }
         }
+
 
     }
 
