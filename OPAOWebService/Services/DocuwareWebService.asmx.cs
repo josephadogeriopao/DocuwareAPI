@@ -12,8 +12,6 @@ using System;
 using System.Diagnostics;
 using System.Web.Services;
 
-//using OPAOWebService.Business; // Where your TaxService/Logic lives
-
 
 namespace OPAOWebService
 {
@@ -21,7 +19,7 @@ namespace OPAOWebService
     /// ASMX Web Service implementation for DocuWare integration.
     /// Acts as the entry point for external assessment update requests.
     /// </summary>
-    /// <remarks>
+    /// <remarks>=
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
     /// <para><strong>Since:</strong> 23-MAR-2026</para>
     /// <para><strong>Version:</strong> 1.0.0</para>
@@ -101,7 +99,6 @@ namespace OPAOWebService
                 return new AssessmentStatusResponse { StatusCode = 0, Message = ex.Message };
             }
         }
-
 
     }
 
