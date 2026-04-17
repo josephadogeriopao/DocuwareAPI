@@ -68,7 +68,7 @@ namespace OPAOWebService.Infrastructure.Logger
                         retainedFileCountLimit: 14)
                     .CreateLogger();
 
-                Log.Information("Serilog system initialized successfully.");
+                //Log.Information("Serilog system initialized successfully.");
             }
             catch (Exception ex)
             {
