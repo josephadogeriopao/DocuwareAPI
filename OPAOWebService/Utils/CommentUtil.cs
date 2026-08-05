@@ -34,7 +34,18 @@ namespace OPAOWebService.Utils
                     string value = comment.Element("COMNTNO")?.Value;
                     if (!string.IsNullOrEmpty(value))
                     {
-                        list.Add(int.Parse(value));
+                        // 1. Try direct integer parsing first for performance
+                        if (int.TryParse(value, out int intVal))
+                        {
+                            list.Add(intVal);
+                        }
+                        // 2. Fallback to floating-point parsing if it contains a decimal point
+                        else if (double.TryParse(value, out double doubleVal))
+                        {
+                            // Truncate the fractional part and convert to int
+                            int truncatedVal = (int)Math.Truncate(doubleVal);
+                            list.Add(truncatedVal);
+                        }
                     }
                 }
             }
