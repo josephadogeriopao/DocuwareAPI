@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Printing;
 using System.Linq;
@@ -44,9 +45,9 @@ namespace OPAOWebService.Models.DataContracts
         /// <param name="assessment">The assessment entity data.</param>
         /// <param name="note">The Note entity data.</param>
         /// <returns>A string representation of the XML transaction.</returns>
-        public string ToXmlString(Appraisal appriasal, Assessment assessment, Note note)
+        public string ToXmlString(Appraisal appriasal, Assessment assessment, Note note, Owner owner)
         {
-            return ToXElement(appriasal, assessment, note).ToString();
+            return ToXElement(appriasal, assessment, note, owner).ToString();
         }
 
         /// <summary>
@@ -56,7 +57,7 @@ namespace OPAOWebService.Models.DataContracts
         /// <param name="assessment">The assessment node data.</param>
         /// <param name="note">The note node data.</param>
         /// <returns>An XElement representing the "PRC" root node and its children.</returns>
-        public XElement ToXElement(Appraisal appraisal, Assessment assessment, Note note)
+        public XElement ToXElement(Appraisal appraisal, Assessment assessment, Note note, Owner owner)
         {
             return
             new XElement("PRC",
@@ -76,7 +77,9 @@ namespace OPAOWebService.Models.DataContracts
                 new XElement("PROPERTY",
                     appraisal.ToXElement(),
                     assessment.ToXElement(),
-                    note.ToXElement()
+                    note.ToXElement(),
+                    string.IsNullOrEmpty(owner?.EmailAddress?.Trim()) ? null : owner.ToXElement()
+
                 )
             );
         }

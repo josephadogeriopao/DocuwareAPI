@@ -26,6 +26,8 @@ namespace OPAOWebService.Models.DataContracts
         public string AppraisalId { get; set; }
         /// <summary>Gets or sets the Note IASW ID.</summary>
         public string NoteId { get; set; }
+        /// <summary>Gets or sets the Owner IASW ID.</summary>
+        public string OwnerId { get; set; }
         /// <summary>Gets or sets the Comment Number.</summary>
         public string CommentNumber { get; set; }
 
@@ -37,26 +39,6 @@ namespace OPAOWebService.Models.DataContracts
         /// </summary>
         /// <param name="ChildNode">The XElement containing property and comment data.</param>
         /// 
-        /*
-        public Property(XElement ChildNode)
-        {
-            // retrieve land use code value 
-            this.LandUseCode = ChildNode.Element("PARDATS").Element("PARDAT").Element("LUC").Value;
-            // retrieve asmt iasw id
-            this.AssessmentId = ChildNode.Element("ASMTS")
-                                    .Elements("ASMT")
-                                    .FirstOrDefault(x => (string)x.Element("CUR") == "Y")
-                                    ?.Element("IASW_ID")?.Value;
-            // retrieve appraisal iasw id
-            this.AppraisalId = ChildNode.Element("APRVALS").Element("APRVAL").Element("IASW_ID").Value;
-            // assign all comnt tags to a list
-            this.CommentList = ChildNode.Element("COMNTS").Elements();
-
-            this.NoteId = GetNoteId();
-
-            this.CommentNumber = GetCommentNumber();
-        }
-        */
 
         public Property(XElement ChildNode)
         {
@@ -66,6 +48,7 @@ namespace OPAOWebService.Models.DataContracts
             this.AssessmentId = ChildNode.Element("ASMTS")?.Elements("ASMT")
                                     .FirstOrDefault(x => (string)x.Element("CUR") == "Y")
                                     ?.Element("IASW_ID")?.Value;
+            this.OwnerId = ChildNode.Element("OWNDATS")?.Element("OWNDAT")?.Element("IASW_ID")?.Value;
 
             // 1. Process all comments into a simple list of numbers and IDs once
             var comments = ChildNode.Element("COMNTS")?.Elements("COMNT")

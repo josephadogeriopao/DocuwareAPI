@@ -68,7 +68,7 @@ namespace OPAOWebService.Test.Unit.Models.DataContracts
 
         [Test][Category("ExceptionCase")] public void Test18_RevisedTot_DefaultIsZero() => Assert.That(new AssessmentStatusRequest().RevisedTot, Is.EqualTo(0));
         [Test][Category("ExceptionCase")] public void Test19_ParcelId_DefaultIsNull() => Assert.That(new AssessmentStatusRequest().ParcelId, Is.Null);
-        [Test][Category("ExceptionCase")] public void Test20_PropertyCount_VerifySchema() => Assert.That(typeof(AssessmentStatusRequest).GetProperties().Length, Is.EqualTo(7));
+        [Test][Category("ExceptionCase")] public void Test20_PropertyCount_VerifySchema() => Assert.That(typeof(AssessmentStatusRequest).GetProperties().Length, Is.EqualTo(8));
         [Test][Category("ExceptionCase")] public void Test21_RevisedLand_DefaultIsZero() => Assert.That(new AssessmentStatusRequest().RevisedLand, Is.EqualTo(0));
         [Test][Category("ExceptionCase")] public void Test22_RevisedBldg_DefaultIsZero() => Assert.That(new AssessmentStatusRequest().RevisedBldg, Is.EqualTo(0));
         [Test][Category("ExceptionCase")] public void Test23_ReasonCode_DefaultIsNull() => Assert.That(new AssessmentStatusRequest().ReasonCode, Is.Null);

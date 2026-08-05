@@ -63,6 +63,11 @@ namespace OPAOWebService.Business
             int RevisedLand = request.RevisedLand;
             int RevisedBldg = request.RevisedBldg;  
             int RevisedTot = request.RevisedTot;
+            string EmailAddress = request.EmailAddress;
+
+            Debug.WriteLine("Email Address : " + EmailAddress);
+            Console.WriteLine("Email Address : " + EmailAddress);
+
 
             // initializing validator
             var validators = new List<IValidator> {
@@ -84,6 +89,9 @@ namespace OPAOWebService.Business
             }
             string username = WebConfigurationManager.AppSettings["USERNAME"].ToString();
             string password = WebConfigurationManager.AppSettings["PASSWORD"].ToString();
+
+            Debug.WriteLine("username : " + username + " , passowrd : " + password);
+            Console.WriteLine("username : " + username + " , passowrd : " + password);
 
             var proxy = new TransactionServiceProxy(this.transactionClientFactory, username, password);
 
@@ -147,8 +155,11 @@ namespace OPAOWebService.Business
 
             Note note = new Note(ParcelId, Notes, property.CommentNumber, property.NoteId);
 
+
+            Owner owner = new Owner(EmailAddress, property.OwnerId);
+
             TransactionFormat transactionFormat = new TransactionFormat(ParcelId, TaxYear);
-            string transactionString = transactionFormat.ToXmlString(appraisal, assessment, note);
+            string transactionString = transactionFormat.ToXmlString(appraisal, assessment, note, owner);
 
             transactionSubmitResponse = proxy.ValidateTransactionXml(transactionString);
             if (transactionSubmitResponse?.Errors?.Length != 0)

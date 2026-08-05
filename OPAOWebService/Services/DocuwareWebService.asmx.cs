@@ -49,7 +49,7 @@ namespace OPAOWebService
         /// <inheritdoc />
         [WebMethod]
         public AssessmentStatusResponse GetAssessmentUpdateStatus(
-            string ParcelId, string ReasonCode, int RevisedLand, int RevisedBldg, int RevisedTot, string Notes,  string ManualCode )
+            string ParcelId, string ReasonCode, int RevisedLand, int RevisedBldg, int RevisedTot, string Notes,  string ManualCode, string EmailAddress)
         {
             try
             {
@@ -58,13 +58,15 @@ namespace OPAOWebService
                 string cleanedManualCode = ValidationHelper.ParseRequiredString(ManualCode, "ManualCode");
                 string cleanedReasonCode = ValidationHelper.ParseRequiredString(ReasonCode, "ReasonCode");
                 string cleanedNotes = ValidationHelper.ParseRequiredString(Notes, "Notes");
-
+                string cleanedEmail = EmailAddress.ToUpper().Trim();
+                
                 // Log successful request (Goes to general-exceptions and audit)
                 Log.Information("Started property update for ParcelId: {ParcelId}", ParcelId);
                 var request = new AssessmentStatusRequest
                 {
                     ParcelId = cleanedParcelId, ReasonCode = cleanedReasonCode, RevisedLand = RevisedLand,
-                    RevisedBldg = RevisedBldg, RevisedTot = RevisedTot, Notes = Notes, ManualCode = cleanedManualCode
+                    RevisedBldg = RevisedBldg, RevisedTot = RevisedTot, Notes = Notes, ManualCode = cleanedManualCode,
+                    EmailAddress = cleanedEmail
                 };
 
                 int status = taxService.UpdatePropertyValuation(request);

@@ -25,6 +25,7 @@ namespace OPAOWebService.Services
         /// <param name="RevisedTot">The total revised valuation (Land + Building).</param>
         /// <param name="Notes">Additional remarks or notes regarding the tax status change.</param>
         /// <param name="ManualCode">A specific status flag or category identifier.</param>
+        /// <param name="EmailAddress">The email address of the owner.</param>
         /// <returns>An <see cref="AssessmentStatusResponse"/> object containing the result code and message.</returns>
         [OperationContract]
         AssessmentStatusResponse GetAssessmentUpdateStatus(
@@ -34,7 +35,8 @@ namespace OPAOWebService.Services
             int RevisedBldg,
             int RevisedTot,
             string Notes,
-            string ManualCode
+            string ManualCode,
+            string EmailAddress
          );
     }
 }

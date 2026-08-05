@@ -59,5 +59,10 @@ namespace OPAOWebService.Models.DataContracts
         /// </summary>
         [DataMember]
         public string ManualCode { get; set; }
+        /// <summary>
+        /// Gets or sets the specific email address of the owner.
+        /// </summary>
+        [DataMember]
+        public string EmailAddress { get; set; }
     }
 }
