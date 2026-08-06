@@ -305,6 +305,7 @@
       <DependentUpon>DocuwareWebService.asmx</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Utils\EmailValidator.cs" />
     <Compile Include="Utils\SubmitModeUtil.cs" />
     <Compile Include="Utils\CommentUtil.cs" />
   </ItemGroup>

@@ -155,7 +155,9 @@ namespace OPAOWebService.Business
 
             Note note = new Note(ParcelId, Notes, property.CommentNumber, property.NoteId);
 
-
+            EmailValidator emailValidator = new EmailValidator();
+            emailValidator.EmailAddress = EmailAddress;
+            EmailAddress = emailValidator.IsValid() ? emailValidator.EmailAddress : null;
             Owner owner = new Owner(EmailAddress, property.OwnerId);
 
             TransactionFormat transactionFormat = new TransactionFormat(ParcelId, TaxYear);
