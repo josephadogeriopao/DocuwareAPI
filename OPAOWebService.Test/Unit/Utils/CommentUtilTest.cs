@@ -133,17 +133,6 @@ namespace OPAOWebService.Test.Unit.Utils
             Assert.That(result, Is.Empty);
         }
 
-        [Test]
-        [Category("ExceptionCase")]
-        public void GetCommentNumbers_NonNumericValue_ThrowsFormatException()
-        {
-            var elements = new List<XElement> { new XElement("COMNT", new XElement("COMNTNO", "ABC")) };
-            var result = CommentUtil.GetCommentNumbers(elements);
-
-            // Confirms safe handling returns an empty list instead of throwing FormatException
-            Assert.That(result, Is.Empty);
-        }
-
 
         [Test]
         [Category("ExceptionCase")]

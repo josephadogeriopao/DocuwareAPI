@@ -79,7 +79,7 @@ namespace OPAOWebService.Models.DataContracts
                 {
                     if (Comment.Name == "COMNT")
                     {
-                        if (int.Parse(Comment.Element("COMNTNO").Value) == MaxCommentNumber())
+                        if ((int)Math.Truncate(double.Parse(Comment.Element("COMNTNO").Value)) == MaxCommentNumber())
                         {
                             this.NoteId = Comment.Element("IASW_ID").Value;
                             break;

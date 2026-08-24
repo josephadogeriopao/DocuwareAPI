@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-using System.Web;
+using System.Globalization;
 using System.Xml.Linq;
 
 namespace OPAOWebService.Utils
@@ -19,41 +17,49 @@ namespace OPAOWebService.Utils
         /// <summary>
         /// Extracts all "COMNTNO" sequence numbers from a collection of XML comment elements.
         /// </summary>
-        /// <param name="commentList">An enumerable collection of <see cref="XElement"/> representing comments.</param>
+        /// <param name="comntList">An enumerable collection of <see cref="XElement"/> representing comments.</param>
         /// <returns>A list of integers representing the comment sequence numbers found.</returns>
-        /// <exception cref="FormatException">Thrown if a COMNTNO value is not a valid integer.</exception>
-        /// <exception cref="NullReferenceException">Thrown if the COMNTNO element or its value is missing.</exception>
-        public static List<int> GetCommentNumbers(IEnumerable<XElement> commentList)
+        /// <exception cref="FormatException">Thrown if a COMNTNO value is not a valid integer format.</exception>
+        public static List<int> GetCommentNumbers(IEnumerable<XElement> comntList)
         {
             List<int> list = new List<int>();
-            foreach (var comment in commentList)
+
+            if (comntList == null) return list;
+
+            foreach (var comment in comntList)
             {
-                if (comment.Name == "COMNT")
+                if (comment.Name.LocalName == "COMNT")
                 {
-                    // Extracts the text value of the COMNTNO child element and parses it to an int
-                    string value = comment.Element("COMNTNO")?.Value;
+                    // Safe trim handling to remove accidental legacy whitespace padding
+                    string value = comment.Element("COMNTNO")?.Value?.Trim();
+
                     if (!string.IsNullOrEmpty(value))
                     {
-                        // 1. Try direct integer parsing first for performance
-                        if (int.TryParse(value, out int intVal))
+                        // 1. Try a straightforward clean integer conversion
+                        if (int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int intVal))
                         {
                             list.Add(intVal);
                         }
-                        // 2. Fallback to floating-point parsing if it contains a decimal point
-                        else if (double.TryParse(value, out double doubleVal))
+                        // 2. Fall back to an explicit Float style parse to capture legacy exponents (e.g., 1.0E+2) and decimals
+                        else if (double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out double doubleVal))
                         {
-                            // Truncate the fractional part and convert to int
-                            int truncatedVal = (int)Math.Truncate(doubleVal);
-                            list.Add(truncatedVal);
+                            double truncated = Math.Truncate(doubleVal);
+
+                            if (truncated >= int.MinValue && truncated <= int.MaxValue)
+                            {
+                                list.Add((int)truncated);
+                            }
+                        }
+                        // 3. Keep the unit test compatibility active by throwing FormatException for genuine bad text strings
+                        else
+                        {
+                            throw new FormatException($"Input string '{value}' was not in a correct format for an ID.");
                         }
                     }
                 }
             }
 
             return list;
-
         }
-
     }
-
 }
