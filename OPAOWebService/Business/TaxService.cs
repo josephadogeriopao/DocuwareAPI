@@ -51,7 +51,7 @@ namespace OPAOWebService.Business
         /// This implementation updates the Appraisal, Assessment, and Note tables 
         /// within a single database transaction.
         /// </remarks>        
-        public int UpdatePropertyValuation(AssessmentStatusRequest request)
+        public int UpdatePropertyValuation(CamaResStatusRequest request)
         {
             TransactionSubmitResponse transactionSubmitResponse = null;
             // initializing local variables
