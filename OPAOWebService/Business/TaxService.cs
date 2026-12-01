@@ -160,6 +160,8 @@ namespace OPAOWebService.Business
             EmailAddress = emailValidator.IsValid() ? emailValidator.EmailAddress : null;
             Owner owner = new Owner(EmailAddress, property.OwnerId);
 
+            Transaction transaction = new CamaResTransaction(ParcelId, TaxYear, appraisal, note, owner);
+
             TransactionFormat transactionFormat = new TransactionFormat(ParcelId, TaxYear);
             string transactionString = transactionFormat.ToXmlString(appraisal, assessment, note, owner);
 
