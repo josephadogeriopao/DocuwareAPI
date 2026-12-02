@@ -26,9 +26,13 @@ obj/
 *.tmp
 
 # --- Connected Services ---
-# Ignores generated code and metadata for WCF/Web Services
-Connected\ Services/
-Connected Services/
+# Ignores metadata for WCF/Web Services, but allows generated Reference.cs for CI builds
+Connected\ Services/**/*
+Connected Services/**/*
+!Connected\ Services/**/
+!Connected Services/**/
+!Connected\ Services/**/Reference.cs
+!Connected Services/**/Reference.cs
 App_WebReferences/
 ClientConfig/
 *.svcmap
