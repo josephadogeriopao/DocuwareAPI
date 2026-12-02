@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.Serialization;
 using System.Web;
 
-namespace OPAOWebService.Models.DataContracts
+namespace OPAOWebService.DTO.Requests
 {
     /// <summary>
     /// Base class for generating status request.

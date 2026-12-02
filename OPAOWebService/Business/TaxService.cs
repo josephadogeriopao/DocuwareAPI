@@ -70,7 +70,7 @@ namespace OPAOWebService.Business
         /// This implementation updates the Appraisal, Assessment, Note, and Owner entities 
         /// for a residential CAMA (<c>CAMA_RES</c>) transaction.
         /// </remarks>
-        public int UpdatePropertyValuation(CamaResStatusRequest request)
+        public int UpdatePropertyValuation(CamaResTransactionRequest request)
         {
             int taxYear = this.taxRepository.GetCurrentTaxYear();
 

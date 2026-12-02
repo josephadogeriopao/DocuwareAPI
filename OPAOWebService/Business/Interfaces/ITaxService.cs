@@ -1,6 +1,5 @@
-﻿using OPAOWebService.Models.DataContracts;
-using System;
-using System.ServiceModel;
+﻿using System.ServiceModel;
+using OPAOWebService.DTO.Requests;
 
 namespace OPAOWebService.Business.Interfaces
 {
@@ -13,16 +12,14 @@ namespace OPAOWebService.Business.Interfaces
     /// <para><strong>Version:</strong> 1.1.0</para>
     /// <para><strong>File:</strong> ITaxService.cs</para>
     /// </remarks>
-    
     public interface ITaxService
     {
-
         /// <summary>
         /// Updates the valuation status of a property parcel.
         /// </summary>
-        /// <param name="request">The assessment update details.</param>
+        /// <param name="request">The residential update details.</param>
         /// <returns>An integer status code (e.g., 1 for success, 0 for failure).</returns>
         [OperationContract]
-        int UpdatePropertyValuation(CamaResStatusRequest request);
+        int UpdatePropertyValuation(CamaResTransactionRequest request);
     }
 }

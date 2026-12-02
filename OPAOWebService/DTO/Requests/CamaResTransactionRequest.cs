@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.Serialization;
 using System.Web;
 
-namespace OPAOWebService.Models.DataContracts
+namespace OPAOWebService.DTO.Requests
 {
     /// <summary>
     /// Request Object for Cama Residential status request.
@@ -16,7 +16,7 @@ namespace OPAOWebService.Models.DataContracts
     /// <para><strong>File:</strong> CamaResStatusRequest.cs</para>
     /// </remarks>
     [DataContract] // Tells the SOAP formatter to include this class in the schema
-    public class CamaResStatusRequest : BaseTransactionRequest
+    public class CamaResTransactionRequest : BaseTransactionRequest
     {
         /// <summary>
         /// Gets or sets the code indicating the reason for the assessment update.
