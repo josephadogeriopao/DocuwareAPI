@@ -9,7 +9,7 @@ namespace OPAOWebService.Factories.Interfaces
     /// <remarks>
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
     /// <para><strong>Since:</strong> 23-MAR-2026</para>
-    /// <para><strong>Version:</strong> 1.0.0</para>
+    /// <para><strong>Version:</strong> 2.0.0</para>
     /// <para><strong>File:</strong> ITransactionGetRequestFactory.cs</para>
     /// </remarks>
     public interface ITransactionGetRequestFactory
@@ -19,7 +19,8 @@ namespace OPAOWebService.Factories.Interfaces
         /// </summary>
         /// <param name="parcelId">The Parcel Identification Number (PARID) to query.</param>
         /// <param name="taxYear">The specific tax year for the property assessment.</param>
+        /// <param name="transactionName">The iasWorld transaction type name (e.g., <c>CAMA_RES</c>, <c>PERSONAL_PROPERTY</c>).</param>
         /// <returns>A configured <see cref="TransactionGetRequest"/> object ready for the Web Service call.</returns>
-        TransactionGetRequest Create(string parcelId, int taxYear);
+        TransactionGetRequest Create(string parcelId, int taxYear, string transactionName);
     }
 }

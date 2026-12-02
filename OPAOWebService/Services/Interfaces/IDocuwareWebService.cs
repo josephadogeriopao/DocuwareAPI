@@ -1,4 +1,5 @@
 using System.ServiceModel;
+using OPAOWebService.DTO.Responses;
 using OPAOWebService.Models.DataContracts;
 
 namespace OPAOWebService.Services
@@ -26,9 +27,9 @@ namespace OPAOWebService.Services
         /// <param name="Notes">Additional remarks or notes regarding the tax status change.</param>
         /// <param name="ManualCode">A specific status flag or category identifier.</param>
         /// <param name="EmailAddress">The email address of the owner.</param>
-        /// <returns>An <see cref="AssessmentStatusResponse"/> object containing the result code and message.</returns>
+        /// <returns>An <see cref="CamaResStatusResponse"/> object containing the result code and message.</returns>
         [OperationContract]
-        AssessmentStatusResponse GetAssessmentUpdateStatus(
+        CamaResTransactionResponse UpdatePropertyValuation(
             string ParcelId,
             string ReasonCode,
             int RevisedLand,

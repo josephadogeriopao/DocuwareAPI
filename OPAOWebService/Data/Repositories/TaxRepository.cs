@@ -1,4 +1,4 @@
-﻿using OPAOWebService.Data.Contants;
+﻿using OPAOWebService.Data.Constants;
 using OPAOWebService.Data.Repositories.Interfaces;
 using OPAOWebService.Models;
 using Oracle.ManagedDataAccess.Client;

@@ -1,4 +1,5 @@
 ﻿using System.Xml.Linq;
+using OPAOWebService.Data.Constants;
 using OPAOWebService.Models.Entities;
 
 namespace OPAOWebService.Models.DataContracts
@@ -27,7 +28,7 @@ namespace OPAOWebService.Models.DataContracts
         public Owner Owner { get; set; }
 
         /// <inheritdoc />
-        protected override string TransName => "CAMA_RES";
+        protected override string TransName => TransactionNames.CAMA_RES;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="CamaResTransaction"/> class.

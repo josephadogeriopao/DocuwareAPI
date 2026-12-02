@@ -13,7 +13,7 @@ namespace OPAOWebService.DTO.Requests
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
     /// <para><strong>Since:</strong> 01-DEC-2026</para>
     /// <para><strong>Version:</strong> 1.0</para>
-    /// <para><strong>File:</strong> CamaResStatusRequest.cs</para>
+    /// <para><strong>File:</strong> CamaResTransactionRequest.cs</para>
     /// </remarks>
     [DataContract] // Tells the SOAP formatter to include this class in the schema
     public class CamaResTransactionRequest : BaseTransactionRequest

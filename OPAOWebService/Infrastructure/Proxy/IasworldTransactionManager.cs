@@ -56,14 +56,15 @@ namespace OPAOWebService.Infrastructure.TransactionServiceProxy
         /// </summary>
         /// <param name="parcelId">The target Parcel ID to retrieve.</param>
         /// <param name="taxYear">The applicable tax year.</param>
+        /// <param name="transactionName">The transaction name.</param>
         /// <returns>A tuple containing the parsed <see cref="Information"/> metadata and the <c>&lt;PROPERTY&gt;</c> <see cref="XElement"/> node.</returns>
         /// <exception cref="TransactionNotFoundException">Thrown when iasWorld returns an empty response for the given parcel and tax year.</exception>
         /// <exception cref="XmlException">Thrown when the returned XML is malformed or missing mandatory <c>&lt;INFO&gt;</c> or <c>&lt;PROPERTY&gt;</c> nodes.</exception>
         /// <exception cref="ParcelLockedException">Thrown when the target parcel is currently locked by another active transaction.</exception>
-        public (Information Info, XElement PropertyNode) FetchAndVerifyUnlocked(string parcelId, int taxYear)
+        public (Information Info, XElement PropertyNode) FetchAndVerifyUnlocked(string parcelId, int taxYear, string transactionName)
         {
             var proxy = CreateProxy();
-            var getRequest = _getRequestFactory.Create(parcelId, taxYear);
+            var getRequest = _getRequestFactory.Create(parcelId, taxYear, transactionName);
             string returnXml = proxy.GetTransactionXml(getRequest);
 
             if (string.IsNullOrEmpty(returnXml))

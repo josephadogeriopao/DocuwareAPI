@@ -1,9 +1,10 @@
 ﻿using OPAOWebService.Business.Interfaces;
 using OPAOWebService.Business.Validators;
+using OPAOWebService.Data.Constants;
 using OPAOWebService.Data.Repositories;
 using OPAOWebService.Data.Repositories.Interfaces;
+using OPAOWebService.DTO.Requests;
 using OPAOWebService.Factories;
-using OPAOWebService.Factories.Interfaces;
 using OPAOWebService.Infrastructure.Helpers;
 using OPAOWebService.Infrastructure.TransactionServiceProxy;
 using OPAOWebService.Models.DataContracts;
@@ -31,20 +32,6 @@ namespace OPAOWebService.Business
         private readonly ILogger dbLog = Log.ForContext("SourceContext", "Database");
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="TaxService"/> class using explicit factories.
-        /// </summary>
-        /// <param name="taxRepository">The repository used to query tax year and parcel validity.</param>
-        /// <param name="transactionClientFactory">The factory used to instantiate iasWorld transaction clients.</param>
-        /// <param name="transactionGetRequestFactory">The factory used to build transaction retrieval requests.</param>
-        public TaxService(
-            ITaxRepository taxRepository,
-            ITransactionClientFactory transactionClientFactory,
-            ITransactionGetRequestFactory transactionGetRequestFactory)
-            : this(taxRepository, new IasWorldTransactionManager(transactionClientFactory, transactionGetRequestFactory))
-        {
-        }
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="TaxService"/> class using a preconfigured transaction manager.
         /// </summary>
         /// <param name="taxRepository">The repository used to query tax year and parcel validity.</param>
@@ -61,7 +48,9 @@ namespace OPAOWebService.Business
         /// Initializes a new instance of the <see cref="TaxService"/> class with default dependencies.
         /// </summary>
         public TaxService()
-            : this(new TaxRepository(), new TransactionClientFactory(), new TransactionGetRequestFactory())
+            : this(
+                new TaxRepository(),
+                new IasWorldTransactionManager(new TransactionClientFactory(), new TransactionGetRequestFactory()))
         {
         }
 
@@ -91,7 +80,7 @@ namespace OPAOWebService.Business
                     entityKey: request.ParcelId);
             }
 
-            var (_, propertyNode) = this.transactionManager.FetchAndVerifyUnlocked(request.ParcelId, taxYear);
+            var (_, propertyNode) = this.transactionManager.FetchAndVerifyUnlocked(request.ParcelId, taxYear, TransactionNames.CAMA_RES);
             var property = new Property(propertyNode);
 
             string revReas = property.LandUseCode == "488" ? "CMX" : "Y";
