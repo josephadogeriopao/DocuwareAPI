@@ -27,4 +27,4 @@ jobs:
         run: msbuild OPAOWebService.sln /p:Configuration=Release /p:Platform="Any CPU"
 
       - name: Run unit tests
-        run: vstest.console.exe "**\bin\Release\*Tests.dll"
+        run: vstest.console.exe "OPAOWebService.Test\bin\Release\OPAOWebService.Test.dll"
