@@ -45,8 +45,8 @@ namespace OPAOWebService
         }
 
         /// <inheritdoc />
-        [WebMethod]
-        public CamaResTransactionResponse GetAssessmentUpdateStatus(
+        [WebMethod(Description = "Submits revised Land, Building, and Total assessment values for a parcel to IASWorld.")]
+        public CamaResTransactionResponse UpdatePropertyValuation(
             string ParcelId, string ReasonCode, int RevisedLand, int RevisedBldg, int RevisedTot, string Notes, string ManualCode, string EmailAddress)
         {
             return ExecuteWebMethod<CamaResTransactionResponse>(ParcelId, () =>
