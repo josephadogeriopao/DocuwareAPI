@@ -29,7 +29,7 @@ namespace OPAOWebService.Services
         /// <param name="EmailAddress">The email address of the owner.</param>
         /// <returns>An <see cref="CamaResStatusResponse"/> object containing the result code and message.</returns>
         [OperationContract]
-        CamaResTransactionResponse UpdatePropertyValuation(
+        CamaResTransactionResponse UpdateRealPropertyValuation(
             string ParcelId,
             string ReasonCode,
             int RevisedLand,

@@ -18,6 +18,6 @@ namespace OPAOWebService.Business.Interfaces
         /// </summary>
         /// <param name="request">The residential valuation update details.</param>
         /// <returns>An integer status code (e.g., 1 for success, 0 for failure).</returns>
-        int UpdatePropertyValuation(CamaResTransactionRequest request);
+        int UpdateRealPropertyValuation(CamaResTransactionRequest request);
     }
 }

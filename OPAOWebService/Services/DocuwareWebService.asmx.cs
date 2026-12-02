@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Web.Services;
+using System.Xml.Serialization;
 using OPAOWebService.Business;
 using OPAOWebService.Business.Interfaces;
 using OPAOWebService.Data.Constants;
@@ -19,10 +20,13 @@ namespace OPAOWebService
     /// <remarks>
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
     /// <para><strong>Since:</strong> 23-MAR-2026</para>
-    /// <para><strong>Version:</strong> 2.1.0</para>
+    /// <para><strong>Version:</strong> 2.2.0</para>
     /// <para><strong>File:</strong> DocuwareWebService.cs</para>
     /// </remarks>
-    [WebService(Namespace = "http://tempuri.org/")]
+    [WebService(
+        Name = "OPAODocuwareIntegrationService",
+        Namespace = "https://orleansassessors.com",
+        Description = "Orleans Parish Assessor's Office web service for submitting property valuation updates from DocuWare to iasWorld.")]
     [WebServiceBinding(ConformsTo = WsiProfiles.BasicProfile1_1)]
     [System.ComponentModel.ToolboxItem(false)]
     public class DocuwareWebService : System.Web.Services.WebService, IDocuwareWebService
@@ -46,9 +50,18 @@ namespace OPAOWebService
         }
 
         /// <inheritdoc />
-        [WebMethod(Description = "Submits revised Land, Building, and Total assessment values for a parcel to IASWorld.")]
-        public CamaResTransactionResponse UpdatePropertyValuation(
-            string ParcelId, string ReasonCode, int RevisedLand, int RevisedBldg, int RevisedTot, string Notes, string ManualCode, string EmailAddress)
+        [WebMethod(
+            Description = "Submits revised Land, Building, and Total assessment values for a parcel to iasWorld.",
+            BufferResponse = true)]
+        public CamaResTransactionResponse UpdateRealPropertyValuation(
+            string ParcelId,
+            string ReasonCode,
+            int RevisedLand,
+            int RevisedBldg,
+            int RevisedTot,
+            string Notes,
+            string ManualCode,
+            [XmlElement(IsNullable = true)] string EmailAddress)
         {
             return ExecuteWebMethod<CamaResTransactionResponse>(ParcelId, () =>
             {
@@ -72,10 +85,14 @@ namespace OPAOWebService
                     EmailAddress = cleanedEmail
                 };
 
-                taxService.UpdatePropertyValuation(request);
+                taxService.UpdateRealPropertyValuation(request);
 
                 Log.Information("Successful property update for ParcelId: {ParcelId}", ParcelId);
-                return new CamaResTransactionResponse { StatusCode = TransactionStatusCodes.SUCCESS, Message = "Success" };
+                return new CamaResTransactionResponse
+                {
+                    StatusCode = TransactionStatusCodes.SUCCESS,
+                    Message = "Success"
+                };
             });
         }
 
@@ -114,7 +131,7 @@ namespace OPAOWebService
             }
             catch (Exception ex)
             {
-                Log.Error(ex, "Unexpected error calculating status for {ParcelId}", parcelId);
+                Log.Error(ex, "Unexpected error updating property valuation for {ParcelId}", parcelId);
                 return new TResponse
                 {
                     StatusCode = TransactionStatusCodes.FAILURE,

@@ -41,9 +41,9 @@ namespace OPAOWebService.Test.Unit.Services
         private void AssertHappyPath(string p, string r, int l, int b, int t, string n = "Note", string f = "A", string e ="e")
         {
             var expected = new CamaResTransactionResponse { StatusCode = 1, Message = "Success" };
-            _serviceMock.Setup(s => s.UpdatePropertyValuation(p, r, l, b, t, n, f, e)).Returns(expected);
+            _serviceMock.Setup(s => s.UpdateRealPropertyValuation(p, r, l, b, t, n, f, e)).Returns(expected);
 
-            var result = _serviceMock.Object.UpdatePropertyValuation(p, r, l, b, t, n, f, e);
+            var result = _serviceMock.Object.UpdateRealPropertyValuation(p, r, l, b, t, n, f, e);
 
             Assert.That(result.StatusCode, Is.EqualTo(1));
             Assert.That(result.Message, Is.EqualTo("Success"));
@@ -62,10 +62,10 @@ namespace OPAOWebService.Test.Unit.Services
 
         private void AssertEdgeCase(string p, string r, int l, int b, int t, string n = "N", string f = "F", string e = "E")
         {
-            _serviceMock.Setup(s => s.UpdatePropertyValuation(p, r, l, b, t, n, f, e))
+            _serviceMock.Setup(s => s.UpdateRealPropertyValuation   (p, r, l, b, t, n, f, e))
                 .Returns(new CamaResTransactionResponse { StatusCode = 1, Message = "Edge Processed" });
 
-            var result = _serviceMock.Object.UpdatePropertyValuation(p, r, l, b, t, n, f, e);
+            var result = _serviceMock.Object.UpdateRealPropertyValuation(p, r, l, b, t, n, f, e);
             Assert.That(result, Is.Not.Null);
         }
         #endregion
@@ -81,11 +81,11 @@ namespace OPAOWebService.Test.Unit.Services
 
         private void AssertException<T>(string p, string r, int l = 0) where T : Exception, new()
         {
-            _serviceMock.Setup(s => s.UpdatePropertyValuation(
+            _serviceMock.Setup(s => s.UpdateRealPropertyValuation(
                 p, r, l, It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<string>(), "emailAddress"))
                 .Throws<T>();
 
-            Assert.Throws<T>(() => _serviceMock.Object.UpdatePropertyValuation(p, r, l, 0, 0, "N", "F", "emailAddress"));
+            Assert.Throws<T>(() => _serviceMock.Object.UpdateRealPropertyValuation(p, r, l, 0, 0, "N", "F", "emailAddress"));
         }
 
         #endregion
