@@ -2,6 +2,7 @@
 using System.Web.Services;
 using OPAOWebService.Business;
 using OPAOWebService.Business.Interfaces;
+using OPAOWebService.Data.Constants;
 using OPAOWebService.DTO.Requests;
 using OPAOWebService.DTO.Responses;
 using OPAOWebService.Infrastructure.Helpers;
@@ -74,7 +75,7 @@ namespace OPAOWebService
                 taxService.UpdatePropertyValuation(request);
 
                 Log.Information("Successful property update for ParcelId: {ParcelId}", ParcelId);
-                return new CamaResTransactionResponse { StatusCode = 1, Message = "Success" };
+                return new CamaResTransactionResponse { StatusCode = TransactionStatusCodes.SUCCESS, Message = "Success" };
             });
         }
 
@@ -98,7 +99,7 @@ namespace OPAOWebService
                 string detail = ex.LockedInformation != null ? $" (Locked by: {ex.LockedInformation.Owner})" : "";
                 return new TResponse
                 {
-                    StatusCode = 0,
+                    StatusCode = TransactionStatusCodes.FAILURE,
                     Message = $"{ex.Message}{detail}"
                 };
             }
@@ -107,7 +108,7 @@ namespace OPAOWebService
                 Log.Warning("Validation Failed for {ParcelId}: {Message}", parcelId, ex.Message);
                 return new TResponse
                 {
-                    StatusCode = 0,
+                    StatusCode = TransactionStatusCodes.FAILURE,
                     Message = ex.Message
                 };
             }
@@ -116,7 +117,7 @@ namespace OPAOWebService
                 Log.Error(ex, "Unexpected error calculating status for {ParcelId}", parcelId);
                 return new TResponse
                 {
-                    StatusCode = 0,
+                    StatusCode = TransactionStatusCodes.FAILURE,
                     Message = ex.Message
                 };
             }

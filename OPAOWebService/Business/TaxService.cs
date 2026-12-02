@@ -1,4 +1,5 @@
-﻿using OPAOWebService.Business.Interfaces;
+﻿using System.Collections.Generic;
+using OPAOWebService.Business.Interfaces;
 using OPAOWebService.Business.Validators;
 using OPAOWebService.Data.Constants;
 using OPAOWebService.Data.Repositories;
@@ -6,13 +7,13 @@ using OPAOWebService.Data.Repositories.Interfaces;
 using OPAOWebService.DTO.Requests;
 using OPAOWebService.Factories;
 using OPAOWebService.Infrastructure.Helpers;
+using OPAOWebService.Infrastructure.Proxy.Interfaces;
 using OPAOWebService.Infrastructure.TransactionServiceProxy;
 using OPAOWebService.Models.DataContracts;
 using OPAOWebService.Models.Entities;
 using OPAOWebService.Models.Exceptions;
 using OPAOWebService.Utils;
 using Serilog;
-using System.Collections.Generic;
 
 namespace OPAOWebService.Business
 {
@@ -22,13 +23,13 @@ namespace OPAOWebService.Business
     /// <remarks>
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
     /// <para><strong>Since:</strong> 23-MAR-2026</para>
-    /// <para><strong>Version:</strong> 2.0.0</para>
+    /// <para><strong>Version:</strong> 2.1.0</para>
     /// <para><strong>File:</strong> TaxService.cs</para>
     /// </remarks>
     public class TaxService : ITaxService
     {
         private readonly ITaxRepository taxRepository;
-        private readonly IasWorldTransactionManager transactionManager;
+        private readonly ITransactionManager transactionManager;
         private readonly ILogger dbLog = Log.ForContext("SourceContext", "Database");
 
         /// <summary>
@@ -38,7 +39,7 @@ namespace OPAOWebService.Business
         /// <param name="transactionManager">The coordinator responsible for iasWorld retrieval, validation, and submission.</param>
         public TaxService(
             ITaxRepository taxRepository,
-            IasWorldTransactionManager transactionManager)
+            ITransactionManager transactionManager)
         {
             this.taxRepository = taxRepository;
             this.transactionManager = transactionManager;
@@ -80,7 +81,10 @@ namespace OPAOWebService.Business
                     entityKey: request.ParcelId);
             }
 
-            var (_, propertyNode) = this.transactionManager.FetchAndVerifyUnlocked(request.ParcelId, taxYear, TransactionNames.CAMA_RES);
+            var (informationNode, propertyNode) = this.transactionManager.Fetch(request.ParcelId, taxYear, TransactionNames.CAMA_RES);
+            Information information = new Information(informationNode);
+            this.transactionManager.VerifyUnlocked(information);
+
             var property = new Property(propertyNode);
 
             string revReas = property.LandUseCode == "488" ? "CMX" : "Y";
@@ -93,9 +97,10 @@ namespace OPAOWebService.Business
             var owner = new Owner(validEmail, property.OwnerId);
 
             Transaction transaction = new CamaResTransaction(request.ParcelId, taxYear, appraisal, assessment, note, owner);
-            this.transactionManager.ValidateAndSubmit(transaction);
+            string transactionXml = this.transactionManager.Validate(transaction);
+            this.transactionManager.Submit(transaction, transactionXml);
 
-            return 1;
+            return TransactionStatusCodes.SUCCESS;
         }
     }
 }

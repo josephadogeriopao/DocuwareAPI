@@ -226,6 +226,7 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
     <Compile Include="Data\Constants\TransactionNames.cs" />
+    <Compile Include="Data\Constants\TransactionStatusCodes.cs" />
     <Compile Include="DTO\Requests\CamaResTransactionRequest.cs" />
     <Compile Include="DTO\Requests\PersonalPropertyTransactionRequest.cs" />
     <Compile Include="DTO\Responses\BaseTransactionResponse.cs" />
@@ -284,6 +285,7 @@
     <Compile Include="Infrastructure\Logger\Interfaces\ILoggingConfig.cs" />
     <Compile Include="Infrastructure\Logger\LoggingConfig.cs" />
     <Compile Include="Infrastructure\Proxy\IasworldTransactionManager.cs" />
+    <Compile Include="Infrastructure\Proxy\Interfaces\ITransactionManager.cs" />
     <Compile Include="Infrastructure\Security\CustomCredentials.cs" />
     <Compile Include="Infrastructure\Security\CustomSecurityTokenManager.cs" />
     <Compile Include="Infrastructure\Security\CustomTokenSerializer.cs" />
