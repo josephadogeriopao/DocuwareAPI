@@ -5,6 +5,7 @@ using System.Xml.Linq;
 using OPAOWebService.Business.Validators;
 using OPAOWebService.Factories.Interfaces;
 using OPAOWebService.IasworldTransactionService;
+using OPAOWebService.Infrastructure.Proxy.Interfaces;
 using OPAOWebService.Models.DataContracts;
 using OPAOWebService.Models.Exceptions;
 using OPAOWebService.Utils;
@@ -18,10 +19,10 @@ namespace OPAOWebService.Infrastructure.TransactionServiceProxy
     /// <remarks>
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
     /// <para><strong>Since:</strong> 01-DEC-2026</para>
-    /// <para><strong>Version:</strong> 1.0.0</para>
+    /// <para><strong>Version:</strong> 1.1.0</para>
     /// <para><strong>File:</strong> IasWorldTransactionManager.cs</para>
     /// </remarks>
-    public class IasWorldTransactionManager
+    public class IasWorldTransactionManager : ITransactionManager
     {
         private readonly ITransactionClientFactory _clientFactory;
         private readonly ITransactionGetRequestFactory _getRequestFactory;
@@ -51,17 +52,8 @@ namespace OPAOWebService.Infrastructure.TransactionServiceProxy
             return new TransactionServiceProxy(_clientFactory, username, password);
         }
 
-        /// <summary>
-        /// Retrieves an existing transaction record from iasWorld, validates its XML structure, and verifies that the parcel is not locked.
-        /// </summary>
-        /// <param name="parcelId">The target Parcel ID to retrieve.</param>
-        /// <param name="taxYear">The applicable tax year.</param>
-        /// <param name="transactionName">The transaction name.</param>
-        /// <returns>A tuple containing the parsed <see cref="Information"/> metadata and the <c>&lt;PROPERTY&gt;</c> <see cref="XElement"/> node.</returns>
-        /// <exception cref="TransactionNotFoundException">Thrown when iasWorld returns an empty response for the given parcel and tax year.</exception>
-        /// <exception cref="XmlException">Thrown when the returned XML is malformed or missing mandatory <c>&lt;INFO&gt;</c> or <c>&lt;PROPERTY&gt;</c> nodes.</exception>
-        /// <exception cref="ParcelLockedException">Thrown when the target parcel is currently locked by another active transaction.</exception>
-        public (Information Info, XElement PropertyNode) FetchAndVerifyUnlocked(string parcelId, int taxYear, string transactionName)
+        /// <inheritdoc />
+        public (XElement InfoNode, XElement PropertyNode) Fetch(string parcelId, int taxYear, string transactionName)
         {
             var proxy = CreateProxy();
             var getRequest = _getRequestFactory.Create(parcelId, taxYear, transactionName);
@@ -82,27 +74,26 @@ namespace OPAOWebService.Infrastructure.TransactionServiceProxy
             XElement infoNode = root.Element("INFO") ?? throw new XmlException($"Mandatory <INFO> node is missing for Parcel {parcelId}.");
             XElement propNode = root.Element("PROPERTY") ?? throw new XmlException($"Mandatory <PROPERTY> node is missing for Parcel {parcelId}.");
 
-            var information = new Information(infoNode);
+            return (infoNode, propNode);
+        }
+
+        /// <inheritdoc />
+        public void VerifyUnlocked(Information information)
+        {
             if (information.IsLocked())
             {
                 _dbLog.Warning("Access Denied: Parcel {ParcelId} is locked by Transaction {TransID}.", information.ParcelId, information.TransactionId);
                 throw new ParcelLockedException(information, nameof(IasWorldTransactionManager));
             }
-
-            return (information, propNode);
         }
 
-        /// <summary>
-        /// Formats a <see cref="Transaction"/> into XML, validates it against the iasWorld service, and submits it using the configured submit mode.
-        /// </summary>
-        /// <param name="transaction">The transaction instance to validate and submit.</param>
-        /// <exception cref="TransactionFailedException">Thrown when iasWorld returns errors during XML validation or final submission.</exception>
-        public void ValidateAndSubmit(Transaction transaction)
+        /// <inheritdoc />
+        public string Validate(Transaction transaction)
         {
             var proxy = CreateProxy();
-            string transactionString = new TransactionFormat(transaction).ToXmlString();
+            string transactionXml = new TransactionFormat(transaction).ToXmlString();
 
-            var validateResponse = proxy.ValidateTransactionXml(transactionString);
+            var validateResponse = proxy.ValidateTransactionXml(transactionXml);
             if (validateResponse?.Errors != null && validateResponse.Errors.Length > 0)
             {
                 _dbLog.Error("Iasworld validation failed. Parcel: {ParcelId}, Tax Year: {TaxYear}", transaction.ParcelId, transaction.TaxYear);
@@ -111,10 +102,17 @@ namespace OPAOWebService.Infrastructure.TransactionServiceProxy
                     validateResponse.Errors);
             }
 
+            return transactionXml;
+        }
+
+        /// <inheritdoc />
+        public void Submit(Transaction transaction, string transactionXml)
+        {
+            var proxy = CreateProxy();
             string webConfigSubmitMode = WebConfigurationManager.AppSettings["SUBMIT_MODE"];
             TransactionSubmitMode submitMode = SubmitModeUtil.GetMode(webConfigSubmitMode);
-            var submitResponse = proxy.SubmitTransactionXml(transactionString, submitMode);
 
+            var submitResponse = proxy.SubmitTransactionXml(transactionXml, submitMode);
             if (submitResponse?.Errors != null && submitResponse.Errors.Length > 0)
             {
                 _dbLog.Error("Iasworld final submission failed. Parcel: {ParcelId}, Tax Year: {TaxYear}, Mode: {Mode}",
