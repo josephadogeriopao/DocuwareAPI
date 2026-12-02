@@ -278,6 +278,7 @@
     <Compile Include="Infrastructure\Helpers\ValidationHelper.cs" />
     <Compile Include="Infrastructure\Logger\Interfaces\ILoggingConfig.cs" />
     <Compile Include="Infrastructure\Logger\LoggingConfig.cs" />
+    <Compile Include="Infrastructure\Proxy\IasworldTransactionManager.cs" />
     <Compile Include="Infrastructure\Security\CustomCredentials.cs" />
     <Compile Include="Infrastructure\Security\CustomSecurityTokenManager.cs" />
     <Compile Include="Infrastructure\Security\CustomTokenSerializer.cs" />
@@ -286,6 +287,9 @@
     <Compile Include="Data\Providers\DatabaseConnection.cs" />
     <Compile Include="Models\DataContracts\AssessmentStatusRequest.cs" />
     <Compile Include="Models\DataContracts\AssessmentStatusResponse.cs" />
+    <Compile Include="Models\DataContracts\BaseStatusRequest.cs" />
+    <Compile Include="Models\DataContracts\PersonalPropertyStatusRequest.cs" />
+    <Compile Include="Models\DataContracts\CamaResStatusRequest.cs" />
     <Compile Include="Models\DataContracts\PersonalPropertyTransaction.cs" />
     <Compile Include="Models\DataContracts\Information.cs" />
     <Compile Include="Models\DataContracts\CamaResTransaction.cs" />

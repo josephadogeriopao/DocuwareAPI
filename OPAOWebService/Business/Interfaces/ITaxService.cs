@@ -23,6 +23,6 @@ namespace OPAOWebService.Business.Interfaces
         /// <param name="request">The assessment update details.</param>
         /// <returns>An integer status code (e.g., 1 for success, 0 for failure).</returns>
         [OperationContract]
-        int UpdatePropertyValuation(AssessmentStatusRequest request);
+        int UpdatePropertyValuation(CamaResStatusRequest request);
     }
 }
