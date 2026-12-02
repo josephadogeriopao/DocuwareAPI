@@ -2,7 +2,7 @@
 using System;
 
 
-namespace OPAOWebService.Data.Contants
+namespace OPAOWebService.Data.Constants
 {
     /// <summary>
     /// Central repository for SQL queries used by the web service.

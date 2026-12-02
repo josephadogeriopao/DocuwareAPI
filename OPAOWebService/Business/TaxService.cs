@@ -9,6 +9,7 @@ using OPAOWebService.Infrastructure.TransactionServiceProxy;
 using OPAOWebService.Models.DataContracts;
 using OPAOWebService.Models.Entities;
 using OPAOWebService.Models.Exceptions;
+using OPAOWebService.DTO.Requests;
 using OPAOWebService.Utils;
 using Serilog;
 using System.Collections.Generic;

@@ -3,6 +3,8 @@ using System.Web.Services;
 using OPAOWebService.Business;
 using OPAOWebService.Business.Interfaces;
 using OPAOWebService.Data.Repositories;
+using OPAOWebService.DTO.Requests;
+using OPAOWebService.DTO.Responses;
 using OPAOWebService.Factories;
 using OPAOWebService.Infrastructure.Helpers;
 using OPAOWebService.Models.DataContracts;
@@ -52,10 +54,10 @@ namespace OPAOWebService
 
         /// <inheritdoc />
         [WebMethod]
-        public CamaResStatusResponse GetAssessmentUpdateStatus(
+        public CamaResTransactionResponse GetAssessmentUpdateStatus(
             string ParcelId, string ReasonCode, int RevisedLand, int RevisedBldg, int RevisedTot, string Notes, string ManualCode, string EmailAddress)
         {
-            return ExecuteWebMethod<CamaResStatusResponse>(ParcelId, () =>
+            return ExecuteWebMethod<CamaResTransactionResponse>(ParcelId, () =>
             {
                 string cleanedParcelId = ValidationHelper.ParseRequiredString(ParcelId, "ParcelId");
                 string cleanedManualCode = ValidationHelper.ParseRequiredString(ManualCode, "ManualCode");
@@ -65,7 +67,7 @@ namespace OPAOWebService
 
                 Log.Information("Started property update for ParcelId: {ParcelId}", ParcelId);
 
-                var request = new CamaResStatusRequest
+                var request = new CamaResTransactionRequest
                 {
                     ParcelId = cleanedParcelId,
                     ReasonCode = cleanedReasonCode,
@@ -80,7 +82,7 @@ namespace OPAOWebService
                 taxService.UpdatePropertyValuation(request);
 
                 Log.Information("Successful property update for ParcelId: {ParcelId}", ParcelId);
-                return new CamaResStatusResponse { StatusCode = 1, Message = "Success" };
+                return new CamaResTransactionResponse { StatusCode = 1, Message = "Success" };
             });
         }
 
@@ -92,7 +94,7 @@ namespace OPAOWebService
         /// <param name="operation">The operation delegate to execute.</param>
         /// <returns>A populated <typeparamref name="TResponse"/> indicating success or error details.</returns>
         private TResponse ExecuteWebMethod<TResponse>(string parcelId, Func<TResponse> operation)
-            where TResponse : StatusResponseBase, new()
+            where TResponse : BaseTransactionResponse, new()
         {
             try
             {
