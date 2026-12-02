@@ -1,5 +1,4 @@
-﻿using System.ServiceModel;
-using OPAOWebService.DTO.Requests;
+﻿using OPAOWebService.DTO.Requests;
 
 namespace OPAOWebService.Business.Interfaces
 {
@@ -15,11 +14,10 @@ namespace OPAOWebService.Business.Interfaces
     public interface ITaxService
     {
         /// <summary>
-        /// Updates the valuation status of a property parcel.
+        /// Updates the revised Land, Building, and Total assessment values for a property parcel in CAMA.
         /// </summary>
-        /// <param name="request">The residential update details.</param>
+        /// <param name="request">The residential valuation update details.</param>
         /// <returns>An integer status code (e.g., 1 for success, 0 for failure).</returns>
-        [OperationContract]
         int UpdatePropertyValuation(CamaResTransactionRequest request);
     }
 }

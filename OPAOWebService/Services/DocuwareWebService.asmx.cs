@@ -2,12 +2,9 @@
 using System.Web.Services;
 using OPAOWebService.Business;
 using OPAOWebService.Business.Interfaces;
-using OPAOWebService.Data.Repositories;
 using OPAOWebService.DTO.Requests;
 using OPAOWebService.DTO.Responses;
-using OPAOWebService.Factories;
 using OPAOWebService.Infrastructure.Helpers;
-using OPAOWebService.Models.DataContracts;
 using OPAOWebService.Models.Exceptions;
 using OPAOWebService.Services;
 using Serilog;
@@ -21,7 +18,7 @@ namespace OPAOWebService
     /// <remarks>
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
     /// <para><strong>Since:</strong> 23-MAR-2026</para>
-    /// <para><strong>Version:</strong> 2.0.0</para>
+    /// <para><strong>Version:</strong> 2.1.0</para>
     /// <para><strong>File:</strong> DocuwareWebService.cs</para>
     /// </remarks>
     [WebService(Namespace = "http://tempuri.org/")]
@@ -43,12 +40,7 @@ namespace OPAOWebService
         /// <summary>
         /// Initializes a new instance of the <see cref="DocuwareWebService"/> class for IIS/ASMX runtime.
         /// </summary>
-        public DocuwareWebService() : this(
-            new TaxService(
-                new TaxRepository(),
-                new TransactionClientFactory(),
-                new TransactionGetRequestFactory()
-            ))
+        public DocuwareWebService() : this(new TaxService())
         {
         }
 
@@ -89,7 +81,7 @@ namespace OPAOWebService
         /// <summary>
         /// Executes a web service operation within a centralized exception-handling and logging pipeline.
         /// </summary>
-        /// <typeparam name="TResponse">The response contract type inheriting from <see cref="StatusResponseBase"/>.</typeparam>
+        /// <typeparam name="TResponse">The response contract type inheriting from <see cref="BaseTransactionResponse"/>.</typeparam>
         /// <param name="parcelId">The Parcel ID associated with the request for logging context.</param>
         /// <param name="operation">The operation delegate to execute.</param>
         /// <returns>A populated <typeparamref name="TResponse"/> indicating success or error details.</returns>
@@ -131,4 +123,3 @@ namespace OPAOWebService
         }
     }
 }
-

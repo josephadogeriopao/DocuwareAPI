@@ -225,6 +225,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
+    <Compile Include="Data\Constants\TransactionNames.cs" />
+    <Compile Include="DTO\Requests\CamaResTransactionRequest.cs" />
+    <Compile Include="DTO\Requests\PersonalPropertyTransactionRequest.cs" />
+    <Compile Include="DTO\Responses\BaseTransactionResponse.cs" />
+    <Compile Include="DTO\Responses\CamaResTransactionResponse.cs" />
     <Compile Include="Global.asax.cs" />
     <Content Include="App_Config\appSettings.config" />
     <Content Include="App_Config\wcfEndpoints.config" />
@@ -285,11 +290,7 @@
     <Compile Include="Infrastructure\Proxy\Interfaces\ITransactionServiceProxy.cs" />
     <Compile Include="Infrastructure\Proxy\TransactionServiceProxy.cs" />
     <Compile Include="Data\Providers\DatabaseConnection.cs" />
-    <Compile Include="Models\DataContracts\AssessmentStatusRequest.cs" />
-    <Compile Include="Models\DataContracts\AssessmentStatusResponse.cs" />
-    <Compile Include="Models\DataContracts\BaseStatusRequest.cs" />
-    <Compile Include="Models\DataContracts\PersonalPropertyStatusRequest.cs" />
-    <Compile Include="Models\DataContracts\CamaResStatusRequest.cs" />
+    <Compile Include="DTO\Requests\BaseTransactionRequest.cs" />
     <Compile Include="Models\DataContracts\PersonalPropertyTransaction.cs" />
     <Compile Include="Models\DataContracts\Information.cs" />
     <Compile Include="Models\DataContracts\CamaResTransaction.cs" />
