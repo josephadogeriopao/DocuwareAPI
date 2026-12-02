@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [ main ]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-and-test:
     runs-on: windows-latest
@@ -24,7 +28,14 @@ jobs:
         run: nuget restore OPAOWebService.sln
 
       - name: Build solution
-        run: msbuild OPAOWebService.sln /p:Configuration=Release /p:Platform="Any CPU"
+        run: msbuild OPAOWebService.sln /p:Configuration=Release /p:Platform="Any CPU" /restore
 
       - name: Run unit tests
-        run: vstest.console.exe "OPAOWebService.Test\bin\Release\OPAOWebService.Test.dll"
+        run: dotnet test OPAOWebService.Test\OPAOWebService.Test.csproj --configuration Release --no-build --logger "trx;LogFileName=test-results.trx"
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: '**/TestResults/*.trx'
