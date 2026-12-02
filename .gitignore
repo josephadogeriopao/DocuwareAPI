@@ -35,6 +35,9 @@ Connected Services/**/*
 !Connected Services/**/Reference.cs
 App_WebReferences/
 ClientConfig/
+*.disco
+*.wsdl
+*.xsd
 *.svcmap
 *.svclog
 *.svcinfo
