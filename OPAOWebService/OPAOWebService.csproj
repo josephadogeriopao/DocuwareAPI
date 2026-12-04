@@ -243,7 +243,7 @@
     <Content Include="App_Config\wcfEndpoints.config" />
     <None Include="App_Config\wcfEndpoints.config.template" />
     <None Include="App_Config\appSettings.config.template" />
-    <Content Include="Connected Services\IasworldTransactionService\OPAOWebService.IasworldTransactionService.TransactionSubmitResponse1.datasource">
+    <Content Include="Connected Services\IasworldTransactionService\OPAOWebService.IasworldTransactionService.TransactionSubmitResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Connected Services\IasworldTransactionService\Transaction.wsdl" />

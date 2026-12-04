@@ -18,7 +18,7 @@
 	<add key="JUR" value="YOUR JURISDICTION" />
 	<!-- NOTE!! ONLY "Commit", "Save", "Validate" and "ForceCommit" are acceptable SUBMIT_MODE options.	-->
 
-	<add key="SUBMIT_MODE" value="Save" />
+	<add key="SUBMIT_MODE" value="Commit" />
 
 	<add key="serilog:minimum-level" value="Information" />
 	<add key="serilog:using:File" value="Serilog.Sinks.File" />
