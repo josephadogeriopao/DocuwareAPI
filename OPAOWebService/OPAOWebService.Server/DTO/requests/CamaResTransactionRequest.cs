@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.Serialization;
-using System.Web;
+﻿using System.Runtime.Serialization;
 
 namespace OPAOWebService.DTO.Requests
 {
@@ -11,8 +7,8 @@ namespace OPAOWebService.DTO.Requests
     /// </summary>
     /// <remarks>
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
-    /// <para><strong>Since:</strong> 01-DEC-2026</para>
-    /// <para><strong>Version:</strong> 1.0</para>
+    /// <para><strong>Since:</strong> 07-DEC-2026</para>
+    /// <para><strong>Version:</strong> 2.0.0</para>
     /// <para><strong>File:</strong> CamaResTransactionRequest.cs</para>
     /// </remarks>
     [DataContract] // Tells the SOAP formatter to include this class in the schema
@@ -21,36 +17,36 @@ namespace OPAOWebService.DTO.Requests
         /// <summary>
         /// Gets or sets the code indicating the reason for the assessment update.
         /// </summary>
-        [DataMember]
+        [DataMember(Order = 2)]
         public string ReasonCode { get; set; }
 
         /// <summary>
         /// Gets or sets the updated assessment value for the land.
         /// </summary>
-        [DataMember]
+        [DataMember(Order = 3)]
         public int RevisedLand { get; set; }
 
         /// <summary>
         /// Gets or sets the updated assessment value for the building/improvements.
         /// </summary>
-        [DataMember]
+        [DataMember(Order = 4)]
         public int RevisedBldg { get; set; }
 
         /// <summary>
         /// Gets or sets the total updated assessment value (Land + Building).
         /// </summary>
-        [DataMember]
+        [DataMember(Order = 5)]
         public int RevisedTot { get; set; }
 
         /// <summary>
         /// Gets or sets the specific manual override or process code.
         /// </summary>
-        [DataMember]
+        [DataMember(Order = 6)]
         public string ManualCode { get; set; }
         /// <summary>
         /// Gets or sets the specific email address of the owner.
         /// </summary>
-        [DataMember]
+        [DataMember(Order = 7)]
         public string EmailAddress { get; set; }
     }
 }

@@ -11,8 +11,8 @@ namespace OPAOWebService.DTO.Requests
     /// </summary>
     /// <remarks>
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
-    /// <para><strong>Since:</strong> 01-DEC-2026</para>
-    /// <para><strong>Version:</strong> 1.0</para>
+    /// <para><strong>Since:</strong> 07-DEC-2026</para>
+    /// <para><strong>Version:</strong> 2.0.0</para>
     /// <para><strong>File:</strong> PersonalPropertyStatusRequest.cs</para>
     /// </remarks>
     [DataContract] // Tells the SOAP formatter to include this class in the schema

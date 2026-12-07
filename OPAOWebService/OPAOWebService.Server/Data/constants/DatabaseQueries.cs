@@ -2,7 +2,7 @@
 using System;
 
 
-namespace OPAOWebService.Data.Constants
+namespace OPAOWebService.Server.Data.Constants
 {
     /// <summary>
     /// Central repository for SQL queries used by the web service.
@@ -10,8 +10,8 @@ namespace OPAOWebService.Data.Constants
     /// </summary>
     /// <remarks>
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
-    /// <para><strong>Since:</strong> 23-MAR-2026</para>
-    /// <para><strong>Version:</strong> 1.0.0</para>
+    /// <para><strong>Since:</strong> 07-DEC-2026</para>
+    /// <para><strong>Version:</strong> 2.0.0</para>
     /// <para><strong>File:</strong> DatabaseQueries.cs</para>
     /// </remarks>
     public class DatabaseQueries
