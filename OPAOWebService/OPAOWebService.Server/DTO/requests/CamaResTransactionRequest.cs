@@ -1,4 +1,5 @@
-﻿using System.Runtime.Serialization;
+﻿using OPAOWebService.Server.Data.constants;
+using System.Runtime.Serialization;
 
 namespace OPAOWebService.DTO.Requests
 {
@@ -11,7 +12,7 @@ namespace OPAOWebService.DTO.Requests
     /// <para><strong>Version:</strong> 2.0.0</para>
     /// <para><strong>File:</strong> CamaResTransactionRequest.cs</para>
     /// </remarks>
-    [DataContract] // Tells the SOAP formatter to include this class in the schema
+    [DataContract(Namespace = ServiceNamespaces.Requests)] // Tells the SOAP formatter to include this class in the schema
     public class CamaResTransactionRequest : BaseTransactionRequest
     {
         /// <summary>
