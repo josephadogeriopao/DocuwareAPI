@@ -1,11 +1,7 @@
 ﻿using OPAOWebService.Server.Data.constants;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Runtime.Serialization;
-using System.Web;
 
-namespace OPAOWebService.DTO.Responses
+namespace OPAOWebService.Server.DTO.Responses
 {
     /// <summary>
     /// Data contract for the assessment update status service response.

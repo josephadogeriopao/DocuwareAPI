@@ -1,7 +1,7 @@
 ﻿using System.Runtime.Serialization;
 using OPAOWebService.Server.Data.constants;
 
-namespace OPAOWebService.DTO.Requests
+namespace OPAOWebService.Server.DTO.Requests
 {
     /// <summary>
     /// Base class for generating status request.

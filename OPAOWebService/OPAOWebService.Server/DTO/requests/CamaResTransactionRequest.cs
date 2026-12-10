@@ -1,7 +1,7 @@
 ﻿using OPAOWebService.Server.Data.constants;
 using System.Runtime.Serialization;
 
-namespace OPAOWebService.DTO.Requests
+namespace OPAOWebService.Server.DTO.Requests
 {
     /// <summary>
     /// Request Object for Cama Residential status request.
