@@ -1,6 +1,7 @@
 ﻿using System.Runtime.Serialization;
+using OPAOWebService.Server.Data.constants;
 
-namespace OPAOWebService.DTO.Requests
+namespace OPAOWebService.Server.DTO.Requests
 {
     /// <summary>
     /// Base class for generating status request.
@@ -11,7 +12,7 @@ namespace OPAOWebService.DTO.Requests
     /// <para><strong>Version:</strong> 2.0.0</para>
     /// <para><strong>File:</strong> BaseTransactionRequest.cs</para>
     /// </remarks>
-    [DataContract(Namespace = "http://orleansassessors.com")] // Tells the SOAP formatter to include this class in the schema
+    [DataContract(Namespace = ServiceNamespaces.Base)] // Tells the SOAP formatter to include this class in the schema
     public abstract class BaseTransactionRequest
     {
         /// <summary>

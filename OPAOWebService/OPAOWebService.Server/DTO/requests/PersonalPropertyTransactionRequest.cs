@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.Serialization;
-using System.Web;
+﻿using System.Runtime.Serialization;
 
-namespace OPAOWebService.DTO.Requests
+namespace OPAOWebService.Server.DTO.Requests
 {
     /// <summary>
     /// Request Object for Personal Property status request.
