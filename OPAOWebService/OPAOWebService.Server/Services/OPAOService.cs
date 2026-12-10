@@ -30,9 +30,9 @@ namespace OPAOWebService.Server.Services
             return _taxService.UpdateRealPropertyValuationAsync(request);
         }
 
-        public Task<CamaResTransactionResponse> UpdateRealPropertyValuation2(CamaResTransactionRequest request)
+        public Dictionary<string, string> ShowEnvironmentDataFields()
         {
-            return _taxService.UpdateRealPropertyValuationAsync(request);
+            return _taxService.ShowEnvironmentDataFields();
         }
     }
 }

@@ -1,5 +1,5 @@
 ﻿using CoreWCF;
-using OPAOWebService.Server.Data.constants;
+using OPAOWebService.Server.Data.Constants;
 using OPAOWebService.Server.DTO.Requests;
 using OPAOWebService.Server.DTO.Responses;
 
@@ -12,6 +12,6 @@ namespace OPAOWebService.Server.Services.Interfaces
         Task<CamaResTransactionResponse> UpdateRealPropertyValuation(CamaResTransactionRequest request);
 
         [OperationContract]
-        Task<CamaResTransactionResponse> UpdateRealPropertyValuation2(CamaResTransactionRequest request);
+        Dictionary<string, string> ShowEnvironmentDataFields();
     }
 }

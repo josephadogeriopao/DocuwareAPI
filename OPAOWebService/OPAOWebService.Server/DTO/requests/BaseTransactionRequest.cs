@@ -1,5 +1,5 @@
 ﻿using System.Runtime.Serialization;
-using OPAOWebService.Server.Data.constants;
+using OPAOWebService.Server.Data.Constants;
 
 namespace OPAOWebService.Server.DTO.Requests
 {

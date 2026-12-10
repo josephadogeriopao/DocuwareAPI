@@ -1,4 +1,4 @@
-﻿namespace OPAOWebService.Server.Data.constants
+﻿namespace OPAOWebService.Server.Data.Constants
 {
 
     public static class ServiceNamespaces

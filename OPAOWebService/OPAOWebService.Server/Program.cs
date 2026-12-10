@@ -2,6 +2,7 @@ using CoreWCF;
 using CoreWCF.Channels;
 using CoreWCF.Configuration;
 using CoreWCF.Description;
+using Microsoft.Extensions.Options;
 using OPAOWebService.Server.Infrastructure.Extensions;
 using OPAOWebService.Server.Services;
 using OPAOWebService.Server.Services.Interfaces;
@@ -13,13 +14,28 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
-// 2. Shared Business Services & CoreWCF SOAP Server
+// 2. Shared Business Services, External Integrations (Oracle + iasWorld WCF) & CoreWCF SOAP Server
 builder.Services.AddProjectServices();
+builder.Services.AddExternalIntegrations(builder.Configuration);
+
 builder.Services.AddScoped<OPAOService>(); // Required if OPAOService has constructor parameters
 builder.Services.AddServiceModelServices();
 builder.Services.AddServiceModelMetadata();
 
 var app = builder.Build();
+
+// Optional: Verify loaded configuration values on startup (Development only, with secrets masked)
+if (app.Environment.IsDevelopment())
+{
+    var ias = app.Services.GetRequiredService<IOptions<IasSettings>>().Value;
+    Console.WriteLine($"[Config Check] IAS Endpoint   : {ias.EndpointAddress}");
+    Console.WriteLine($"[Config Check] IAS Username   : {ias.Username}");
+    Console.WriteLine($"[Config Check] IAS Password   : {(string.IsNullOrEmpty(ias.Password) ? "(empty)" : "********")}");
+    Console.WriteLine($"[Config Check] IAS TransName  : {ias.TransName}");
+    Console.WriteLine($"[Config Check] IAS Jur        : {ias.Jur}");
+    Console.WriteLine($"[Config Check] IAS SubmitMode : {ias.SubmitMode}");
+    Console.WriteLine($"[Config Check] Oracle Host    : {app.Configuration["ORACLE_HOST"]}");
+}
 
 app.UseHttpsRedirection();
 
@@ -41,12 +57,12 @@ app.UseServiceModel(serviceBuilder =>
         serviceOptions.DebugBehavior.IncludeExceptionDetailInFaults = app.Environment.IsDevelopment();
     });
 
-    // FIX: Use BasicHttpSecurityMode.Transport for https://localhost:7169
+    // Use BasicHttpSecurityMode.Transport for HTTPS
     var httpsBinding = new BasicHttpBinding(BasicHttpSecurityMode.Transport);
     serviceBuilder.AddServiceEndpoint<OPAOService, ICamaResSoapService>(
         httpsBinding, "/OPAOService.svc");
 
-    // Optional: Also allow plain HTTP on port 5159 if needed
+    // Optional: Also allow plain HTTP if needed
     serviceBuilder.AddServiceEndpoint<OPAOService, ICamaResSoapService>(
         new BasicHttpBinding(), "/OPAOService.svc");
 
