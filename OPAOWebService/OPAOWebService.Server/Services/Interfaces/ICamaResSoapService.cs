@@ -10,5 +10,8 @@ namespace OPAOWebService.Server.Services.Interfaces
     {
         [OperationContract]
         Task<CamaResTransactionResponse> UpdateRealPropertyValuation(CamaResTransactionRequest request);
+
+        [OperationContract]
+        Task<CamaResTransactionResponse> UpdateRealPropertyValuation2(CamaResTransactionRequest request);
     }
 }
