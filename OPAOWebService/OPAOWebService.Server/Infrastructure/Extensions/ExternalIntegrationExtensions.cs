@@ -1,8 +1,6 @@
-﻿using System.ServiceModel;
-using IasworldTransactionService;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
+﻿using IasworldTransactionService;
 using Microsoft.Extensions.Options;
+using OPAOWebService.Server.Data.Constants;
 
 namespace OPAOWebService.Server.Infrastructure.Extensions
 {
@@ -12,17 +10,17 @@ namespace OPAOWebService.Server.Infrastructure.Extensions
             this IServiceCollection services,
             IConfiguration configuration)
         {
-            var submitMode = ParseSubmitMode(configuration["IAS_SUBMIT_MODE"]);
+            var submitMode = ParseSubmitMode(configuration[EnvironmentVariables.IAS_SUBMIT_MODE]);
 
             services.AddOptions<IasSettings>()
                 .Configure(options =>
                 {
-                    options.EndpointAddress = GetRequiredValue(configuration, "IAS_ENDPOINT_ADDRESS");
-                    options.GisEndpointAddress = GetRequiredValue(configuration, "IAS_GIS_ENDPOINT_ADDRESS");
-                    options.Username = GetRequiredValue(configuration, "IAS_USERNAME");
-                    options.Password = GetRequiredValue(configuration, "IAS_PASSWORD");
-                    options.TransName = GetRequiredValue(configuration, "IAS_TRANS_NAME");
-                    options.Jur = GetRequiredValue(configuration, "IAS_JUR");
+                    options.EndpointAddress = GetRequiredValue(configuration, EnvironmentVariables.IAS_ENDPOINT_ADDRESS);
+                    options.GisEndpointAddress = GetRequiredValue(configuration, EnvironmentVariables.IAS_GIS_ENDPOINT_ADDRESS);
+                    options.Username = GetRequiredValue(configuration, EnvironmentVariables.IAS_USERNAME);
+                    options.Password = GetRequiredValue(configuration, EnvironmentVariables.IAS_PASSWORD);
+                    //options.TransName = GetRequiredValue(configuration, EnvironmentVariables.IAS_TRANS_NAME);
+                    options.Jur = GetRequiredValue(configuration, EnvironmentVariables.IAS_JUR);
                     options.SubmitMode = submitMode;
                 });
 
@@ -57,12 +55,12 @@ namespace OPAOWebService.Server.Infrastructure.Extensions
 
         private static string BuildOracleConnectionString(IConfiguration configuration)
         {
-            var template = GetRequiredValue(configuration, "ConnectionStrings:OracleDbConnection");
-            var host = GetRequiredValue(configuration, "ORACLE_HOST");
-            var port = configuration["ORACLE_PORT"] ?? "1521";
-            var sid = GetRequiredValue(configuration, "ORACLE_SID");
-            var user = GetRequiredValue(configuration, "ORACLE_USERNAME");
-            var password = GetRequiredValue(configuration, "ORACLE_PASSWORD");
+            var template = GetRequiredValue(configuration, EnvironmentVariables.ORACLE_CONNECTION_STRING);
+            var host = GetRequiredValue(configuration, EnvironmentVariables.ORACLE_HOST);
+            var port = configuration[EnvironmentVariables.ORACLE_PORT] ?? "1521";
+            var sid = GetRequiredValue(configuration, EnvironmentVariables.ORACLE_SID);
+            var user = GetRequiredValue(configuration, EnvironmentVariables.ORACLE_USERNAME);
+            var password = GetRequiredValue(configuration, EnvironmentVariables.ORACLE_PASSWORD);
 
             return string.Format(template, host, port, sid, user, password);
         }
