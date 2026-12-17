@@ -1,11 +1,33 @@
 ﻿using IasworldTransactionService;
-using Microsoft.Extensions.Options;
 using OPAOWebService.Server.Data.Constants;
+using OPAOWebService.Server.Data.Providers;
+using OPAOWebService.Server.Data.Providers.Interfaces;
+using OPAOWebService.Server.Factories;
+using OPAOWebService.Server.Factories.Interfaces;
+using OPAOWebService.Server.Infrastructure.Configuration;
+using OPAOWebService.Server.Infrastructure.Proxy;
+using OPAOWebService.Server.Infrastructure.Proxy.Interfaces;
 
 namespace OPAOWebService.Server.Infrastructure.Extensions
 {
+    /// <summary>
+    /// Provides extension methods for configuring and registering external integrations
+    /// (iasWorld SOAP clients and Oracle database connections) into the dependency injection container.
+    /// </summary>
+    /// <remarks>
+    /// <para><strong>Author:</strong> Joseph Adogeri</para>
+    /// <para><strong>Since:</strong> 17-DEC-2026</para>
+    /// <para><strong>Version:</strong> 2.0.0</para>
+    /// <para><strong>File:</strong> ExternalIntegrationExtensions.cs</para>
+    /// </remarks>
     public static class ExternalIntegrationExtensions
     {
+        /// <summary>
+        /// Validates required environment settings and registers iasWorld WCF services and Oracle database providers.
+        /// </summary>
+        /// <param name="services">The <see cref="IServiceCollection"/> to add services to.</param>
+        /// <param name="configuration">The application <see cref="IConfiguration"/> source.</param>
+        /// <returns>The updated <see cref="IServiceCollection"/> for chaining.</returns>
         public static IServiceCollection AddExternalIntegrations(
             this IServiceCollection services,
             IConfiguration configuration)
@@ -19,16 +41,21 @@ namespace OPAOWebService.Server.Infrastructure.Extensions
                     options.GisEndpointAddress = GetRequiredValue(configuration, EnvironmentVariables.IAS_GIS_ENDPOINT_ADDRESS);
                     options.Username = GetRequiredValue(configuration, EnvironmentVariables.IAS_USERNAME);
                     options.Password = GetRequiredValue(configuration, EnvironmentVariables.IAS_PASSWORD);
-                    //options.TransName = GetRequiredValue(configuration, EnvironmentVariables.IAS_TRANS_NAME);
                     options.Jur = GetRequiredValue(configuration, EnvironmentVariables.IAS_JUR);
                     options.SubmitMode = submitMode;
                 });
 
-            // Register factory that creates either the standard or /gis client from config
-            services.AddScoped<IIasClientFactory, IasClientFactory>();
+            // iasWorld WCF Client & Proxy Pipeline
+            services.AddSingleton<ITransactionBindingProvider, WsBindingProvider>();
+            services.AddSingleton<ITransactionGetRequestFactory, TransactionGetRequestFactory>();
+            services.AddScoped<ITransactionClientFactory, TransactionClientFactory>();
+            services.AddScoped<ITransactionServiceProxy, TransactionServiceProxy>();
+            services.AddScoped<ITransactionManager, IasWorldTransactionManager>();
 
+            // Oracle Database Connection
             var oracleConnectionString = BuildOracleConnectionString(configuration);
             services.AddSingleton(new OracleConnectionSettings(oracleConnectionString));
+            services.AddScoped<IDatabaseConnection, DatabaseConnection>();
 
             return services;
         }
@@ -77,47 +104,4 @@ namespace OPAOWebService.Server.Infrastructure.Extensions
             return value;
         }
     }
-
-    public interface IIasClientFactory
-    {
-        TransactionClient CreateTransactionClient();
-        TransactionClient CreateGisClient();
-    }
-
-    public class IasClientFactory : IIasClientFactory
-    {
-        private readonly IasSettings _settings;
-
-        public IasClientFactory(IOptions<IasSettings> options)
-        {
-            _settings = options.Value;
-        }
-
-        public TransactionClient CreateTransactionClient() =>
-            BuildClient(TransactionClient.EndpointConfiguration.WSHttpBinding_ITransaction, _settings.EndpointAddress);
-
-        public TransactionClient CreateGisClient() =>
-            BuildClient(TransactionClient.EndpointConfiguration.WSHttpBinding_ITransaction1, _settings.GisEndpointAddress);
-
-        private TransactionClient BuildClient(TransactionClient.EndpointConfiguration config, string url)
-        {
-            var client = new TransactionClient(config, url);
-            client.ClientCredentials.UserName.UserName = _settings.Username;
-            client.ClientCredentials.UserName.Password = _settings.Password;
-            return client;
-        }
-    }
-
-    public class IasSettings
-    {
-        public string EndpointAddress { get; set; } = string.Empty;
-        public string GisEndpointAddress { get; set; } = string.Empty;
-        public string Username { get; set; } = string.Empty;
-        public string Password { get; set; } = string.Empty;
-        public string TransName { get; set; } = string.Empty;
-        public string Jur { get; set; } = string.Empty;
-        public TransactionSubmitMode SubmitMode { get; set; } = TransactionSubmitMode.Save;
-    }
-
-    public record OracleConnectionSettings(string ConnectionString);
 }

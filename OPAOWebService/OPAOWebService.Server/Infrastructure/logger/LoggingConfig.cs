@@ -1,11 +1,11 @@
-﻿using Serilog;
-using Serilog.Expressions;
+﻿using OPAOWebService.Server.Infrastructure.Logger.Interfaces;
+using Serilog;
+using Serilog.Events;
 using System;
 using System.Diagnostics;
 using System.IO;
-using System.Web;
 
-namespace OPAOWebService.Infrastructure.Logger
+namespace OPAOWebService.Server.Infrastructure.Logger
 {
     /// <summary>
     /// Implements the logging configuration using Serilog.
@@ -14,7 +14,7 @@ namespace OPAOWebService.Infrastructure.Logger
     /// <remarks>
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
     /// <para><strong>Since:</strong> 23-MAR-2026</para>
-    /// <para><strong>Version:</strong> 1.0.0</para>
+    /// <para><strong>Version:</strong> 2.0.0</para>
     /// <para><strong>File:</strong> LoggingConfig.cs</para>
     /// </remarks>
     public class LoggingConfig : ILoggingConfig
@@ -26,7 +26,7 @@ namespace OPAOWebService.Infrastructure.Logger
         {
             try
             {
-                string logDirectory = Path.Combine(HttpRuntime.AppDomainAppPath, "logs");
+                string logDirectory = Path.Combine(AppContext.BaseDirectory, "logs");
 
                 Debug.WriteLine($"Serilog: log directory path: {logDirectory}");
 
@@ -35,16 +35,20 @@ namespace OPAOWebService.Infrastructure.Logger
                     Directory.CreateDirectory(logDirectory);
                 }
 
-                // THE FIX: We use '@x <> null and @x like "%Oracle%"' 
-                // This is the most compatible way to find Oracle errors in .NET 4.8
-                string oracleFilter = "SourceContext = 'Database' or @m like '%DB Error%' or (@x is not null and @x like '%Oracle%')";
+                // Native Func<LogEvent, bool> predicate replacing Serilog.Expressions string filter
+                Func<LogEvent, bool> isOracleOrDbLog = logEvent =>
+                    (logEvent.Properties.TryGetValue("SourceContext", out var sourceContext) &&
+                     sourceContext.ToString().Trim('"').Equals("Database", StringComparison.OrdinalIgnoreCase)) ||
+                    logEvent.RenderMessage().Contains("DB Error", StringComparison.OrdinalIgnoreCase) ||
+                    (logEvent.Exception != null &&
+                     logEvent.Exception.ToString().Contains("Oracle", StringComparison.OrdinalIgnoreCase));
 
                 Log.Logger = new LoggerConfiguration()
                     .MinimumLevel.Debug()
 
                     // FILE A: General Logs (Excludes Oracle/DB)
                     .WriteTo.Logger(lc => lc
-                        .Filter.ByExcluding(oracleFilter)
+                        .Filter.ByExcluding(isOracleOrDbLog)
                         .WriteTo.File(
                             path: Path.Combine(logDirectory, "general-exceptions-.txt"),
                             rollingInterval: RollingInterval.Day,
@@ -53,7 +57,7 @@ namespace OPAOWebService.Infrastructure.Logger
 
                     // FILE B: Database Logs (Includes ONLY Oracle/DB)
                     .WriteTo.Logger(lc => lc
-                        .Filter.ByIncludingOnly(oracleFilter)
+                        .Filter.ByIncludingOnly(isOracleOrDbLog)
                         .WriteTo.File(
                             path: Path.Combine(logDirectory, "database-errors-.txt"),
                             rollingInterval: RollingInterval.Day,
@@ -73,7 +77,7 @@ namespace OPAOWebService.Infrastructure.Logger
             catch (Exception ex)
             {
                 // Fallback to Debug window if file logging fails
-                System.Diagnostics.Debug.WriteLine("SERILOG CRITICAL INIT FAILURE: " + ex.ToString());
+                Debug.WriteLine("SERILOG CRITICAL INIT FAILURE: " + ex.ToString());
             }
         }
     }

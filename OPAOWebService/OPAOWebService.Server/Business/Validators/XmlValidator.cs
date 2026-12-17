@@ -2,7 +2,7 @@ using OPAOWebService.Server.Business.Validators.Interfaces;
 using System;
 using System.Xml.Linq;
 
-namespace OPAOWebService.Business.Validators
+namespace OPAOWebService.Server.Business.Validators
 {
     /// <summary>
     /// Validates whether a provided string is a correctly formatted XML document.

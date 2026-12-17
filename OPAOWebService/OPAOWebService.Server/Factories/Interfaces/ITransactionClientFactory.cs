@@ -17,10 +17,10 @@ namespace OPAOWebService.Server.Factories.Interfaces
         /// <summary>
         /// Creates and configures a new TransactionClient with the provided credentials.
         /// </summary>
+        /// <param name="endpointUrl">The iasWorld service account endpoint url.</param>
         /// <param name="username">The iasWorld service account username.</param>
         /// <param name="password">The iasWorld service account password.</param>
         /// <returns>An initialized TransactionClient ready for service calls.</returns>
-        public TransactionClient Create(string username, string password);
+        TransactionClient Create(string endpointUrl, string username, string password);
     }
-
 }

@@ -1,57 +1,62 @@
-﻿using OPAOWebService.Factories.Interfaces;
-using OPAOWebService.IasworldTransactionService;
-using OPAOWebService.Infrastructure.Security;
+﻿using IasworldTransactionService;
+using OPAOWebService.Server.Factories.Interfaces;
+using OPAOWebService.Server.Infrastructure.Security;
 using System;
 using System.Diagnostics;
+using System.ServiceModel;
 
-
-namespace OPAOWebService.Factories
+namespace OPAOWebService.Server.Factories
 {
     /// <summary>
     /// Factory class responsible for instantiating and configuring the iasWorld TransactionClient.
-    /// It specifically handles the injection of custom SOAP security credentials.
+    /// Handles binding configuration and attaches <see cref="WsSecurityBehavior"/> for WS-Security authentication.
     /// </summary>
     /// <remarks>
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
-    /// <para><strong>Since:</strong> 23-MAR-2026</para>
-    /// <para><strong>Version:</strong> 1.0.0</para>
+    /// <para><strong>Since:</strong> 16-DEC-2026</para>
+    /// <para><strong>Version:</strong> 2.0.0</para>
     /// <para><strong>File:</strong> TransactionClientFactory.cs</para>
     /// </remarks>
     public class TransactionClientFactory : ITransactionClientFactory
     {
+        private readonly ITransactionBindingProvider _bindingProvider;
+
+        public TransactionClientFactory(ITransactionBindingProvider bindingProvider)
+        {
+            _bindingProvider = bindingProvider ?? throw new ArgumentNullException(nameof(bindingProvider));
+        }
+
         /// <summary>
-        /// Creates a TransactionClient and replaces standard credentials with <see cref="CustomCredentials"/>.
+        /// Creates a <see cref="TransactionClient"/> configured with the specified endpoint URL and <see cref="WsSecurityBehavior"/>.
         /// </summary>
+        /// <param name="endpointUrl">The target SOAP service URL.</param>
         /// <param name="username">The service account username.</param>
         /// <param name="password">The service account password.</param>
         /// <returns>A configured <see cref="TransactionClient"/>.</returns>
-        /// <exception cref="ArgumentException">Thrown if credentials are missing.</exception>
-        /// <exception cref="InvalidOperationException">Thrown if the endpoint configuration is missing in Web.config.</exception>
-        public TransactionClient Create(string username, string password)
+        /// <exception cref="ArgumentException">Thrown if the URL or credentials are missing.</exception>
+        public TransactionClient Create(string endpointUrl, string username, string password)
         {
-            // 1. Check for Argument Errors first
+            if (string.IsNullOrWhiteSpace(endpointUrl)) throw new ArgumentException("Endpoint URL cannot be null or empty.", nameof(endpointUrl));
             if (string.IsNullOrWhiteSpace(username)) throw new ArgumentException("Username cannot be null or empty.", nameof(username));
             if (string.IsNullOrWhiteSpace(password)) throw new ArgumentException("Password cannot be null or empty.", nameof(password));
+
             try
             {
-                IasworldTransactionService.TransactionClient transactionClient = new IasworldTransactionService.TransactionClient("WSHttpBinding_ITransaction");
-                Debug.WriteLine("transaction client in factory",transactionClient,transactionClient.ToString());
-                transactionClient.ChannelFactory.Endpoint.Behaviors.Remove<System.ServiceModel.Description.ClientCredentials>();
-                CustomCredentials customCredentials = new CustomCredentials(username, password);
-                transactionClient.ChannelFactory.Endpoint.Behaviors.Add(customCredentials);
+                var binding = _bindingProvider.GetBinding(endpointUrl);
+                var endpointAddress = new EndpointAddress(endpointUrl);
+
+                var transactionClient = new TransactionClient(binding, endpointAddress);
+                transactionClient.ClientCredentials.UserName.UserName = username;
+                transactionClient.ClientCredentials.UserName.Password = password;
+
+                Debug.WriteLine($"TransactionClient initialized for {endpointUrl}");
+
                 return transactionClient;
             }
-            // 2. Catch Configuration Errors (e.g., endpoint name is wrong in web.config)
-            catch (InvalidOperationException ex)
+            catch (CommunicationException ex)
             {
-                throw new InvalidOperationException("Could not find the endpoint 'WSHttpBinding_ITransaction' in the configuration file.", ex);
-            }
-            // 3. Catch generic WCF setup errors
-            catch (System.ServiceModel.CommunicationException ex)
-            {
-                throw new Exception("WCF communication channel could not be initialized.", ex);
+                throw new InvalidOperationException("WCF communication channel could not be initialized.", ex);
             }
         }
     }
 }
-

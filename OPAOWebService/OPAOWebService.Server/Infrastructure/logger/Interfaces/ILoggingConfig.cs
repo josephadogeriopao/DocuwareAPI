@@ -1,4 +1,4 @@
-﻿namespace OPAOWebService.Infrastructure.Logger
+﻿namespace OPAOWebService.Server.Infrastructure.Logger.Interfaces
 {
     /// <summary>
     /// Defines the contract for initializing the application's logging infrastructure.

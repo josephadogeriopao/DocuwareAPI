@@ -17,9 +17,10 @@ namespace OPAOWebService.Server.Factories.Interfaces
         /// <summary>
         /// Creates a new instance of <see cref="TransactionGetRequest"/> based on the provided parameters.
         /// </summary>
+        /// <param name="transactionName">The name of the transaction.</param>
         /// <param name="parcelId">The Parcel Identification Number (PARID) to query.</param>
         /// <param name="taxYear">The specific tax year for the property assessment.</param>
         /// <returns>A configured <see cref="TransactionGetRequest"/> object ready for the Web Service call.</returns>
-        TransactionGetRequest Create(string parcelId, int taxYear);
+        TransactionGetRequest Create(string parcelId, int taxYear, string transactionName);
     }
 }

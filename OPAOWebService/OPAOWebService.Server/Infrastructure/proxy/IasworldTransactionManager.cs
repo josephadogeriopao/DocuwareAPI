@@ -1,17 +1,20 @@
-﻿using System;
-using System.Web.Configuration;
+﻿using IasworldTransactionService;
+using Microsoft.Extensions.Options;
+using OPAOWebService.Server.Business.Validators;
+using OPAOWebService.Server.Factories.Interfaces;
+using OPAOWebService.Server.Infrastructure.Configuration;
+using OPAOWebService.Server.Infrastructure.Extensions;
+using OPAOWebService.Server.Infrastructure.Proxy.Interfaces;
+using OPAOWebService.Server.Models.DataContracts;
+using OPAOWebService.Server.Models.Exceptions;
+using OPAOWebService.Server.Utils;
+using Serilog;
+using System;
+using System.Diagnostics;
 using System.Xml;
 using System.Xml.Linq;
-using OPAOWebService.Business.Validators;
-using OPAOWebService.Factories.Interfaces;
-using OPAOWebService.IasworldTransactionService;
-using OPAOWebService.Infrastructure.Proxy.Interfaces;
-using OPAOWebService.Models.DataContracts;
-using OPAOWebService.Models.Exceptions;
-using OPAOWebService.Utils;
-using Serilog;
 
-namespace OPAOWebService.Infrastructure.TransactionServiceProxy
+namespace OPAOWebService.Server.Infrastructure.Proxy
 {
     /// <summary>
     /// Coordinates retrieval, XML validation, lock verification, and submission of iasWorld property transactions.
@@ -19,45 +22,46 @@ namespace OPAOWebService.Infrastructure.TransactionServiceProxy
     /// <remarks>
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
     /// <para><strong>Since:</strong> 01-DEC-2026</para>
-    /// <para><strong>Version:</strong> 1.1.0</para>
+    /// <para><strong>Version:</strong> 2.0.0</para>
     /// <para><strong>File:</strong> IasWorldTransactionManager.cs</para>
     /// </remarks>
     public class IasWorldTransactionManager : ITransactionManager
     {
-        private readonly ITransactionClientFactory _clientFactory;
+        private readonly ITransactionServiceProxy _proxy;
         private readonly ITransactionGetRequestFactory _getRequestFactory;
-        private readonly ILogger _dbLog = Log.ForContext("SourceContext", "Database");
+        private readonly IasSettings _settings;
+
+        private readonly Serilog.ILogger _dbLog = Log.ForContext("SourceContext", "Database");
 
         /// <summary>
         /// Initializes a new instance of the <see cref="IasWorldTransactionManager"/> class.
         /// </summary>
-        /// <param name="clientFactory">The factory used to instantiate iasWorld transaction service clients.</param>
+        /// <param name="proxy">The WCF proxy used to communicate with the iasWorld transaction service.</param>
         /// <param name="getRequestFactory">The factory used to build transaction retrieval requests.</param>
+        /// <param name="options">The configured iasWorld integration settings.</param>
         public IasWorldTransactionManager(
-            ITransactionClientFactory clientFactory,
-            ITransactionGetRequestFactory getRequestFactory)
+            ITransactionServiceProxy proxy,
+            ITransactionGetRequestFactory getRequestFactory,
+            IOptions<IasSettings> options)
         {
-            _clientFactory = clientFactory;
-            _getRequestFactory = getRequestFactory;
-        }
-
-        /// <summary>
-        /// Creates a configured <see cref="TransactionServiceProxy"/> using credentials from application settings.
-        /// </summary>
-        /// <returns>An initialized <see cref="TransactionServiceProxy"/> instance.</returns>
-        private TransactionServiceProxy CreateProxy()
-        {
-            string username = WebConfigurationManager.AppSettings["USERNAME"];
-            string password = WebConfigurationManager.AppSettings["PASSWORD"];
-            return new TransactionServiceProxy(_clientFactory, username, password);
+            _proxy = proxy ?? throw new ArgumentNullException(nameof(proxy));
+            _getRequestFactory = getRequestFactory ?? throw new ArgumentNullException(nameof(getRequestFactory));
+            _settings = options?.Value ?? throw new ArgumentNullException(nameof(options));
         }
 
         /// <inheritdoc />
         public (XElement InfoNode, XElement PropertyNode) Fetch(string parcelId, int taxYear, string transactionName)
         {
-            var proxy = CreateProxy();
+
+            Debug.WriteLine($"data to generate get request object: tax year : {taxYear}, parcel id : {parcelId}, transaction name : {transactionName}");
+            Console.WriteLine($"data to generate get request object: tax year : {taxYear}, parcel id : {parcelId}, transaction name : {transactionName}");
             var getRequest = _getRequestFactory.Create(parcelId, taxYear, transactionName);
-            string returnXml = proxy.GetTransactionXml(getRequest);
+            string returnXml = _proxy.GetTransactionXml(getRequest);
+
+            Debug.WriteLine($"the xml returned is {returnXml}");
+            Console.WriteLine($"the xml returned is {returnXml}");
+
+
 
             if (string.IsNullOrEmpty(returnXml))
                 throw new TransactionNotFoundException(
@@ -90,10 +94,9 @@ namespace OPAOWebService.Infrastructure.TransactionServiceProxy
         /// <inheritdoc />
         public string Validate(Transaction transaction)
         {
-            var proxy = CreateProxy();
             string transactionXml = new TransactionFormat(transaction).ToXmlString();
 
-            var validateResponse = proxy.ValidateTransactionXml(transactionXml);
+            var validateResponse = _proxy.ValidateTransactionXml(transactionXml);
             if (validateResponse?.Errors != null && validateResponse.Errors.Length > 0)
             {
                 _dbLog.Error("Iasworld validation failed. Parcel: {ParcelId}, Tax Year: {TaxYear}", transaction.ParcelId, transaction.TaxYear);
@@ -108,15 +111,11 @@ namespace OPAOWebService.Infrastructure.TransactionServiceProxy
         /// <inheritdoc />
         public void Submit(Transaction transaction, string transactionXml)
         {
-            var proxy = CreateProxy();
-            string webConfigSubmitMode = WebConfigurationManager.AppSettings["SUBMIT_MODE"];
-            TransactionSubmitMode submitMode = SubmitModeUtil.GetMode(webConfigSubmitMode);
-
-            var submitResponse = proxy.SubmitTransactionXml(transactionXml, submitMode);
+            var submitResponse = _proxy.SubmitTransactionXml(transactionXml, _settings.SubmitMode);
             if (submitResponse?.Errors != null && submitResponse.Errors.Length > 0)
             {
                 _dbLog.Error("Iasworld final submission failed. Parcel: {ParcelId}, Tax Year: {TaxYear}, Mode: {Mode}",
-                    transaction.ParcelId, transaction.TaxYear, SubmitModeUtil.GetSubmitText(submitMode));
+                    transaction.ParcelId, transaction.TaxYear, SubmitModeUtil.GetSubmitText(_settings.SubmitMode));
                 throw new TransactionFailedException(
                     $"Iasworld server returned errors during final submission. Parcel: {transaction.ParcelId}, Tax Year: {transaction.TaxYear}",
                     submitResponse.Errors);

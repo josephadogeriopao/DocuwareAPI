@@ -1,8 +1,8 @@
 ﻿using System.Diagnostics;
-using OPAOWebService.Factories.Interfaces;
-using OPAOWebService.IasworldTransactionService;
+using IasworldTransactionService;
+using OPAOWebService.Server.Factories.Interfaces;
 
-namespace OPAOWebService.Factories
+namespace OPAOWebService.Server.Factories
 {
     /// <summary>
     /// Factory class responsible for building <see cref="TransactionGetRequest"/> objects.
@@ -33,5 +33,6 @@ namespace OPAOWebService.Factories
 
             return req;
         }
+
     }
 }

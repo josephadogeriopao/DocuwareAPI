@@ -1,7 +1,6 @@
-
 using OPAOWebService.Server.Business.Validators.Interfaces;
 
-namespace OPAOWebService.Business.Validators
+namespace OPAOWebService.Server.Business.Validators
 {
     /// <summary>
     /// Validates that the provided tax year falls within the legally allowed processing range.

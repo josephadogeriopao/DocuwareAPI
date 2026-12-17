@@ -1,11 +1,12 @@
-﻿using OPAOWebService.Business.Interfaces;
-using OPAOWebService.Business.Validators;
-using OPAOWebService.Models.Exceptions;
+﻿using OPAOWebService.Server.Business.Interfaces;
+using OPAOWebService.Server.Business.Validators;
+using OPAOWebService.Server.Business.Validators.Interfaces;
+using OPAOWebService.Server.Models.Exceptions;
 using Serilog;
 using System.Collections.Generic;
 
 
-namespace OPAOWebService.Infrastructure.Helpers
+namespace OPAOWebService.Server.Infrastructure.Helpers
 {
 
     /// <summary>

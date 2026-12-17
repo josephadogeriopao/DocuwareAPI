@@ -1,8 +1,6 @@
 using OPAOWebService.Server.Business.Validators.Interfaces;
-using System;
-using System.Collections.Generic;
 
-namespace OPAOWebService.Business.Validators
+namespace OPAOWebService.Server.Business.Validators
 {
     /// <summary>
     /// Validates appraised values for land and buildings to ensure they meet business and mathematical rules.

@@ -1,7 +1,8 @@
 ﻿
-using OPAOWebService.IasworldTransactionService;
 
-namespace OPAOWebService.Infrastructure.TransactionServiceProxy
+using IasworldTransactionService;
+
+namespace OPAOWebService.Server.Infrastructure.Proxy.Interfaces
 {
     /// <summary>
     /// Defines a high-level proxy for interacting with the iasWorld Transaction Service.
@@ -10,8 +11,8 @@ namespace OPAOWebService.Infrastructure.TransactionServiceProxy
     /// </summary>
     /// <remarks>
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
-    /// <para><strong>Since:</strong> 23-MAR-2026</para>
-    /// <para><strong>Version:</strong> 1.0.0</para>
+    /// <para><strong>Since:</strong> 16-DEC-2026</para>
+    /// <para><strong>Version:</strong> 2.0.0</para>
     /// <para><strong>File:</strong> ITransactionServiceProxy.cs</para>
     /// </remarks>
     public interface ITransactionServiceProxy

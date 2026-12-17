@@ -1,7 +1,7 @@
-﻿using System.Xml.Linq;
-using OPAOWebService.Models.DataContracts;
+﻿using OPAOWebService.Server.Models.DataContracts;
+using System.Xml.Linq;
 
-namespace OPAOWebService.Infrastructure.Proxy.Interfaces
+namespace OPAOWebService.Server.Infrastructure.Proxy.Interfaces
 {
     /// <summary>
     /// Defines a high-level coordinator for managing the lifecycle of iasWorld property transactions.

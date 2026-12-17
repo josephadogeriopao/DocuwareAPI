@@ -38,7 +38,7 @@ namespace OPAOWebService.Server.Data.Constants
         public const string ORACLE_CONNECTION_STRING = "ConnectionStrings:OracleDbConnection";
         public const string ORACLE_HOST = "ORACLE_HOST";
         public const string ORACLE_PORT = "ORACLE_PORT";
-        public const string ORACLE_SID = "SID";
+        public const string ORACLE_SID = "ORACLE_SID";
         public const string ORACLE_USERNAME = "ORACLE_USERNAME";
         public const string ORACLE_PASSWORD = "ORACLE_PASSWORD";
 

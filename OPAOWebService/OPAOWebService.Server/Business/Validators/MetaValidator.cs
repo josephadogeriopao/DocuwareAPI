@@ -1,8 +1,6 @@
-
-
 using OPAOWebService.Server.Business.Validators.Interfaces;
 
-namespace OPAOWebService.Business.Validators
+namespace OPAOWebService.Server.Business.Validators
 {
     /// <summary>
     /// Validates metadata fields for property transactions to ensure required strings are present and non-empty.

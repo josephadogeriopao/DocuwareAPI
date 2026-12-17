@@ -3,6 +3,7 @@ using CoreWCF.Channels;
 using CoreWCF.Configuration;
 using CoreWCF.Description;
 using Microsoft.Extensions.Options;
+using OPAOWebService.Server.Infrastructure.Configuration;
 using OPAOWebService.Server.Infrastructure.Extensions;
 using OPAOWebService.Server.Services;
 using OPAOWebService.Server.Services.Interfaces;
@@ -31,7 +32,6 @@ if (app.Environment.IsDevelopment())
     Console.WriteLine($"[Config Check] IAS Endpoint   : {ias.EndpointAddress}");
     Console.WriteLine($"[Config Check] IAS Username   : {ias.Username}");
     Console.WriteLine($"[Config Check] IAS Password   : {(string.IsNullOrEmpty(ias.Password) ? "(empty)" : "********")}");
-    Console.WriteLine($"[Config Check] IAS TransName  : {ias.TransName}");
     Console.WriteLine($"[Config Check] IAS Jur        : {ias.Jur}");
     Console.WriteLine($"[Config Check] IAS SubmitMode : {ias.SubmitMode}");
     Console.WriteLine($"[Config Check] Oracle Host    : {app.Configuration["ORACLE_HOST"]}");
