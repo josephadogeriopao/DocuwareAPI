@@ -21,7 +21,7 @@ namespace OPAOWebService.Server.Services
     /// <remarks>
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
     /// <para><strong>Since:</strong> 10-DEC-2026</para>
-    /// <para><strong>Version:</strong> 2.2.0</para>
+    /// <para><strong>Version:</strong> 2.0.0</para>
     /// <para><strong>File:</strong> OPAOService.cs</para>
     /// </remarks>
     [ServiceBehavior(
