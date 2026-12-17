@@ -27,7 +27,7 @@ namespace OPAOWebService.Server.Business
     /// </summary>
     /// <remarks>
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
-    /// <para><strong>Since:</strong> 16-DEC-2026</para>
+    /// <para><strong>Since:</strong> 17-DEC-2026</para>
     /// <para><strong>Version:</strong> 2.0.0</para>
     /// <para><strong>File:</strong> TaxService.cs</para>
     /// </remarks>
@@ -73,13 +73,21 @@ namespace OPAOWebService.Server.Business
             Debug.WriteLine($"the tax year retrieved from ias is {taxYear}");
             Console.WriteLine($"the tax year retrieved from ias is {taxYear}");
 
-
             var validators = new List<IValidator>
             {
                 new TaxYearValidator(taxYear),
                 new MetaValidator(request.ParcelId, request.ReasonCode, request.Notes, request.ManualCode),
                 new AppraisedValidator(request.RevisedLand, request.RevisedBldg, request.RevisedTot)
             };
+
+            string validEmail = string.Empty;
+            if (!string.IsNullOrWhiteSpace(request.EmailAddress))
+            {
+                var emailValidator = new EmailValidator { EmailAddress = request.EmailAddress };
+                validators.Add(emailValidator);
+                validEmail = request.EmailAddress;
+            }
+
             ValidationHelper.EnsureValid(validators);
 
             if (!_taxRepository.IsValidParcelId(request.ParcelId, taxYear))
@@ -101,9 +109,6 @@ namespace OPAOWebService.Server.Business
             var appraisal = new Appraisal(request.ParcelId, request.ReasonCode, revReas, request.RevisedLand, request.RevisedBldg, request.RevisedTot, taxYear, property.AppraisalId);
             var assessment = new Assessment(request.ManualCode, property.AssessmentId);
             var note = new Note(request.ParcelId, request.Notes, property.CommentNumber, property.NoteId);
-
-            var emailValidator = new EmailValidator { EmailAddress = request.EmailAddress };
-            string? validEmail = emailValidator.IsValid() ? emailValidator.EmailAddress : null;
             var owner = new Owner(validEmail, property.OwnerId);
 
             Transaction transaction = new CamaResTransaction(request.ParcelId, taxYear, appraisal, assessment, note, owner);

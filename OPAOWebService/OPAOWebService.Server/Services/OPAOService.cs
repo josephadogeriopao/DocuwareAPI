@@ -20,7 +20,7 @@ namespace OPAOWebService.Server.Services
     /// </summary>
     /// <remarks>
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
-    /// <para><strong>Since:</strong> 10-DEC-2026</para>
+    /// <para><strong>Since:</strong> 17-DEC-2026</para>
     /// <para><strong>Version:</strong> 2.0.0</para>
     /// <para><strong>File:</strong> OPAOService.cs</para>
     /// </remarks>
@@ -58,7 +58,7 @@ namespace OPAOWebService.Server.Services
                 string cleanedManualCode = ValidationHelper.ParseRequiredString(request.ManualCode, "ManualCode");
                 string cleanedReasonCode = ValidationHelper.ParseRequiredString(request.ReasonCode, "ReasonCode");
                 string cleanedNotes = ValidationHelper.ParseRequiredString(request.Notes, "Notes");
-                string? cleanedEmail = request.EmailAddress?.ToUpperInvariant().Trim();
+                string cleanedEmail = request.EmailAddress?.ToUpperInvariant().Trim() ?? string.Empty;
 
                 Log.Information("Started property update for ParcelId: {ParcelId}", cleanedParcelId);
 

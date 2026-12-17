@@ -10,7 +10,7 @@ namespace OPAOWebService.Utils
     /// </summary>
     /// <remarks>
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
-    /// <para><strong>Since:</strong> 10-DEC-2026</para>
+    /// <para><strong>Since:</strong> 17-DEC-2026</para>
     /// <para><strong>Version:</strong> 2.0.0</para>
     /// <para><strong>File:</strong> CommentUtil.cs</para>
     /// </remarks>
@@ -22,7 +22,7 @@ namespace OPAOWebService.Utils
         /// <param name="comntList">An enumerable collection of <see cref="XElement"/> representing comments.</param>
         /// <returns>A list of integers representing the comment sequence numbers found.</returns>
         /// <exception cref="FormatException">Thrown if a COMNTNO value is not a valid integer format.</exception>
-        public static List<int> GetCommentNumbers(IEnumerable<XElement> comntList)
+        public static List<int> GetCommentNumbers(IEnumerable<XElement>? comntList)
         {
             List<int> list = new List<int>();
 
@@ -30,10 +30,10 @@ namespace OPAOWebService.Utils
 
             foreach (var comment in comntList)
             {
-                if (comment.Name.LocalName == "COMNT")
+                if (comment != null && comment.Name.LocalName == "COMNT")
                 {
                     // Safe trim handling to remove accidental legacy whitespace padding
-                    string value = comment.Element("COMNTNO")?.Value?.Trim();
+                    string? value = comment.Element("COMNTNO")?.Value?.Trim();
 
                     if (!string.IsNullOrEmpty(value))
                     {

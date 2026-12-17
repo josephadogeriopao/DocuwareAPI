@@ -114,7 +114,7 @@ export default function SoapTester() {
         loadWsdl().catch((err) => setResponseXml(`Failed to load WSDL: ${err.message || err}`));
     }, [selectedServiceUrl]);
 
-    const handleInvoke = async (e: React.FormEvent) => {
+    const handleInvoke = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (!selectedOp) return;
 

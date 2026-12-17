@@ -8,7 +8,7 @@ namespace OPAOWebService.Server.DTO.Requests
     /// </summary>
     /// <remarks>
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
-    /// <para><strong>Since:</strong> 07-DEC-2026</para>
+    /// <para><strong>Since:</strong> 17-DEC-2026</para>
     /// <para><strong>Version:</strong> 2.0.0</para>
     /// <para><strong>File:</strong> CamaResTransactionRequest.cs</para>
     /// </remarks>
@@ -19,7 +19,7 @@ namespace OPAOWebService.Server.DTO.Requests
         /// Gets or sets the code indicating the reason for the assessment update.
         /// </summary>
         [DataMember(Order = 2)]
-        public string ReasonCode { get; set; }
+        public string ReasonCode { get; set; } = string.Empty;
 
         /// <summary>
         /// Gets or sets the updated assessment value for the land.
@@ -43,11 +43,12 @@ namespace OPAOWebService.Server.DTO.Requests
         /// Gets or sets the specific manual override or process code.
         /// </summary>
         [DataMember(Order = 6)]
-        public string ManualCode { get; set; }
+        public string ManualCode { get; set; } = string.Empty;
+
         /// <summary>
         /// Gets or sets the specific email address of the owner.
         /// </summary>
         [DataMember(Order = 7)]
-        public string EmailAddress { get; set; }
+        public string EmailAddress { get; set; } = string.Empty;
     }
 }
