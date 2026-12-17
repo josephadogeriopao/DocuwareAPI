@@ -10,36 +10,48 @@ namespace OPAOWebService.Server.Business.Validators
     /// </summary>
     /// <remarks>
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
-    /// <para><strong>Since:</strong> 10-DEC-2026</para>
+    /// <para><strong>Since:</strong> 17-DEC-2026</para>
     /// <para><strong>Version:</strong> 2.0.0</para>
     /// <para><strong>File:</strong> XmlValidator.cs</para>
     /// </remarks>
-    public class XmlValidator: BaseValidator, IValidationError
+    public class XmlValidator : BaseValidator, IValidationError
     {
-        private string xmlString;
+        private string? _xmlString;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="XmlValidator"/> class.
+        /// </summary>
         public XmlValidator() { }
 
-
         /// <inheritdoc />
-        public string ErrorMessage { get; set ; }
+        public string ErrorMessage { get; set; } = string.Empty;
 
         /// <summary>
         /// Injects the XML string to be validated.
         /// </summary>
-        public void SetXmlString(string xml)
+        /// <param name="xml">The raw XML string to validate.</param>
+        public void SetXmlString(string? xml)
         {
-            this.xmlString = xml;
+            this._xmlString = xml;
         }
 
         /// <summary>
         /// Attempts to parse the string using LINQ to XML.
         /// Returns true if valid, false if the string is null, empty, or malformed.
         /// </summary>
+        /// <returns><see langword="true"/> if the XML is well-formed; otherwise, <see langword="false"/>.</returns>
         public override bool IsValid()
         {
+            if (_xmlString is null)
+            {
+                ErrorMessage = "Error: XML string is null.";
+                return false;
+            }
+
             try
             {
-                XElement.Parse(xmlString);
+                XElement.Parse(_xmlString);
+                ErrorMessage = string.Empty;
                 return true;
             }
             catch (System.Xml.XmlException)
@@ -48,13 +60,6 @@ namespace OPAOWebService.Server.Business.Validators
                                $"Description: Transaction xml response from iasworld returned null as Response {Environment.NewLine}";
                 return false;
             }
-            catch (ArgumentNullException)
-            {
-                // Handles cases where xmlString was never set or is null
-                ErrorMessage = "Error: XML string is null.";
-                return false;
-            }
         }
     }
-
 }

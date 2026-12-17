@@ -1,4 +1,5 @@
 ﻿using OPAOWebService.Server.Models.Entities.Interfaces;
+using System;
 using System.Xml.Linq;
 
 namespace OPAOWebService.Server.Models.Entities
@@ -8,18 +9,17 @@ namespace OPAOWebService.Server.Models.Entities
     /// </summary>
     /// <remarks>
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
-    /// <para><strong>Since:</strong> 16-DEC-2026</para>
+    /// <para><strong>Since:</strong> 17-DEC-2026</para>
     /// <para><strong>Version:</strong> 2.0.0</para>
     /// <para><strong>File:</strong> Assessment.cs</para>
     /// </remarks>
     public class Assessment : IXElement
     {
-
         /// <summary> Gets or sets the custom manual code status (e.g., Appraisal status). </summary>
-        public string ManualCode { get; set; }
+        public string ManualCode { get; set; } = string.Empty;
 
         /// <summary> Gets or sets the internal iasWorld unique identifier for the assessment. </summary>
-        public string IaswId { get; set; }
+        public string IaswId { get; set; } = string.Empty;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Assessment"/> class with default values.
@@ -33,15 +33,15 @@ namespace OPAOWebService.Server.Models.Entities
         /// <param name="iaswId">The unique system identifier.</param>
         public Assessment(string manualCode, string iaswId)
         {
-            ManualCode = manualCode;
-            IaswId = iaswId;
+            ManualCode = manualCode ?? string.Empty;
+            IaswId = iaswId ?? string.Empty;
         }
 
         /// <inheritdoc />
         public XElement ToXElement()
         {
             DateTime currentDateTime = DateTime.Now;
-            string formattedDate = currentDateTime.ToString("dd-MMM-yyyy");
+            string formattedDate = currentDateTime.ToString("dd-MMM-yyyy").ToUpper();
             XElement asmtXElement = new XElement("ASMTS",
                         new XElement("ASMT",
                         new XElement("CUR", "Y"),
@@ -52,5 +52,4 @@ namespace OPAOWebService.Server.Models.Entities
             return asmtXElement;
         }
     }
-
 }

@@ -1,4 +1,5 @@
 ﻿using OPAOWebService.Server.Models.Entities.Interfaces;
+using System;
 using System.Xml.Linq;
 
 namespace OPAOWebService.Server.Models.Entities
@@ -8,29 +9,35 @@ namespace OPAOWebService.Server.Models.Entities
     /// </summary>
     /// <remarks>
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
-    /// <para><strong>Since:</strong> 16-DEC-2026</para>
+    /// <para><strong>Since:</strong> 17-DEC-2026</para>
     /// <para><strong>Version:</strong> 2.0.0</para>
     /// <para><strong>File:</strong> Appraisal.cs</para>
     /// </remarks>
     public class Appraisal : IXElement
     {
- 
         /// <summary> Gets or sets the Parcel Identification Number. </summary>
-        public string ParcelId { get; set; }
+        public string ParcelId { get; set; } = string.Empty;
+
         /// <summary> Gets or sets the Reason Code for the appraisal change. </summary>
-        public string ReasonCode { get; set; }
+        public string ReasonCode { get; set; } = string.Empty;
+
         /// <summary> Gets or sets the Revision Reason description. </summary>
-        public string RevisedReason { get; set; }
+        public string RevisedReason { get; set; } = string.Empty;
+
         /// <summary> Gets or sets the Revised Land value. </summary>
         public int RevisedLand { get; set; }
+
         /// <summary> Gets or sets the Revised Building value. </summary>
         public int RevisedBldg { get; set; }
+
         /// <summary> Gets or sets the Revised Total value. </summary>
         public int RevisedTot { get; set; }
+
         /// <summary> Gets or sets the target Tax Year. </summary>
         public int TaxYear { get; set; }
+
         /// <summary> Gets or sets the internal iasWorld unique identifier. </summary>
-        public string IaswId { get; set; }
+        public string IaswId { get; set; } = string.Empty;
 
         /// <summary>
         /// Default constructor for the <see cref="Appraisal"/> class.
@@ -40,7 +47,7 @@ namespace OPAOWebService.Server.Models.Entities
         /// <summary>
         /// Initializes a new instance of the <see cref="Appraisal"/> class with assessment details.
         /// </summary>
-        /// <param name="paricelId">The Parcel Identification Number.</param>
+        /// <param name="parcelId">The Parcel Identification Number.</param>
         /// <param name="reasonCode">Reason Code for the appraisal change.</param>
         /// <param name="revisedReason">Reviewed Reason text.</param>
         /// <param name="revisedLand">Revised Land value.</param>
@@ -50,15 +57,14 @@ namespace OPAOWebService.Server.Models.Entities
         /// <param name="iaswId">The internal iasWorld identifier.</param>
         public Appraisal(string parcelId, string reasonCode, string revisedReason, int revisedLand, int revisedBldg, int revisedTot, int taxYear, string iaswId)
         {
-            ParcelId = parcelId;
-            ReasonCode = reasonCode;
-            RevisedReason = revisedReason;
+            ParcelId = parcelId ?? string.Empty;
+            ReasonCode = reasonCode ?? string.Empty;
+            RevisedReason = revisedReason ?? string.Empty;
             RevisedLand = revisedLand;
             RevisedBldg = revisedBldg;
             RevisedTot = revisedTot;
             TaxYear = taxYear;
-            IaswId = iaswId;
-
+            IaswId = iaswId ?? string.Empty;
         }
 
         /// <summary>
@@ -76,7 +82,7 @@ namespace OPAOWebService.Server.Models.Entities
                         new XElement("CUR", "Y"),
                         new XElement("REVBLDG", this.RevisedBldg),
                         new XElement("REVCODE", 3),
-                        new XElement("REVDT", DateTime.Now.ToString("dd-MMM-yyyy").ToString().ToUpper()),
+                        new XElement("REVDT", DateTime.Now.ToString("dd-MMM-yyyy").ToUpper()),
                         new XElement("REVLAND", this.RevisedLand),
                         new XElement("REVREAS", this.RevisedReason),
                         new XElement("REVTOT", this.RevisedTot),
@@ -87,6 +93,3 @@ namespace OPAOWebService.Server.Models.Entities
         }
     }
 }
-
-
- 

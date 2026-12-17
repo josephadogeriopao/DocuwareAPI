@@ -8,17 +8,17 @@ namespace OPAOWebService.Server.Models.Entities
     /// </summary>
     /// <remarks>
     /// <para><strong>Author:</strong> Joseph Adogeri</para>
-    /// <para><strong>Since:</strong> 16-DEC-2026</para>
+    /// <para><strong>Since:</strong> 17-DEC-2026</para>
     /// <para><strong>Version:</strong> 2.0.0</para>
     /// <para><strong>File:</strong> Owner.cs</para>
     /// </remarks>
     public class Owner : IXElement
     {
         /// <summary> Gets or sets the internal iasWorld unique identifier for the owner. </summary>
-        public string IaswId { get; set; }
+        public string IaswId { get; set; } = string.Empty;
 
         /// <summary> Gets or sets the Owner Email Address. </summary>
-        public string EmailAddress { get; set; }
+        public string EmailAddress { get; set; } = string.Empty;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Owner"/> class with default values.
@@ -32,8 +32,8 @@ namespace OPAOWebService.Server.Models.Entities
         /// <param name="iaswId">The unique system identifier.</param>
         public Owner(string emailAddress, string iaswId)
         {
-            EmailAddress = emailAddress;
-            IaswId = iaswId;
+            EmailAddress = emailAddress ?? string.Empty;
+            IaswId = iaswId ?? string.Empty;
         }
 
         /// <inheritdoc />
@@ -45,7 +45,6 @@ namespace OPAOWebService.Server.Models.Entities
                         new XElement("EMAIL", this.EmailAddress)
                         ));
             return ownerXElement;
-  
         }
     }
 }
