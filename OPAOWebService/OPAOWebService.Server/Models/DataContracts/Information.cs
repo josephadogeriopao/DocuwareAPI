@@ -1,4 +1,5 @@
-﻿using System.Xml.Linq;
+﻿using System;
+using System.Xml.Linq;
 
 namespace OPAOWebService.Server.Models.DataContracts
 {
@@ -14,22 +15,22 @@ namespace OPAOWebService.Server.Models.DataContracts
     public class Information
     {
         /// <summary>Gets or sets the Parcel ID.</summary>
-        public string ParcelId { get; set; }
+        public string ParcelId { get; set; } = string.Empty;
 
         /// <summary>Gets or sets the date of the transaction or record.</summary>
-        public string Date { get; set; }
+        public string Date { get; set; } = string.Empty;
 
         /// <summary>Gets or sets the Transaction ID. A value of "0" typically indicates an unlocked record.</summary>
-        public string TransactionId { get; set; }
+        public string TransactionId { get; set; } = string.Empty;
 
         /// <summary>Gets or sets the name of the property owner.</summary>
-        public string Owner { get; set; }
+        public string Owner { get; set; } = string.Empty;
 
         /// <summary>Gets or sets the status or informational message.</summary>
-        public string Message { get; set; }
+        public string Message { get; set; } = string.Empty;
 
         /// <summary>Gets or sets the tax year associated with the record.</summary>
-        public string TaxYear { get; set; }
+        public string TaxYear { get; set; } = string.Empty;
 
         /// <summary>
         /// Initializes a new empty instance of the <see cref="Information"/> class.
@@ -53,34 +54,33 @@ namespace OPAOWebService.Server.Models.DataContracts
         /// </remarks>
         public Information(string parcelId, string date, string transactionId, string owner, string message, string taxYear)
         {
-            ParcelId = parcelId;
-            Date = date;
-            TransactionId = transactionId;
-            Owner = owner;
-            Message = message;
-            TaxYear = taxYear;
+            ParcelId = parcelId ?? string.Empty;
+            Date = date ?? string.Empty;
+            TransactionId = transactionId ?? string.Empty;
+            Owner = owner ?? string.Empty;
+            Message = message ?? string.Empty;
+            TaxYear = taxYear ?? string.Empty;
         }
 
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="Info"/> class by parsing an XML node.
+        /// Initializes a new instance of the <see cref="Information"/> class by parsing an XML node.
         /// </summary>
         /// <param name="ChildNode">The XElement containing parcel information.</param>
         public Information(XElement ChildNode)
         {
             if (ChildNode == null) throw new ArgumentNullException(nameof(ChildNode), "The child node does not exist in the Info XML structure.");
-            this.ParcelId = ChildNode.Element("PARID")?.Value;
-            this.Date = ChildNode.Element("DATE")?.Value;
-            this.TransactionId = ChildNode.Element("TRANS_ID")?.Value;
-            this.Owner = ChildNode.Element("OWNER")?.Value;
-            this.Message = ChildNode.Element("MSG")?.Value;
-            this.TaxYear = ChildNode.Element("TAXYR")?.Value;
+            this.ParcelId = ChildNode.Element("PARID")?.Value ?? string.Empty;
+            this.Date = ChildNode.Element("DATE")?.Value ?? string.Empty;
+            this.TransactionId = ChildNode.Element("TRANS_ID")?.Value ?? string.Empty;
+            this.Owner = ChildNode.Element("OWNER")?.Value ?? string.Empty;
+            this.Message = ChildNode.Element("MSG")?.Value ?? string.Empty;
+            this.TaxYear = ChildNode.Element("TAXYR")?.Value ?? string.Empty;
         }
 
         /// <summary>
         /// Determines if the record is currently locked based on the Transaction ID.
         /// </summary>
-        /// <returns>True if the <see cref="TransactionID"/> is not "0"; otherwise, false.</returns>
+        /// <returns>True if the <see cref="TransactionId"/> is not "0"; otherwise, false.</returns>
         public bool IsLocked()
         {
             return TransactionId != "0";
