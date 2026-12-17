@@ -1,4 +1,7 @@
 ﻿using OPAOWebService.Utils;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Xml.Linq;
 
 namespace OPAOWebService.Models.DataContracts
@@ -15,50 +18,59 @@ namespace OPAOWebService.Models.DataContracts
     public class Property
     {
         /// <summary>Gets or sets the Land Use Code (LUC).</summary>
-        public string LandUseCode { get; set; }
+        public string LandUseCode { get; set; } = string.Empty;
+
         /// <summary>Gets or sets the Assessment IASW ID.</summary>
-        public string AssessmentId { get; set; }
+        public string AssessmentId { get; set; } = string.Empty;
+
         /// <summary>Gets or sets the Appraisal IASW ID.</summary>
-        public string AppraisalId { get; set; }
+        public string AppraisalId { get; set; } = string.Empty;
+
         /// <summary>Gets or sets the Note IASW ID.</summary>
-        public string NoteId { get; set; }
+        public string NoteId { get; set; } = string.Empty;
+
         /// <summary>Gets or sets the Owner IASW ID.</summary>
-        public string OwnerId { get; set; }
+        public string OwnerId { get; set; } = string.Empty;
+
         /// <summary>Gets or sets the Comment Number.</summary>
-        public string CommentNumber { get; set; }
+        public string CommentNumber { get; set; } = "0";
 
         /// <summary>Internal list of comment XML elements for processing.</summary>
-        IEnumerable<XElement> CommentList { get; set; }
+        private IEnumerable<XElement> CommentList { get; set; } = Enumerable.Empty<XElement>();
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Property"/> class by parsing an XML node.
         /// </summary>
         /// <param name="ChildNode">The XElement containing property and comment data.</param>
-        /// 
-
         public Property(XElement ChildNode)
         {
+            ArgumentNullException.ThrowIfNull(ChildNode);
+
             // Basic Field Initialization
-            this.LandUseCode = ChildNode.Element("PARDATS")?.Element("PARDAT")?.Element("LUC")?.Value;
-            this.AppraisalId = ChildNode.Element("APRVALS")?.Element("APRVAL")?.Element("IASW_ID")?.Value;
+            this.LandUseCode = ChildNode.Element("PARDATS")?.Element("PARDAT")?.Element("LUC")?.Value ?? string.Empty;
+            this.AppraisalId = ChildNode.Element("APRVALS")?.Element("APRVAL")?.Element("IASW_ID")?.Value ?? string.Empty;
             this.AssessmentId = ChildNode.Element("ASMTS")?.Elements("ASMT")
-                                    .FirstOrDefault(x => (string)x.Element("CUR") == "Y")
-                                    ?.Element("IASW_ID")?.Value;
-            this.OwnerId = ChildNode.Element("OWNDATS")?.Element("OWNDAT")?.Element("IASW_ID")?.Value;
+                                    .FirstOrDefault(x => (string?)x.Element("CUR") == "Y")
+                                    ?.Element("IASW_ID")?.Value ?? string.Empty;
+            this.OwnerId = ChildNode.Element("OWNDATS")?.Element("OWNDAT")?.Element("IASW_ID")?.Value ?? string.Empty;
+
+            var commentElements = ChildNode.Element("COMNTS")?.Elements("COMNT").ToList() ?? new List<XElement>();
+            this.CommentList = commentElements;
 
             // 1. Process all comments into a simple list of numbers and IDs once
-            var comments = ChildNode.Element("COMNTS")?.Elements("COMNT")
-                .Select(c => new {
+            var comments = commentElements
+                .Select(c => new
+                {
                     Num = int.TryParse(c.Element("COMNTNO")?.Value, out var n) ? n : 0,
-                    Id = c.Element("IASW_ID")?.Value
+                    Id = c.Element("IASW_ID")?.Value ?? string.Empty
                 })
                 .ToList();
 
             // 2. Find the highest one once
-            var latest = comments?.OrderByDescending(x => x.Num).FirstOrDefault();
+            var latest = comments.OrderByDescending(x => x.Num).FirstOrDefault();
 
             // 3. Set properties immediately
-            this.NoteId = latest?.Id;
+            this.NoteId = latest?.Id ?? string.Empty;
             this.CommentNumber = latest?.Num.ToString() ?? "0";
         }
 
@@ -75,9 +87,11 @@ namespace OPAOWebService.Models.DataContracts
                 {
                     if (Comment.Name == "COMNT")
                     {
-                        if ((int)Math.Truncate(double.Parse(Comment.Element("COMNTNO").Value)) == MaxCommentNumber())
+                        var comntNoVal = Comment.Element("COMNTNO")?.Value;
+                        if (!string.IsNullOrEmpty(comntNoVal) &&
+                            (int)Math.Truncate(double.Parse(comntNoVal)) == MaxCommentNumber())
                         {
-                            this.NoteId = Comment.Element("IASW_ID").Value;
+                            this.NoteId = Comment.Element("IASW_ID")?.Value ?? string.Empty;
                             break;
                         }
                     }
